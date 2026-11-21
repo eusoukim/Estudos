@@ -1,0 +1,94 @@
+<!-- ===================================================== CAP 11 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 11</div><h1>Revisão, armadilhas e exercícios com gabarito</h1>
+  <div class="goal">Objetivo: juntar tudo num roteiro de prova. Primeiro um mapa para reconhecer cada tipo de questão, depois as armadilhas mais comuns, e por fim exercícios no estilo das provas com resolução.</div><div class="src">Base: Prova 01 resolvida, Entregas 01 e 02, Listas 01 a 07</div></div>
+
+  <h2>11.1 Mapa da matéria</h2>
+  <table class="wide">
+    <tr><th>se a questão fala de…</th><th>pense em…</th><th>cap.</th></tr>
+    <tr><td>“de quantas maneiras”</td><td>ordem importa? repete? etapas (×) ou casos (+)? bijeção?</td><td>1–3</td></tr>
+    <tr><td>objetos idênticos em caixas</td><td>estrelas e barras {{C:n+k−1|k}}</td><td>3</td></tr>
+    <tr><td>configurações que “são a mesma” (rotações, rótulos)</td><td>princípio do quociente p/r</td><td>3</td></tr>
+    <tr><td>reflexiva / simétrica / transitiva</td><td>definições + contraexemplo; grade de pontos</td><td>3</td></tr>
+    <tr><td>inverso, mdc, “a·x = b em Zₙ”</td><td>Euclides estendido; inverso existe ⇔ mdc = 1</td><td>4</td></tr>
+    <tr><td>potência enorme módulo primo</td><td>Fermat (expoente mod p − 1) + quadrados repetidos</td><td>5</td></tr>
+    <tr><td>dois restos ao mesmo tempo</td><td>TCR (precisa mdc = 1)</td><td>5</td></tr>
+    <tr><td>chave pública / privada</td><td>RSA: n = pq, d = e⁻¹ mod (p−1)(q−1)</td><td>5</td></tr>
+    <tr><td>tabela-verdade, “é equivalente a”</td><td>tabela ou leis (De Morgan, distributiva, ⇒ = ¬∨)</td><td>6</td></tr>
+    <tr><td>“escreva com quantificadores”, “negue”</td><td>¬∀ = ∃¬; ∀ com ⇒, ∃ com ∧; ordem importa</td><td>6</td></tr>
+    <tr><td>“demonstre ou refute”</td><td>teste casos; se falhar, contraexemplo; senão direta/contrapositiva/absurdo</td><td>7</td></tr>
+    <tr><td>“para todo n ≥ …”</td><td>indução: base, HI, passo usando a HI</td><td>8</td></tr>
+    <tr><td>T(n) = rT(n−1) + g(n)</td><td>iteração ou solução particular + c·rⁿ</td><td>9</td></tr>
+    <tr><td>T(n) = aT(n/b) + nᵈ</td><td>Teorema Mestre: compare a com bᵈ</td><td>10</td></tr>
+    <tr><td>“prove que T(n) = O(…)”</td><td>indução (substituição) com a mesma constante</td><td>10</td></tr>
+  </table>
+
+  <h2>11.2 Armadilhas que mais derrubam</h2>
+  <ol>
+    <li><b>nᵏ ao contrário.</b> k frutas para n crianças: nᵏ (cada fruta escolhe uma criança).</li>
+    <li><b>Ordem que não importa.</b> Comitê é {{C:n|k}}; cargos distintos são n!/(n−k)!.</li>
+    <li><b>Idênticos × distintos.</b> Camisetas idênticas: estrelas e barras. Servidores distintos: arranjo.</li>
+    <li><b>Antissimétrica ≠ não simétrica</b>, e hipótese vazia torna a implicação verdadeira.</li>
+    <li><b>Resto negativo.</b> −11 mod 9 = 7, não −2.</li>
+    <li><b>Reduzir o expoente módulo n.</b> Só se reduz módulo p − 1, e só com n = p primo e p ∤ a.</li>
+    <li><b>TCR multiplicando restos.</b> x ≡ 8 (mod 13) e x ≡ 3 (mod 31) não dá x ≡ 24.</li>
+    <li><b>Negação de ⇒.</b> ¬(p ⇒ q) é p ∧ ¬q, não ¬p ⇒ ¬q.</li>
+    <li><b>Recíproca ≠ contrapositiva.</b> Só a contrapositiva é equivalente.</li>
+    <li><b>Exemplos não provam “para todo”.</b> E um contraexemplo basta para refutar.</li>
+    <li><b>Passo de indução que não vale no primeiro k</b> (o “todos são iguais”).</li>
+    <li><b>Teorema Mestre com f que não é nᵈ</b> (n log n): compare com potências vizinhas.</li>
+  </ol>
+
+  <h2>11.3 Exercícios</h2>
+  <p>Tente cada um no papel antes de abrir a resolução na seção 11.4. Os da P2 (lógica em diante) estão em maior número.</p>
+  <ol>
+    <li>(Contagem) Um clube de 20 pessoas escolhe presidente, vice, secretário e tesoureiro (pessoas distintas) e um comitê de 3 pessoas. Quantas escolhas se (a) os ocupantes de cargo não podem estar no comitê? (b) podem?</li>
+    <li>(Relações) Sobre os inteiros, x ∼ y quando x − y é múltiplo de 3. Classifique as quatro propriedades e descreva as classes.</li>
+    <li>(Euclides) Calcule 17⁻¹ em Z₄₃ e resolva 17·x = 5 em Z₄₃.</li>
+    <li>(RSA) p = 5, q = 11, e = 3. Calcule n, d e cifre x = 9.</li>
+    <li>(Lógica) Mostre, por leis de equivalência, que (p ⇒ q) ∧ (p ⇒ r) ≡ p ⇒ (q ∧ r).</li>
+    <li>(Quantificadores) Negue e simplifique: ∀x ∈ R ∃y ∈ R (x &lt; y ∧ y² &lt; x).</li>
+    <li>(Demonstração) Demonstre ou refute: “para todo inteiro n, se n² é múltiplo de 4, então n é múltiplo de 4”.</li>
+    <li>(Demonstração) Prove que, se a + b ≥ 100 (a, b reais), então a ≥ 50 ou b ≥ 50.</li>
+    <li>(Indução) Prove que 1³ + 2³ + … + n³ = n²(n + 1)²/4.</li>
+    <li>(Indução) Prove que 7ⁿ − 1 é múltiplo de 6 para todo n ≥ 0.</li>
+    <li>(Recorrência) Resolva T(n) = 2T(n − 1) + n·2ⁿ, T(0) = 1.</li>
+    <li>(Recorrência) Resolva exatamente T(n) = 8T(n/2) + n, T(1) = 1, para n potência de 2.</li>
+    <li>(Mestre) Dê a ordem de crescimento: (a) 4T(n/2) + n²; (b) 5T(n/2) + n²; (c) 3T(n/4) + n; (d) 16T(n/4) + n log n.</li>
+    <li>(Substituição) Se T(n) ≤ 3T(n/3) + cn para n = 3ʲ &gt; 1, prove que T(n) = O(n log n).</li>
+  </ol>
+
+  <h2>11.4 Resoluções</h2>
+  <div class="callout ex"><div class="ct">1</div><p>(a) Cargos: 20·19·18·17 = 116 280; comitê entre os 16 restantes: {{C:16|3}} = 560. Total 116 280 · 560 = <b>65 116 800</b>. (b) Comitê entre os 20: {{C:20|3}} = 1140. Total 116 280 · 1140 = <b>132 559 200</b>.</p></div>
+  <div class="callout ex"><div class="ct">2</div><p>Reflexiva (x − x = 0 = 3·0), simétrica (y − x = −(x − y)), transitiva (x − z = (x − y) + (y − z)): é equivalência. Não é antissimétrica (0 ∼ 3 e 3 ∼ 0). Classes: [0], [1], [2], os três restos módulo 3.</p></div>
+  <div class="callout ex"><div class="ct">3</div><p>43 = 2·17 + 9; 17 = 1·9 + 8; 9 = 1·8 + 1. Subindo: 1 = 9 − 8 = 9 − (17 − 9) = 2·9 − 17 = 2(43 − 2·17) − 17 = 2·43 − 5·17. Logo 17⁻¹ ≡ −5 ≡ <b>38</b> (17·38 = 646 = 15·43 + 1). x = 38·5 mod 43 = 190 mod 43 = <b>18</b> (17·18 = 306 = 7·43 + 5 ✓).</p></div>
+  <div class="callout ex"><div class="ct">4</div><p>n = 55, (p−1)(q−1) = 40, mdc(3, 40) = 1. d = 3⁻¹ mod 40 = <b>27</b> (81 = 2·40 + 1). Cifrar: 9³ = 729 = 13·55 + 14, y = <b>14</b>. Conferindo: 14²⁷ mod 55 = 9.</p></div>
+  <div class="callout ex"><div class="ct">5</div><p>(p ⇒ q) ∧ (p ⇒ r) ≡ (¬p ∨ q) ∧ (¬p ∨ r) ≡ ¬p ∨ (q ∧ r) (distributiva) ≡ p ⇒ (q ∧ r). ∎</p></div>
+  <div class="callout ex"><div class="ct">6</div><p>¬∀x ∃y (x &lt; y ∧ y² &lt; x) ≡ ∃x ∀y ¬(x &lt; y ∧ y² &lt; x) ≡ <b>∃x ∀y (x ≥ y ∨ y² ≥ x)</b>. A negação é verdadeira: x = 2 serve (se y &gt; 2, então y² &gt; 4 ≥ 2). Logo a original é falsa.</p></div>
+  <div class="callout ex"><div class="ct">7</div><p><b>Falsa.</b> Contraexemplo: n = 2, n² = 4 é múltiplo de 4 e 2 não é. (O certo seria: se n² é múltiplo de 4, n é par.)</p></div>
+  <div class="callout ex"><div class="ct">8</div><p>Contrapositiva: se a &lt; 50 e b &lt; 50 (De Morgan na negação de “a ≥ 50 ou b ≥ 50”), então a + b &lt; 100. Imediato somando as desigualdades. ∎</p></div>
+  <div class="callout ex"><div class="ct">9</div><p>Base n = 1: 1 = 1·4/4. Passo: k²(k+1)²/4 + (k+1)³ = (k+1)²(k² + 4k + 4)/4 = (k+1)²(k+2)²/4. ∎</p></div>
+  <div class="callout ex"><div class="ct">10</div><p>Base n = 0: 7⁰ − 1 = 0 = 6·0. Passo: 7ᵏ⁺¹ − 1 = 7·7ᵏ − 1 = 7(7ᵏ − 1) + 6. Pela HI, 7ᵏ − 1 = 6m, então 7ᵏ⁺¹ − 1 = 6(7m + 1). ∎ (Ou: 7 ≡ 1 mod 6, logo 7ⁿ ≡ 1.)</p></div>
+  <div class="callout ex"><div class="ct">11</div><p>Divida por 2ⁿ: S(n) = T(n)/2ⁿ satisfaz S(n) = S(n − 1) + n, S(0) = 1. Então S(n) = 1 + n(n + 1)/2, e <b>T(n) = 2ⁿ(1 + n(n+1)/2) = 2ⁿ⁻¹(n² + n + 2)</b>. Conferindo: T(1) = 2 + 2 = 4 = 1·4. ✓</p></div>
+  <div class="callout ex"><div class="ct">12</div><p>Nível i: 8ⁱ·n/2ⁱ = 4ⁱn. Níveis internos: n(4^(log n) − 1)/3 = n(n² − 1)/3. Folhas: 8^(log₂n) = n³. Total <b>T(n) = (4n³ − n)/3 = Θ(n³)</b>. Conferindo: T(2) = 8 + 2 = 10 = (32 − 2)/3. ✓</p></div>
+  <div class="callout ex"><div class="ct">13</div><p>(a) 4 = 2²: Θ(n² log n). (b) 5 &gt; 4: Θ(n^(log₂5)) ≈ Θ(n^2,32). (c) 3 &lt; 4: Θ(n). (d) n log n fica entre n e n^1,5; 16 &gt; 4^1,5 = 8, então as folhas mandam: Θ(n²).</p></div>
+  <div class="callout ex"><div class="ct">14</div><p>Afirmação: T(n) ≤ k n log₃n para n ≥ 3, com k = max(T(1) + c, c). Base n = 3: T(3) ≤ 3T(1) + 3c ≤ 3k = k·3·log₃3. Passo: T(n) ≤ 3k(n/3)log₃(n/3) + cn = kn(log₃n − 1) + cn ≤ kn log₃n, pois k ≥ c. ∎</p></div>
+
+  <h2>11.5 Folha de consulta</h2>
+  <table class="wide">
+    <tr><th>tema</th><th>fórmula</th></tr>
+    <tr><td>listas com / sem repetição</td><td>nᵏ   ·   n!/(n−k)!</td></tr>
+    <tr><td>subconjuntos / multiconjuntos</td><td>{{C:n|k}} = n!/(k!(n−k)!)   ·   {{C:n+k−1|k}}</td></tr>
+    <tr><td>Pascal / simetria</td><td>{{C:n|k}} = {{C:n−1|k−1}} + {{C:n−1|k}}   ·   {{C:n|k}} = {{C:n|n−k}}</td></tr>
+    <tr><td>binomial</td><td>(x + y)ⁿ = Σ {{C:n|k}} xⁿ⁻ᵏyᵏ</td></tr>
+    <tr><td>quociente</td><td>p objetos em classes de r: p/r classes</td></tr>
+    <tr><td>inverso em Zₙ</td><td>existe ⇔ mdc(a, n) = 1; Bézout sn + ta = 1 ⇒ a⁻¹ = t mod n</td></tr>
+    <tr><td>Fermat</td><td>p primo, p ∤ a ⇒ aᵖ⁻¹ ≡ 1 (mod p)</td></tr>
+    <tr><td>TCR</td><td>mdc(m, n) = 1 ⇒ solução única módulo mn</td></tr>
+    <tr><td>RSA</td><td>n = pq; e·d ≡ 1 mod (p−1)(q−1); y = xᵉ, x = yᵈ (mod n)</td></tr>
+    <tr><td>lógica</td><td>p ⇒ q ≡ ¬p ∨ q ≡ ¬q ⇒ ¬p; ¬(p ∧ q) ≡ ¬p ∨ ¬q; ¬∀ ≡ ∃¬</td></tr>
+    <tr><td>recorrência linear</td><td>T(n) = rⁿT(0) + Σ rⁿ⁻ⁱg(i)</td></tr>
+    <tr><td>Teorema Mestre</td><td>aT(n/b) + nᵈ: a &lt; bᵈ Θ(nᵈ); a = bᵈ Θ(nᵈ log n); a &gt; bᵈ Θ(n^(log_b a))</td></tr>
+  </table>
+  <div class="callout key"><div class="ct">Estratégia de prova</div><p>Justifique tudo: na P1, resposta certa sem justificativa não pontuou. Escreva a fórmula antes de substituir, nomeie a técnica (“por indução em n”, “pela contrapositiva”), e confira contas pequenas (T(1), 16·58 = 928, etc.). Sobrou tempo? Teste a resposta num caso pequeno.</p></div>
+</section>

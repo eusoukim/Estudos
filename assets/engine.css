@@ -274,3 +274,10 @@ svg text{font-family:var(--f-mono)}
 .log{font-family:var(--f-mono);font-size:13px;max-height:190px;overflow:auto;border:var(--bw) solid var(--line);border-radius:var(--r);padding:8px 10px;background:var(--panel2);display:flex;flex-direction:column;gap:3px}
 .log:empty::before{content:"O registro das operações aparece aqui.";color:var(--muted)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+/* notação matemática simples (binomial e fração empilhada) */
+.binom{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .1em;white-space:nowrap}
+.binom .bp{font-size:1.9em;line-height:1;font-weight:300;transform:scaleX(.7)}
+.bn,.frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;font-size:.86em;vertical-align:middle}
+.frac{margin:0 .15em}
+.frac>span:first-child{border-bottom:1.6px solid currentColor;padding:0 .2em}
+.frac>span:last-child{padding:0 .2em}

@@ -20,5 +20,15 @@ const CATALOGO = [
     caminho: "materias/aed/index.html",
     cor: "#3ddc97",
     simbolo: "{}"
+  },
+  {
+    id: "discreta",
+    codigo: "SMA0180",
+    titulo: "Matemática Discreta",
+    descricao: "Contagem, relações, aritmética modular, RSA, lógica, demonstrações, indução, recorrências e Teorema Mestre.",
+    capitulos: 11,
+    caminho: "materias/discreta/index.html",
+    cor: "#ff8fb1",
+    simbolo: "∀"
   }
 ];

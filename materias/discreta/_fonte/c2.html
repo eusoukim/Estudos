@@ -1,0 +1,115 @@
+<!-- ===================================================== CAP 4 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 4</div><h1>Aritmética modular, inversos e Euclides</h1>
+  <div class="goal">Objetivo: fazer contas em Zₙ, saber quando um número tem inverso multiplicativo e calculá-lo com o algoritmo estendido de Euclides.</div><div class="src">Base: Lista 03, Prova 01 questões 4 e 6</div></div>
+
+  <h2>4.1 Divisão euclidiana e o operador mod</h2>
+  <p>Para todo inteiro m e todo inteiro positivo n existem <b>únicos</b> q (quociente) e r (resto) com</p>
+  <div class="formula">m = q·n + r,   0 ≤ r &lt; n</div>
+  <p>Por definição, <b>m mod n = r</b>. O resto é sempre entre 0 e n − 1, <b>mesmo quando m é negativo</b>.</p>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 03, ex. 1)</div><p>14 mod 9 = 5 (14 = 1·9 + 5). −1 mod 9 = 8 (−1 = −1·9 + 8). −11 mod 9 = 7 (−11 = −2·9 + 7).</p></div>
+  <div class="callout warn"><div class="ct">Cuidado</div><p>Em C e em muitas linguagens, <code>-11 % 9</code> dá −2. Na matemática do curso o resto nunca é negativo: some n até cair em [0, n−1].</p></div>
+
+  <h2>4.2 Zₙ e congruência</h2>
+  <p><b>Zₙ</b> = {0, 1, …, n − 1} com soma e produto “dando a volta”:</p>
+  <div class="formula">i +ₙ j = (i + j) mod n      i ·ₙ j = (i · j) mod n</div>
+  {{fig:relogio|Z₁₂ é o relógio: 9 + 5 dá 2.|260px}}
+  <p>Dizemos que a e b são <b>congruentes módulo n</b>, a ≡ b (mod n), quando a mod n = b mod n, ou seja, quando n divide a − b. Congruência módulo n é uma relação de equivalência; suas classes são os n restos.</p>
+  <div class="callout key"><div class="ct">Ideia-chave: reduza quando quiser</div><p>(a + b) mod n = ((a mod n) + (b mod n)) mod n, e o mesmo para o produto. Então dá para reduzir <b>no meio</b> das contas, e os números nunca crescem. Exemplo: 16 ·₂₃ 18 = 288 mod 23 = 12, e 16 +₂₃ 18 = 34 mod 23 = 11.</p></div>
+  <div class="callout warn"><div class="ct">Mas não reduza o expoente módulo n</div><p>aᵇ mod n ≠ a^(b mod n) mod n em geral: 2³ mod 3 = 2, mas 2^(3 mod 3) = 2⁰ = 1. A base pode ser reduzida módulo n; o expoente só pode ser reduzido módulo p − 1, e só quando n = p é primo (Fermat, cap. 5).</p></div>
+
+  <h2>4.3 Cifras simples</h2>
+  <p>Numere as letras A = 0, B = 1, …, Z = 25. A <b>cifra de César</b> com chave a cifra x como (x + a) mod 26 e decifra com (y − a) mod 26. Exemplo com a = 3: AQUI vira DTXL.</p>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 03, ex. 4)</div><p>RJSXFLJR GTGF: só há 26 chaves, então basta testar todas (força bruta). Com deslocamento de 5 para trás: <b>MENSAGEM BOBA</b>. Uma cifra com tão poucas chaves não protege nada.</p></div>
+  <p>Na <b>cifra multiplicativa</b>, y = a ·ₙ x. Para decifrar precisamos “dividir” por a, ou seja, multiplicar pelo <b>inverso</b> de a. E aí aparece o problema: nem todo a tem inverso.</p>
+
+  <h2>4.4 Inversos multiplicativos</h2>
+  <p>a⁻¹ ∈ Zₙ é o <b>inverso multiplicativo</b> de a quando a ·ₙ a⁻¹ = 1. Em Z₇, 3 ·₇ 5 = 15 mod 7 = 1, então 3⁻¹ = 5.</p>
+  <p>Em Z₁₂, 4 não tem inverso: 4x mod 12 só dá 0, 4, 8. Pior, 4 ·₁₂ 3 = 0 com nenhum dos dois zero, e a equação 4 ·₁₂ x = 0 tem 4 soluções (0, 3, 6, 9).</p>
+  <div class="callout key"><div class="ct">Teorema</div><p>a tem inverso em Zₙ <b>se e somente se</b> mdc(a, n) = 1. Nesse caso o inverso é único, e a equação a ·ₙ x = b tem uma única solução: x = a⁻¹ ·ₙ b.</p></div>
+  <p>Consequência: em <b>Zₚ com p primo</b>, todo elemento não nulo tem inverso (Zₚ é um <b>corpo</b>). Por isso, em Z₅, Z₇ e Z₁₁, toda equação a·x = b com a ≠ 0 tem solução; em Z₉ não (3x = 1 não tem).</p>
+  <div class="callout ex"><div class="ct">Exemplo (Prova 01, questão 6)</div><p>Não invertíveis em Z₁₂ (12 = 2²·3): todos que compartilham fator 2 ou 3 com 12. Invertíveis só 1, 5, 7, 11, então <b>8</b> não têm inverso. Em Z₂₅ (25 = 5²): os múltiplos de 5, ou seja 0, 5, 10, 15, 20: <b>5</b> elementos. Em Z₃₅: múltiplos de 5 (7 deles) e de 7 (5 deles), contando o 0 uma vez só: 7 + 5 − 1 = <b>11</b>.</p></div>
+  <div class="callout deep"><div class="ct">Aprofundando</div><p>Se m é composto, pelo menos √m elementos de Zₘ não têm inverso: m tem um divisor d com 1 &lt; d ≤ √m, e os m/d múltiplos de d (0, d, 2d, …) não são invertíveis, e m/d ≥ m/√m = √m. Foi a questão 6(b) da P1.</p></div>
+
+  <h2>4.5 Máximo divisor comum e o algoritmo de Euclides</h2>
+  <p>A chave do algoritmo é uma observação simples: se k = q·j + r, então</p>
+  <div class="formula">mdc(k, j) = mdc(j, r) = mdc(j, k mod j)</div>
+  <p>Todo divisor comum de k e j divide r = k − qj, e todo divisor comum de j e r divide k = qj + r. Os divisores comuns são os mesmos, logo o máximo também. Repetimos até o resto ser 0; o <b>último resto não nulo</b> é o mdc.</p>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 03, ex. 16)</div><p>mdc(210, 126): 210 = 1·126 + 84; 126 = 1·84 + 42; 84 = 2·42 + 0. Logo mdc = <b>42</b>.</p></div>
+  {{fig:euclides_ret|Visão geométrica: tire o maior quadrado possível do retângulo, repita no que sobrar. O último quadrado mede o mdc.|380px}}
+  <p>O algoritmo é rápido: a cada dois passos o resto cai pelo menos pela metade, então o número de passos é O(log n). Funciona com números de centenas de dígitos, o que é essencial para o RSA.</p>
+
+  <h2>4.6 Identidade de Bézout e o algoritmo estendido</h2>
+  <div class="callout key"><div class="ct">Bézout</div><p>Para inteiros a e n, não ambos nulos, existem inteiros s e t com <b>s·n + t·a = mdc(n, a)</b>. Se mdc(n, a) = 1, reduzindo módulo n: t·a ≡ 1, então <b>t mod n é o inverso de a</b>.</p></div>
+  <p>Para achar s e t, faça Euclides e depois <b>suba</b> pelas equações, isolando cada resto e substituindo.</p>
+  <div class="callout ex"><div class="ct">Exemplo: inverso de 16 em Z₁₀₃ (Lista 03, ex. 21)</div>
+  <p>Descendo: 103 = 6·16 + 7;   16 = 2·7 + 2;   7 = 3·2 + 1;   2 = 2·1 + 0. O mdc é 1.</p>
+  <p>Subindo:<br>1 = 7 − 3·2<br>  = 7 − 3·(16 − 2·7) = 7·7 − 3·16<br>  = 7·(103 − 6·16) − 3·16 = 7·103 − 45·16.</p>
+  <p>Logo −45·16 ≡ 1 (mod 103), e o inverso é −45 mod 103 = <b>58</b>. Conferindo: 16·58 = 928 = 9·103 + 1. Para resolver 16·x = 21 em Z₁₀₃: x = 58·21 mod 103 = <b>85</b>.</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (Prova 01, questão 4)</div><p>mdc(504, 157): 504 = 3·157 + 33; 157 = 4·33 + 25; 33 = 1·25 + 8; 25 = 3·8 + 1; 8 = 8·1 + 0. Subindo: 1 = 25 − 3·8 = 4·25 − 3·33 = 4·157 − 19·33 = <b>61</b>·157 − 19·504. O inverso de 157 em Z₅₀₄ é 61.</p></div>
+  <table>
+    <tr><th>forma tabular</th><th>r</th><th>q</th><th>t (coef. de a)</th></tr>
+    <tr><td>início</td><td>103</td><td></td><td>0</td></tr>
+    <tr><td></td><td>16</td><td></td><td>1</td></tr>
+    <tr><td>103 = 6·16 + 7</td><td>7</td><td>6</td><td>0 − 6·1 = −6</td></tr>
+    <tr><td>16 = 2·7 + 2</td><td>2</td><td>2</td><td>1 − 2·(−6) = 13</td></tr>
+    <tr class="hl"><td>7 = 3·2 + 1</td><td>1</td><td>3</td><td>−6 − 3·13 = −45</td></tr>
+  </table>
+  <p>Na forma tabular, cada linha nova faz t ← t(anterior de duas) − q·t(anterior). É a mesma conta, sem subir de volta. O lab do painel ao lado mostra as duas.</p>
+  <div class="callout warn"><div class="ct">Cuidado (Lista 03, ex. 13 e 14)</div><p>Se a·133 − m·277 = 1, então a·133 ≡ 1 (mod m): 133 é o inverso de a módulo m (e a é o inverso de 133). Já a·133 − 2m·277 = 1 também garante, porque 2m·277 é múltiplo de m. Qualquer combinação “a·x + (múltiplo de m) = 1” serve.</p></div>
+
+  <h2>4.7 Troca de chaves (e por que o esquema ingênuo falha)</h2>
+  <p>Na Lista 03 (ex. 18), Bob propõe: público p e q; Alice manda a·q mod p, Bob manda b·q mod p; a chave é a·b·q mod p. É <b>inseguro</b>: o espião calcula q⁻¹ mod p com Euclides, recupera a = (aq)·q⁻¹ e depois a·(bq) = abq. Multiplicação se desfaz facilmente.</p>
+  <p>O protocolo real (<b>Diffie-Hellman</b>) troca multiplicação por <b>potência</b>: Alice manda qᵃ mod p, Bob manda qᵇ mod p, e a chave é qᵃᵇ mod p. Desfazer potência (o “logaritmo discreto”) não tem algoritmo eficiente conhecido.</p>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) mdc(576, 486) e os coeficientes de Bézout. (b) Quais elementos de Z₁₀ não têm inverso? (c) Ache 7⁻¹ em Z₁₆₀.</p><p><i>Respostas:</i> (a) 576 = 1·486 + 90; 486 = 5·90 + 36; 90 = 2·36 + 18; 36 = 2·18. mdc = 18 = 11·576 − 13·486. (b) 0, 2, 4, 5, 6, 8. (c) 160 = 22·7 + 6; 7 = 1·6 + 1. 1 = 7 − 6 = 7 − (160 − 22·7) = 23·7 − 160, então 7⁻¹ = 23.</p></div>
+</section>
+
+<!-- ===================================================== CAP 5 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 5</div><h1>Fermat, Teorema Chinês do Resto e RSA</h1>
+  <div class="goal">Objetivo: usar o pequeno teorema de Fermat para reduzir expoentes, calcular potências por quadrados repetidos, resolver sistemas pelo TCR e montar, cifrar e decifrar no RSA.</div><div class="src">Base: Lista 04, Entrega 02, Prova 01 questões 4 e 5</div></div>
+
+  <h2>5.1 Potências dão voltas</h2>
+  <p>Calcule 4ᵏ mod 7 para k = 0, 1, 2, …: 1, 4, 2, 1, 4, 2, … Em Z₁₀: 1, 4, 6, 4, 6, … Os dois ciclam (há poucos valores possíveis), mas só em Z₇ o 1 volta. A diferença: mdc(4, 7) = 1, enquanto mdc(4, 10) = 2.</p>
+
+  <h2>5.2 Pequeno teorema de Fermat</h2>
+  <div class="callout key"><div class="ct">Fermat</div><p>Se p é primo e a não é múltiplo de p, então <b>aᵖ⁻¹ ≡ 1 (mod p)</b>.</p></div>
+  <p><b>Por que vale:</b> multiplicar por a permuta os elementos não nulos de Zₚ (a·x = a·y obriga x = y, já que a tem inverso). Então a·1, a·2, …, a·(p−1) são 1, 2, …, p−1 em outra ordem. Multiplicando tudo: aᵖ⁻¹·(p−1)! ≡ (p−1)!. Como (p−1)! tem inverso, cancela, e sobra aᵖ⁻¹ ≡ 1.</p>
+  <div class="callout key"><div class="ct">Consequência: reduza o expoente módulo p − 1</div><p>Se p é primo e p ∤ a: aᵉ ≡ a^(e mod (p−1)) (mod p). Exemplos (Lista 04, ex. 5): 15⁹⁶ em Z₉₇ = 1 (96 = 97 − 1). 67⁷² em Z₇₃ = 1, e 67⁷³ = 67. Em Z₁₅ (15 não é primo!) não dá para usar Fermat; mas 2⁴ = 16 ≡ 1, então 2¹⁴ = 2¹²·2² ≡ 4.</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (Entrega 02)</div><p>Uma etiqueta mostra cₖ = 7ᵏ mod 103 (103 primo). Por Fermat, 7¹⁰² ≡ 1, então cₖ₊₁₀₂ = cₖ: período 102. Hora 1020 = 10·102: código 1. Hora 1021: código 7. Com mod 104 (não primo) o argumento não vale: 7¹⁰² mod 104 = 25.</p></div>
+  <div class="callout warn"><div class="ct">Cuidado</div><p>A recíproca é falsa: aⁿ⁻¹ ≡ 1 não prova que n é primo (existem compostos que enganam). E Fermat não diz que p − 1 é o <b>menor</b> expoente que dá 1: em Z₇, 2³ = 8 ≡ 1 já com expoente 3.</p></div>
+
+  <h2>5.3 Exponenciação por quadrados repetidos</h2>
+  <p>Para calcular aˣ mod n com x enorme (centenas de dígitos), multiplicar a por si mesmo x − 1 vezes é impossível. Em vez disso:</p>
+  <ol>
+    <li>Escreva x em binário.</li>
+    <li>Calcule a, a², a⁴, a⁸, … elevando ao quadrado e reduzindo mod n a cada passo.</li>
+    <li>Multiplique só as potências cujos bits são 1.</li>
+  </ol>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 04, ex. 7): 3⁵³ em Z₁₀₁</div><p>Quadrados: 3¹ = 3, 3² = 9, 3⁴ = 81, 3⁸ = 81² = 6561 ≡ 97, 3¹⁶ ≡ 97² = 9409 ≡ 16, 3³² ≡ 16² = 256 ≡ 54 (5 multiplicações).</p><p>53 = 110101₂ = 32 + 16 + 4 + 1. Então 3⁵³ ≡ 54·16·81·3 (3 multiplicações): 54·16 = 864 ≡ 56; 56·81 = 4536 ≡ 92; 92·3 = 276 ≡ <b>74</b>.</p><p>Total: 8 multiplicações em vez de 52.</p></div>
+  <p>Com x de b bits, são no máximo cerca de 2b multiplicações: O(log x). Para expoentes de 600 bits, uns 1200 produtos, contra 10¹⁸⁰ no método ingênuo. E reduzir mod n a cada passo é obrigatório: sem isso, o número teria mais dígitos do que átomos no universo.</p>
+
+  <h2>5.4 Teorema Chinês do Resto (TCR)</h2>
+  <div class="callout key"><div class="ct">TCR</div><p>Se <b>mdc(m, n) = 1</b>, o sistema x ≡ a (mod m), x ≡ b (mod n) tem solução, e ela é <b>única módulo mn</b>. Ou seja: conhecer x mod m e x mod n é o mesmo que conhecer x mod mn.</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 04, ex. 4)</div><p>x mod 5 = 4 e x mod 7 = 5. Liste os x ≡ 5 (mod 7): 5, 12, 19, 26, 33. Qual dá resto 4 por 5? <b>19</b>. Única solução em [0, 34]; todas as soluções inteiras: x = 19 + 35k.</p></div>
+  <p><b>Método algébrico:</b> x = a + m·t. Imponha x ≡ b (mod n): m·t ≡ b − a, então t ≡ m⁻¹(b − a) (mod n). No exemplo: x = 4 + 5t, 5t ≡ 1 (mod 7), 5⁻¹ = 3, t = 3, x = 19.</p>
+  <div class="callout warn"><div class="ct">Quando m e n não são primos entre si</div><p>x ≡ 1 (mod 4) e x ≡ 2 (mod 6) não tem solução: a 1ª obriga x ímpar, a 2ª obriga x par. Já x ≡ 1 (mod 4) e x ≡ 3 (mod 6) tem (x = 9), mas a solução é única só módulo mmc = 12, não módulo 24.</p></div>
+  <div class="callout warn"><div class="ct">Armadilha da P1</div><p>Saber x ≡ 8 (mod 13) e x ≡ 3 (mod 31) <b>não</b> dá x ≡ 8·3 (mod 403). Tem que resolver o sistema: x = 34.</p></div>
+
+  <h2>5.5 O criptossistema RSA</h2>
+  {{fig:rsa_fluxo|Bob publica (n, e). Qualquer um cifra; só quem tem d decifra.|560px}}
+  <p><b>Montagem (Bob):</b></p>
+  <ol>
+    <li>Escolhe dois primos grandes distintos p e q, e calcula n = pq.</li>
+    <li>Calcula (p − 1)(q − 1) e escolhe e com mdc(e, (p−1)(q−1)) = 1.</li>
+    <li>Calcula d = e⁻¹ em Z₍ₚ₋₁₎₍q₋₁₎ (Euclides estendido).</li>
+    <li>Publica (n, e). Guarda d (e p, q) em segredo.</li>
+  </ol>
+  <p><b>Cifrar</b> (Alice, mensagem x &lt; n): y = xᵉ mod n. <b>Decifrar</b> (Bob): x = yᵈ mod n. As duas contas usam quadrados repetidos.</p>
+  <div class="callout ex"><div class="ct">Exemplo completo (Entrega 02)</div><p>(n, e) = (187, 7). Fatorando: 187 = 11·17, (p−1)(q−1) = 10·16 = 160. d = 7⁻¹ em Z₁₆₀ = 23 (7·23 = 161). Bob recebe c = 100: m = 100²³ mod 187. Quadrados: 100² ≡ 89, 100⁴ ≡ 67, 100⁸ ≡ 1, 100¹⁶ ≡ 1. Como 23 = 16 + 4 + 2 + 1: m ≡ 1·67·89·100 ≡ <b>144</b>. Conferindo: 144⁷ mod 187 = 100.</p></div>
+  <div class="callout deep"><div class="ct">Por que decifrar funciona</div><p>ed = 1 + k(p−1)(q−1). Módulo p: se p ∤ x, x^(ed) = x·(xᵖ⁻¹)^(k(q−1)) ≡ x·1 = x (Fermat); se p | x, os dois lados são 0. Do mesmo jeito x^(ed) ≡ x (mod q). Pelo TCR (p e q primos distintos), x^(ed) ≡ x (mod pq).</p></div>
+  <div class="callout key"><div class="ct">Por que é seguro</div><p>Para achar d é preciso (p−1)(q−1), e para isso é preciso fatorar n. Multiplicar primos e fazer potências modulares é rápido (tempo <b>polinomial</b> no número de dígitos); fatorar um produto de dois primos grandes não tem algoritmo eficiente conhecido. A afirmação da P1 de que “cifrar e decifrar custam tempo exponencial” é <b>falsa</b>: a assimetria é entre usar as chaves (fácil) e quebrá-las (difícil).</p></div>
+
+  <div class="callout try"><div class="ct">Tente (Prova 01, questão 5)</div><p>RSA com n = 403 = 13·31, e = 67, d = 43, mensagem cifrada 265. Verdadeiro ou falso: (I) decifrar é calcular 265⁴³ mod 403; (II) 43 = 32+8+2+1 permite usar quadrados repetidos; (III) nas contas mod 13 dá para trocar o expoente 43 por 43 mod 13; (IV) nas contas mod 13 dá para trocar 265 por 5.</p><p><i>Respostas:</i> (I) V. (II) V: bastam 5 quadrados (265², 265⁴, …, 265³²) e 3 produtos, 8 multiplicações no lugar de 42. (III) F: o expoente se reduz módulo 12 (= 13 − 1), não 13. (IV) V: 265 = 20·13 + 5, e a base pode ser reduzida.</p></div>
+</section>

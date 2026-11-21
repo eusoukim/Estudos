@@ -1,0 +1,123 @@
+<!-- ===================================================== CAP 6 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 6</div><h1>Lógica proposicional e quantificadores</h1>
+  <div class="goal">Objetivo: montar tabelas-verdade, provar equivalências (De Morgan, distributiva, implicação), traduzir frases com “para todo” e “existe” e negá-las corretamente.</div><div class="src">Base: Lista 05 (ex. 1 a 26)</div></div>
+
+  <h2>6.1 Proposições e conectivos</h2>
+  <p>Uma <b>proposição</b> é uma afirmação que é verdadeira (V) ou falsa (F). “7 é primo” é V; “2 + 2 = 5” é F; “x &gt; 3” não é proposição enquanto x não for conhecido (é um <b>predicado</b>, seção 6.5). Proposições se combinam com <b>conectivos</b>:</p>
+  <table>
+    <tr><th>s</th><th>t</th><th>¬s</th><th>s ∧ t</th><th>s ∨ t</th><th>s ⊕ t</th><th>s ⇒ t</th><th>s ⇔ t</th></tr>
+    <tr><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td></tr>
+    <tr><td>V</td><td>F</td><td>F</td><td>F</td><td>V</td><td>V</td><td><b>F</b></td><td>F</td></tr>
+    <tr><td>F</td><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td><td>V</td><td>F</td></tr>
+    <tr><td>F</td><td>F</td><td>V</td><td>F</td><td>F</td><td>F</td><td>V</td><td>V</td></tr>
+  </table>
+  <ul>
+    <li><b>¬</b> “não”; <b>∧</b> “e”; <b>∨</b> “ou” <b>inclusivo</b> (um ou outro ou ambos); <b>⊕</b> “ou exclusivo” (exatamente um).</li>
+    <li><b>s ⇒ t</b> “se s, então t”. Só é falsa quando a hipótese é V e a conclusão é F.</li>
+    <li><b>s ⇔ t</b> “s se e somente se t”: os dois têm o mesmo valor.</li>
+  </ul>
+  <div class="callout intuit"><div class="ct">Intuição: a implicação é uma promessa</div><p>“Se chover, eu levo guarda-chuva.” Só quebro a promessa se chover e eu não levar. Se não chover, leve ou não, eu não menti. Por isso F ⇒ qualquer coisa é V (“vacuamente verdadeira”).</p></div>
+  <div class="callout warn"><div class="ct">Português ambíguo (Lista 05, ex. 7 e 8)</div><p>“Sobremesa: sorvete ou pudim” costuma ser exclusivo; “desconto para estudante ou idoso” é inclusivo. “Se você terminar a lição, pode jogar” costuma ser entendido como “se e somente se”, mas logicamente é só “se”. Em matemática, “ou” é sempre inclusivo e “se… então” é sempre ⇒.</p></div>
+
+  <h2>6.2 Tabelas-verdade e equivalência</h2>
+  <p>Com n variáveis a tabela tem <b>2ⁿ linhas</b> (princípio multiplicativo). Duas expressões são <b>equivalentes</b> (escrevemos ≡ ou =) quando têm a mesma coluna final em todas as linhas.</p>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 05, ex. 2): s ⇒ t ≡ ¬s ∨ t</div>
+  <table><tr><th>s</th><th>t</th><th>¬s</th><th>¬s ∨ t</th><th>s ⇒ t</th></tr>
+  <tr><td>V</td><td>V</td><td>F</td><td>V</td><td>V</td></tr><tr><td>V</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><td>F</td><td>V</td><td>V</td><td>V</td><td>V</td></tr><tr><td>F</td><td>F</td><td>V</td><td>V</td><td>V</td></tr></table>
+  <p>As duas últimas colunas coincidem.</p></div>
+  <p>Uma <b>tautologia</b> é V em todas as linhas (ex.: p ∨ ¬p); uma <b>contradição</b> é F em todas (p ∧ ¬p).</p>
+
+  <h2>6.3 Leis de equivalência</h2>
+  <table class="wide">
+    <tr><th>nome</th><th>lei</th></tr>
+    <tr><td>De Morgan</td><td>¬(p ∧ q) ≡ ¬p ∨ ¬q     ¬(p ∨ q) ≡ ¬p ∧ ¬q</td></tr>
+    <tr><td>distributivas</td><td>p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)     p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)</td></tr>
+    <tr><td>dupla negação</td><td>¬¬p ≡ p</td></tr>
+    <tr><td>implicação</td><td>p ⇒ q ≡ ¬p ∨ q</td></tr>
+    <tr><td>contrapositiva</td><td>p ⇒ q ≡ ¬q ⇒ ¬p</td></tr>
+    <tr><td>bicondicional</td><td>p ⇔ q ≡ (p ⇒ q) ∧ (q ⇒ p) ≡ (p ∧ q) ∨ (¬p ∧ ¬q)</td></tr>
+    <tr><td>ou exclusivo</td><td>p ⊕ q ≡ (p ∧ ¬q) ∨ (¬p ∧ q) ≡ ¬(p ⇔ q)</td></tr>
+    <tr><td>absorção / identidade</td><td>p ∨ (p ∧ q) ≡ p     p ∧ V ≡ p     p ∨ F ≡ p     p ∧ ¬p ≡ F</td></tr>
+  </table>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 05, ex. 6): ¬((s ∨ t) ∧ (s ∨ ¬t)) ≡ ¬s</div><p>Pela distributiva ao contrário, (s ∨ t) ∧ (s ∨ ¬t) ≡ s ∨ (t ∧ ¬t) ≡ s ∨ F ≡ s. Negando: ¬s.</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 05, ex. 12): quem distribui sobre quem?</div><p>∨ distribui sobre ∧ (lei acima). ∧ distribui sobre ⊕: p ∧ (q ⊕ r) ≡ (p ∧ q) ⊕ (p ∧ r) (com p = F os dois lados dão F; com p = V os dois viram q ⊕ r). ∨ <b>não</b> distribui sobre ⊕: com p = V, o lado esquerdo é V e o direito é V ⊕ V = F.</p></div>
+
+  <h2>6.4 Da tabela à fórmula (forma normal disjuntiva)</h2>
+  <p>Dada qualquer coluna final desejada, dá para construir uma fórmula com ¬, ∧, ∨ (Lista 05, ex. 10): para cada linha com resultado V, escreva o “e” das variáveis (negadas onde valem F); depois junte essas cláusulas com “ou”. Exemplo: coluna V, F, F, V para (s, t) = VV, VF, FV, FF dá (s ∧ t) ∨ (¬s ∧ ¬t), que é s ⇔ t.</p>
+  <div class="callout deep"><div class="ct">Aprofundando (Lista 05, ex. 11)</div><p>Basta {¬, ∧}: troque p ∨ q por ¬(¬p ∧ ¬q) (De Morgan). Ou {¬, ∨}. Só um dos três não basta: com só ∧ ou só ∨, se todas as variáveis forem V, o resultado é V, então não dá para fazer ¬. Com só ¬ não se combinam duas variáveis. (O conectivo NAND sozinho basta, como em Sistemas Digitais.)</p></div>
+
+  <h2>6.5 Predicados e quantificadores</h2>
+  <p>Um <b>predicado</b> p(x) vira proposição quando escolhemos x num <b>universo</b> U. O <b>conjunto-verdade</b> é {x ∈ U : p(x) é V}.</p>
+  <ul>
+    <li><b>∀x ∈ U (p(x))</b>: “para todo x em U, p(x)”. É V se o conjunto-verdade é U inteiro.</li>
+    <li><b>∃x ∈ U (p(x))</b>: “existe x em U com p(x)”. É V se o conjunto-verdade não é vazio.</li>
+  </ul>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 05, ex. 19)</div><p>(a) ∀z ∈ Z⁺ (z² + 6z + 10 &gt; 20): <b>F</b>, z = 1 dá 17. (b) ∀z ∈ Z (z² − z ≥ 0): <b>V</b>, z(z−1) é produto de inteiros consecutivos, nunca negativo. (c) ∃z ∈ Z⁺ (z − z² &gt; 0): <b>F</b>, precisaria 0 &lt; z &lt; 1. (d) ∃z ∈ Z (z² − z = 6): <b>V</b>, z = 3 (ou −2).</p></div>
+  <div class="callout warn"><div class="ct">O universo importa (Lista 05, ex. 13)</div><p>(x − 2)² + 1 ≤ 2 ⇔ |x − 2| ≤ 1. Nos inteiros positivos: {1, 2, 3}. Nos reais: o intervalo [1, 3]. Ampliar o universo nunca diminui o conjunto-verdade (os antigos continuam lá), mas pode aumentar.</p></div>
+
+  <h2>6.6 Negando quantificadores</h2>
+  <div class="formula">¬∀x p(x) ≡ ∃x ¬p(x)      ¬∃x p(x) ≡ ∀x ¬p(x)</div>
+  <p>“Nem todo aluno passou” = “existe aluno que não passou”. “Não existe primo par maior que 2” = “todo primo maior que 2 é ímpar”. Para negar uma frase longa, empurre o ¬ para dentro, trocando ∀ ↔ ∃ e aplicando De Morgan:</p>
+  <div class="callout ex"><div class="ct">Exemplo</div><p>¬ ∀ε&gt;0 ∃δ&gt;0 (p(ε, δ) ⇒ q(ε, δ))<br>≡ ∃ε&gt;0 ∀δ&gt;0 ¬(p ⇒ q)<br>≡ ∃ε&gt;0 ∀δ&gt;0 (p ∧ ¬q).</p><p>Lembre: ¬(p ⇒ q) ≡ ¬(¬p ∨ q) ≡ p ∧ ¬q. A negação de uma implicação <b>não</b> é outra implicação.</p></div>
+  <div class="callout key"><div class="ct">Ordem dos quantificadores importa</div><p>∀x ∃y (y &gt; x) nos inteiros: “para cada x há um maior”: V. ∃y ∀x (y &gt; x): “há um inteiro maior que todos”: F. Quantificadores <b>iguais</b> comutam (∀x∀y = ∀y∀x); <b>diferentes</b> não. Em ∀x ∃y, o y pode depender de x.</p></div>
+  <div class="callout ex"><div class="ct">∃ e ∨ combinam, ∃ e ∧ não (Lista 05, ex. 24)</div><p>∃x p(x) ∨ ∃y q(y) ≡ ∃z (p(z) ∨ q(z)). Mas ∃x p(x) ∧ ∃y q(y) não implica ∃z (p(z) ∧ q(z)): existe par e existe ímpar, mas nenhum número é par e ímpar. (Dualmente, ∀ combina com ∧.)</p></div>
+  <div class="callout ex"><div class="ct">Escrevendo definições com quantificadores (Lista 05, ex. 16 e 22)</div><p>n é primo: n &gt; 1 ∧ ∀a ∀b ((a·b = n ∧ a &gt; 0 ∧ b &gt; 0) ⇒ (a = 1 ∨ b = 1)). “Existe um e apenas um primo par”: ∃x (p(x) ∧ q(x) ∧ ∀y ((p(y) ∧ q(y)) ⇒ r(y, x))), onde r(y, x) é “y = x”.</p></div>
+  <div class="callout deep"><div class="ct">Universos restritos (Lista 05, ex. 21)</div><p>“∀x ∈ U₁ p(x)”, com U₁ = {x : q(x)}, é o mesmo que ∀x ∈ U₂ (q(x) <b>⇒</b> p(x)), e não com ∧. Já “∃x ∈ U₁ p(x)” é o mesmo que ∃x ∈ U₂ (q(x) <b>∧</b> p(x)), e não com ⇒. Regra: ∀ anda com ⇒, ∃ anda com ∧.</p></div>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) Monte a tabela de (s ⇒ t) ∧ (t ⇒ u). (b) Escreva sem nenhuma negação: “não é verdade que todo inteiro positivo é soma de dois quadrados”. (c) ∀x ∈ Z ∃y ∈ Z (x = y² ∨ x é primo) é V ou F?</p><p><i>Respostas:</i> (a) 8 linhas; é V exatamente em VVV, FVV, FFV, FFF. (b) Existe um inteiro positivo que não é soma de dois quadrados (ex.: 3); sem “não”: existe n &gt; 0 tal que, para todos a e b, a² + b² ≠ n. (c) F: x = 6 não é quadrado nem primo.</p></div>
+</section>
+
+<!-- ===================================================== CAP 7 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 7</div><h1>Técnicas de demonstração</h1>
+  <div class="goal">Objetivo: escolher e escrever a técnica certa: prova direta, contrapositiva, por contradição, por casos e por contraexemplo; entender recíproca e contrapositiva.</div><div class="src">Base: Lista 05 (ex. 26 a 35)</div></div>
+
+  <h2>7.1 Recíproca, contrapositiva e inversa</h2>
+  <table class="wide">
+    <tr><th>nome</th><th>forma</th><th>equivale a p ⇒ q?</th></tr>
+    <tr><td>original</td><td>p ⇒ q</td><td>sim</td></tr>
+    <tr><td><b>contrapositiva</b></td><td>¬q ⇒ ¬p</td><td><b>sim, sempre</b></td></tr>
+    <tr><td>recíproca</td><td>q ⇒ p</td><td>não</td></tr>
+    <tr><td>inversa</td><td>¬p ⇒ ¬q</td><td>não (é a contrapositiva da recíproca)</td></tr>
+  </table>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 05, ex. 26)</div><p>“Se a mangueira tem 18 m, ela alcança os tomateiros.” Recíproca: se alcança, tem 18 m. Contrapositiva: se não alcança, não tem 18 m.</p><p>“George caminha <b>somente se</b> Mary caminha” é <b>George ⇒ Mary</b> (George caminhar exige Mary). Contrapositiva: se Mary não caminha, George não caminha. “Pamela recita <b>se</b> André pede” é André ⇒ Pamela.</p></div>
+  <div class="callout key"><div class="ct">“p somente se q” = “p ⇒ q”</div><p>“Se” introduz a <b>hipótese</b>; “somente se” introduz a <b>conclusão</b>. “q é necessário para p” = p ⇒ q; “p é suficiente para q” = p ⇒ q.</p></div>
+
+  <h2>7.2 Prova direta</h2>
+  <p>Para provar ∀x (p(x) ⇒ q(x)): tome um x <b>arbitrário</b>, suponha p(x) e deduza q(x), passo a passo, usando definições.</p>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 05, ex. 27)</div><p><b>Afirmação:</b> se m é par e n é ímpar, então m + n é ímpar.<br><b>Prova.</b> Sejam m e n inteiros quaisquer com m par e n ímpar. Pela definição, m = 2a e n = 2b + 1 para inteiros a, b. Então m + n = 2a + 2b + 1 = 2(a + b) + 1, e como a + b é inteiro, m + n é ímpar. ∎</p></div>
+  <div class="callout warn"><div class="ct">Erro comum</div><p>Usar a <b>mesma letra</b> para os dois: “m = 2k e n = 2k + 1” prova só o caso n = m + 1. Cada número ganha sua própria variável. E verificar alguns exemplos <b>não</b> é provar um “para todo”.</p></div>
+
+  <h2>7.3 Prova pela contrapositiva</h2>
+  <p>Às vezes ¬q ⇒ ¬p é bem mais fácil. Como são equivalentes, provar uma prova a outra.</p>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 05, ex. 30)</div><p><b>Afirmação:</b> para todo real x, se x² − 2x ≠ −1, então x ≠ 1.<br><b>Prova (contrapositiva).</b> Suponha x = 1. Então x² − 2x = 1 − 2 = −1. ∎<br><b>Segunda prova (direta).</b> x² − 2x ≠ −1 ⇔ x² − 2x + 1 ≠ 0 ⇔ (x − 1)² ≠ 0 ⇔ x ≠ 1. ∎</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 05, ex. 32)</div><p><b>Se x³ &gt; 8, então x &gt; 2.</b> Contrapositiva: se x ≤ 2, então x³ ≤ 8. Como t ↦ t³ é crescente nos reais, x ≤ 2 dá x³ ≤ 2³ = 8. ∎</p></div>
+
+  <h2>7.4 Prova por contradição (redução ao absurdo)</h2>
+  <p>Para provar p: suponha <b>¬p</b> e chegue a algo impossível (uma contradição r ∧ ¬r). Então ¬p não pode valer, e p vale.</p>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 05, ex. 33): √3 é irracional</div><p><b>Prova.</b> Suponha que √3 = a/b com a, b inteiros positivos e a fração <b>irredutível</b> (mdc(a, b) = 1). Então a² = 3b², logo 3 | a². Como 3 é primo, 3 | a: a = 3c. Daí 9c² = 3b², b² = 3c², e pelo mesmo argumento 3 | b. Então 3 divide a e b, contradizendo mdc(a, b) = 1. ∎</p></div>
+  <div class="callout ex"><div class="ct">Exemplo clássico: infinitos primos</div><p>Suponha que só existem os primos p₁, …, pₖ. Considere N = p₁p₂···pₖ + 1. Nenhum pᵢ divide N (sobra resto 1). Mas N &gt; 1 tem algum fator primo, que não está na lista. Contradição. ∎</p></div>
+  <div class="callout intuit"><div class="ct">Contradição × contrapositiva</div><p>Para provar p ⇒ q por contradição, suponha p <b>e</b> ¬q e chegue a um absurdo qualquer. Na contrapositiva, suponha ¬q e chegue <b>especificamente</b> a ¬p. A contrapositiva é um caso particular, e costuma ficar mais limpa.</p></div>
+
+  <h2>7.5 Prova por casos</h2>
+  <p>Divida em casos que cobrem tudo e prove cada um. Exemplo: n² + n é par para todo inteiro n. Caso n par: n = 2a, n² + n = 2(2a² + a). Caso n ímpar: n = 2a + 1, n² + n = (2a+1)(2a+2) = 2(2a+1)(a+1). ∎</p>
+
+  <h2>7.6 Demonstrar ou refutar: contraexemplos</h2>
+  <p>Para mostrar que ∀x p(x) é <b>falsa</b>, basta <b>um</b> x com ¬p(x). Para mostrar que ∃x p(x) é verdadeira, basta exibir um x.</p>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 05, ex. 34)</div><p>“Para todo n primo, 12 e n³ − n² + n têm fator em comum.” Teste: n = 2 dá 6 (fator 2), n = 3 dá 21 (fator 3), n = 5 dá 105 (fator 3)… e n = 7 dá 7·43 = 301, que é ímpar e não é múltiplo de 3: mdc(12, 301) = 1. <b>Falsa</b>, contraexemplo n = 7. (Testar só os primeiros casos teria enganado!)</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 05, ex. 35)</div><p>“Para todos inteiros b, c, d, se x é racional e x² + bx + c = d, então x é inteiro.” <b>Verdadeira.</b> x² + bx + (c − d) = 0 com coeficiente líder 1. Se x = r/s irredutível, multiplicando por s²: r² = −s(br + (c−d)s), então s | r², e como mdc(r, s) = 1, s = ±1. (Teorema das raízes racionais.)</p></div>
+
+  <h2>7.7 Regras de inferência</h2>
+  <table class="wide">
+    <tr><th>regra</th><th>de</th><th>conclua</th></tr>
+    <tr><td>modus ponens</td><td>p e p ⇒ q</td><td>q</td></tr>
+    <tr><td>modus tollens</td><td>¬q e p ⇒ q</td><td>¬p</td></tr>
+    <tr><td>silogismo</td><td>p ⇒ q e q ⇒ r</td><td>p ⇒ r</td></tr>
+    <tr><td>conjunção / simplificação</td><td>p e q / p ∧ q</td><td>p ∧ q / p</td></tr>
+    <tr><td>prova de “se e somente se”</td><td>p ⇒ q e q ⇒ p</td><td>p ⇔ q</td></tr>
+  </table>
+  <div class="callout warn"><div class="ct">Falácias</div><p><b>Afirmar o consequente:</b> de p ⇒ q e q, concluir p (errado: é usar a recíproca). <b>Negar o antecedente:</b> de p ⇒ q e ¬p, concluir ¬q (errado: é usar a inversa). A Lista 05 (ex. 29) pergunta justamente: p ⇒ q equivale a ¬p ⇒ ¬q? Não.</p></div>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) Prove que o produto de dois ímpares é ímpar. (b) Prove que, se n² é par, então n é par. (c) Por que “se n é par, n² é par” sozinho não prova (b)?</p><p><i>Respostas:</i> (a) (2a+1)(2b+1) = 4ab + 2a + 2b + 1 = 2(2ab + a + b) + 1. (b) Contrapositiva: se n é ímpar, n² é ímpar, que é o item (a) com os dois fatores iguais. (c) É a recíproca de (b), que não é equivalente.</p></div>
+</section>

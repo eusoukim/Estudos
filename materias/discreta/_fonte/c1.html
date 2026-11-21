@@ -1,0 +1,170 @@
+<!-- ===================================================== CAP 1 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 1</div><h1>Princípios de contagem</h1>
+  <div class="goal">Objetivo: contar sem listar. Somar quando os casos são separados, multiplicar quando as escolhas são feitas em etapas, e reconhecer na hora se a ordem importa e se pode repetir.</div><div class="src">Base: Lista 01 (contagem), Prova 01 questões 1 e 2</div></div>
+
+  <h2>1.1 Por que contar?</h2>
+  <p>Em computação, contar responde perguntas como: quantas senhas de 8 caracteres existem (e quanto tempo um ataque de força bruta leva), quantas comparações um algoritmo faz no pior caso, quantos caminhos existem numa rede. Listar tudo é impossível quando os números ficam grandes, então precisamos de <b>princípios</b> que transformem a contagem em contas.</p>
+  <div class="callout intuit"><div class="ct">Intuição</div><p>Quase todo problema de contagem é resolvido com só três perguntas: (1) eu estou <b>escolhendo em etapas</b> ou <b>separando em casos</b>? (2) a <b>ordem</b> importa? (3) pode <b>repetir</b>? O resto do capítulo é aprender a responder essas três perguntas com segurança.</p></div>
+
+  <h2>1.2 Princípio aditivo (da soma)</h2>
+  <p>Se um conjunto é a união de partes <b>disjuntas</b> (sem elementos em comum), o tamanho do todo é a soma dos tamanhos das partes:</p>
+  <div class="formula">|A₁ ∪ A₂ ∪ … ∪ Aₘ| = |A₁| + |A₂| + … + |Aₘ|   (se os Aᵢ são disjuntos dois a dois)</div>
+  <p>Use quando o problema se divide em <b>casos que não se sobrepõem</b>: “ou é assim, ou é assado”.</p>
+  <div class="callout ex"><div class="ct">Exemplo</div><p>Uma senha tem 1 ou 2 caracteres, cada um uma letra (26) ou dígito (10). Com 1 caractere: 36. Com 2: 36·36 = 1296. Total: 36 + 1296 = <b>1332</b>. Os casos “tamanho 1” e “tamanho 2” não se misturam, então somamos.</p></div>
+  <div class="callout warn"><div class="ct">Cuidado</div><p>Se as partes se sobrepõem, somar conta duas vezes quem está na interseção. Para dois conjuntos: |A ∪ B| = |A| + |B| − |A ∩ B| (inclusão-exclusão).</p></div>
+
+  <h2>1.3 Princípio multiplicativo (do produto)</h2>
+  <p>Se uma escolha é feita em <b>etapas</b>, com m₁ opções na 1ª etapa, m₂ na 2ª (qualquer que tenha sido a 1ª), e assim por diante, o total é o produto:</p>
+  <div class="formula">total = m₁ · m₂ · … · mₖ</div>
+  <p>O que importa é que o <b>número</b> de opções de cada etapa não dependa das escolhas anteriores (as opções em si podem mudar). Uma árvore de decisão mostra o porquê: cada caminho da raiz até uma folha é uma escolha completa.</p>
+  {{fig:arvore_produto|Árvore de decisão: 2 pães e 3 molhos dão 2 · 3 = 6 folhas, uma por lanche.|430px}}
+  <div class="callout ex"><div class="ct">Exemplo (Lista 01, ex. 14)</div><p>Lanche: 5 pães, 3 opções de molho (manteiga, maionese, nada), 3 carnes, 3 queijos. Total: 5 · 3 · 3 · 3 = <b>135</b>.</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 01, ex. 18)</div><p>Números de 5 dígitos: o primeiro não pode ser 0, então 9 · 10 · 10 · 10 · 10 = 90 000. Sem dois dígitos consecutivos iguais: 9 para o primeiro, e cada um dos outros 4 tem 9 opções (qualquer dígito menos o anterior): 9⁵ = 59 049. Com <b>pelo menos um</b> par consecutivo igual: 90 000 − 59 049 = <b>30 951</b>.</p></div>
+  <div class="callout key"><div class="ct">Ideia-chave</div><p>“Pelo menos um” quase sempre fica mais fácil pelo <b>complemento</b>: conte tudo e tire os que têm “nenhum”. Isso é o princípio aditivo usado ao contrário (princípio da subtração).</p></div>
+
+  <h2>1.4 Listas com repetição: nᵏ</h2>
+  <p>Uma <b>k-lista</b> (ou sequência de tamanho k) de um conjunto com n elementos é uma escolha ordenada de k elementos, <b>podendo repetir</b>. Cada posição tem n opções, então há <b>nᵏ</b> listas.</p>
+  <ul>
+    <li>Códigos de 10 letras usando só D e C: 2¹⁰ = 1024 (Prova 01, questão 1).</li>
+    <li>Distribuir k frutas <b>distintas</b> para n crianças, sem restrição: cada fruta escolhe a sua criança, nᵏ.</li>
+    <li>Funções de um conjunto S (s elementos) em T (t elementos): cada elemento de S escolhe sua imagem, <b>tˢ</b> funções.</li>
+  </ul>
+  <div class="callout warn"><div class="ct">Cuidado</div><p>Em “k frutas para n crianças” a base é o número de <b>destinos</b> (crianças), e o expoente é o número de <b>objetos que escolhem</b> (frutas): nᵏ, não kⁿ. Pergunte sempre: “quem escolhe quem?”.</p></div>
+
+  <h2>1.5 Listas sem repetição: arranjos e permutações</h2>
+  <p>Se não pode repetir, a 1ª posição tem n opções, a 2ª tem n − 1, …, a k-ésima tem n − k + 1:</p>
+  <div class="formula">n<sup><u>k</u></sup> = n(n−1)(n−2)···(n−k+1) = n! / (n−k)!</div>
+  <p>Esse número se chama <b>arranjo</b> (ou potência fatorial decrescente, lida “n elevado a k decrescente”). Quando k = n, todos os elementos são ordenados: são as <b>permutações</b>, em número <b>n!</b>.</p>
+  <div class="callout ex"><div class="ct">Exemplos</div><p>Presidente e secretário num clube de 10: 10 · 9 = 90. Primeira e segunda carta de um baralho: 52 · 51 = 2652. Coordenador, vice e secretário entre 12 monitores: 12 · 11 · 10 = 1320 (Prova 01). Atribuir 3 servidores distintos a monitores distintos entre 5: 5 · 4 · 3 = 60.</p></div>
+  <div class="callout deep"><div class="ct">Aprofundando</div><p>Contar k-listas sem repetição é o mesmo que contar <b>funções injetoras</b> de um conjunto de k elementos num de n elementos: cada elemento recebe uma imagem diferente. Se k &gt; n, não existe nenhuma (n − k + 1 ≤ 0 aparece no produto e zera tudo). Esse é o <b>princípio da casa dos pombos</b>: n + 1 pombos em n casas obrigam duas a dividir.</p></div>
+
+  <h2>1.6 Subconjuntos: quando a ordem não importa</h2>
+  <p>Escolher 2 cartas de uma vez (sem ordem) é diferente de tirar uma primeira e uma segunda. Cada par {A, B} aparece <b>duas vezes</b> entre as listas: (A, B) e (B, A). Por isso o número de pares é 52 · 51 / 2 = 1326.</p>
+  <p>Em geral, cada subconjunto de k elementos corresponde a exatamente <b>k!</b> listas (as k! ordens dele). Então:</p>
+  <div class="formula">número de subconjuntos de k elementos = n<sup><u>k</u></sup> / k! = n! / (k!(n−k)!) = {{C:n|k}}</div>
+  <p>Esse é o <b>coeficiente binomial</b> {{C:n|k}}, lido “n escolhe k”, e conta as <b>combinações</b>. No texto também escrevemos C(n, k).</p>
+  <div class="callout ex"><div class="ct">Exemplos</div><p>Torneio em que cada um de 5 times joga contra cada outro uma vez: cada jogo é um par de times, {{C:5|2}} = 10 jogos. Comitê de 2 num clube de 10: {{C:10|2}} = 45. Equipe de 4 entre 12 monitores: {{C:12|4}} = 495.</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (combinando)</div><p>Presidente <b>e</b> conselho de 2 pessoas (presidente fora do conselho), clube de 10: escolha o presidente (10) e depois o conselho entre os 9 restantes ({{C:9|2}} = 36): 10 · 36 = <b>360</b>.</p></div>
+
+  <h2>1.7 A tabela das quatro situações</h2>
+  <p>Escolher k objetos de um total de n. Duas perguntas definem a fórmula:</p>
+  <table class="wide">
+    <tr><th></th><th>a ordem importa</th><th>a ordem não importa</th></tr>
+    <tr><th>pode repetir</th><td><b>nᵏ</b><br>(listas, senhas, funções)</td><td><b>{{C:n+k−1|k}}</b><br>(multiconjuntos, cap. 3)</td></tr>
+    <tr><th>não pode repetir</th><td><b>n!/(n−k)!</b><br>(arranjos, cargos distintos)</td><td><b>{{C:n|k}}</b><br>(subconjuntos, comitês)</td></tr>
+  </table>
+  <div class="callout key"><div class="ct">Ideia-chave</div><p>A Prova 01 (questão 2) cobrou exatamente esta tabela: equipe de 4 → {{C:12|4}}; três cargos distintos → 12·11·10; 10 camisetas <b>idênticas</b> para 12 monitores → {{C:21|10}}; 3 servidores distintos para monitores distintos → 5·4·3.</p></div>
+
+  <h2>1.8 Caminhos na grade e bijeções</h2>
+  <p>Um robô anda numa malha de 6 quarteirões na horizontal e 4 na vertical, só para a <b>direita</b> (D) ou para <b>cima</b> (C). Quantos caminhos vão de X a Y?</p>
+  {{fig:grade|Todo caminho de X a Y é uma palavra com 6 D e 4 C. Escolher onde ficam os 4 C define o caminho.|440px}}
+  <p>Todo caminho tem 10 passos, 6 D e 4 C. Anotando os passos em ordem, cada caminho vira um código de 10 letras com exatamente 4 C. E todo código assim, executado a partir de X, termina em Y sem sair da malha. Essa correspondência é uma <b>bijeção</b> (casamento perfeito, um para um, sem sobras), então os dois conjuntos têm o mesmo tamanho: escolher as 4 posições dos C entre 10 dá <b>{{C:10|4}} = 210</b> caminhos.</p>
+  <div class="callout key"><div class="ct">Ideia-chave</div><p><b>Princípio da bijeção</b>: se existe uma correspondência um para um entre A e B, então |A| = |B|. É a forma elegante de contar: transforme o problema difícil num problema que você já sabe contar. Para justificar a bijeção, mostre os dois sentidos (caminho → código e código → caminho), como na resolução da Prova 01.</p></div>
+
+  <h2>1.9 Contando operações de algoritmos</h2>
+  <p>No <i>insertion sort</i>, a i-ésima passagem compara o elemento novo com os anteriores até achar seu lugar: no máximo i − 1 comparações. No pior caso (lista em ordem <b>decrescente</b>), o total é</p>
+  <div class="formula">1 + 2 + … + (n−1) = n(n−1)/2 = {{C:n|2}}</div>
+  <p>Não é coincidência: no pior caso, <b>todo par</b> de elementos é comparado exatamente uma vez.</p>
+  <div class="callout deep"><div class="ct">Truque de Gauss</div><p>Escreva S = 1 + 2 + … + (n−1) e embaixo S = (n−1) + … + 2 + 1. Somando coluna a coluna, cada coluna dá n, e há n − 1 colunas: 2S = n(n−1). No capítulo 8 vamos provar fórmulas assim por indução.</p></div>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) Quantas casquinhas de 2 bolas existem com 10 sabores, se a ordem não importa e as duas bolas podem ser do mesmo sabor? (b) E se a ordem importa? (c) Um clube com 2n pessoas quer formar n duplas. De quantas maneiras?</p><p><i>Respostas:</i> (a) {{C:10|2}} + 10 = 55 (sabores diferentes + iguais), que é {{C:11|2}}. (b) 10² = 100. (c) (2n)!/(2ⁿ n!): ordene todos ((2n)!), agrupe de 2 em 2, e divida pela ordem dentro de cada dupla (2ⁿ) e pela ordem das duplas (n!).</p></div>
+</section>
+
+<!-- ===================================================== CAP 2 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 2</div><h1>Coeficientes binomiais e funções</h1>
+  <div class="goal">Objetivo: dominar {{C:n|k}}, o triângulo de Pascal e o teorema binomial, e aprender a provar identidades por contagem dupla. Classificar funções em injetoras, sobrejetoras e bijetoras.</div><div class="src">Base: Lista 01 (ex. 21 a 24), Lista 02 (ex. 1 a 11)</div></div>
+
+  <h2>2.1 Funções entre conjuntos finitos</h2>
+  <p>Uma <b>função</b> f: S → T associa a cada elemento de S exatamente um elemento de T. Três tipos importam:</p>
+  <ul>
+    <li><b>Injetora</b> (um para um): elementos diferentes têm imagens diferentes. Se f(x) = f(y), então x = y.</li>
+    <li><b>Sobrejetora</b> (sobre): todo elemento de T é imagem de alguém.</li>
+    <li><b>Bijetora</b>: injetora e sobrejetora ao mesmo tempo. Forma um casamento perfeito entre S e T, e então |S| = |T|.</li>
+  </ul>
+  <table>
+    <tr><th>quantas funções S → T (|S| = s, |T| = t)</th><th>fórmula</th></tr>
+    <tr><td>todas</td><td>tˢ</td></tr>
+    <tr><td>injetoras (exige s ≤ t)</td><td>t(t−1)···(t−s+1)</td></tr>
+    <tr><td>bijetoras (exige s = t)</td><td>t!</td></tr>
+  </table>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 02, ex. 1)</div><p>De {1, 2, 3} em {a, b} há 2³ = 8 funções. Nenhuma é injetora (3 elementos não cabem sem repetir em 2). Sobrejetoras: todas menos as duas constantes (tudo em a, tudo em b): 6.</p></div>
+  <div class="callout key"><div class="ct">Ideia-chave</div><p>Se |S| = |T| = n é finito, f é injetora <b>se e somente se</b> é sobrejetora. Injetora: as n imagens são distintas, logo ocupam n elementos de T, ou seja, todos. Sobrejetora: as n imagens cobrem n elementos, então nenhuma pode repetir. Isso falha para conjuntos infinitos (f(x) = 2x nos naturais é injetora e não é sobrejetora).</p></div>
+
+  <h2>2.2 A fórmula e a simetria</h2>
+  <div class="formula">{{C:n|k}} = n! / (k!(n−k)!)   para 0 ≤ k ≤ n   (e vale 0 se k &lt; 0 ou k &gt; n)</div>
+  <p><b>Simetria:</b> {{C:n|k}} = {{C:n|n−k}}. Prova por contagem: escolher os k que <b>entram</b> é o mesmo que escolher os n − k que <b>ficam de fora</b>. A função “subconjunto ↦ complemento” é uma bijeção. Por isso {{C:12|3}} = {{C:12|9}} = 220.</p>
+  <div class="callout key"><div class="ct">Ideia-chave: contagem dupla</div><p>Para provar uma identidade “conceitualmente”, conte <b>o mesmo conjunto de dois jeitos</b>. Os dois resultados precisam ser iguais. É o que a lista chama de “explicação mais conceitual” em vez de só manipular fatoriais.</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 01, ex. 9)</div><p>Por que n·{{C:n−1|2}} = {{C:n|2}}·(n−2)? Conte as formas de escolher um <b>presidente</b> e uma <b>dupla de conselheiros</b> (presidente fora da dupla). Jeito 1: presidente primeiro (n), depois a dupla entre os n−1 restantes. Jeito 2: dupla primeiro ({{C:n|2}}), depois o presidente entre os n−2 restantes.</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 01, ex. 23)</div><p>{{C:n|k}}{{C:k|j}} = {{C:n|j}}{{C:n−j|k−j}}. Conte comitês de k pessoas com j líderes dentro. Jeito 1: escolha o comitê, depois os líderes dentro dele. Jeito 2: escolha os j líderes direto entre os n, depois complete o comitê com k − j pessoas entre as n − j restantes.</p></div>
+
+  <h2>2.3 Triângulo de Pascal</h2>
+  <div class="formula">{{C:n|k}} = {{C:n−1|k−1}} + {{C:n−1|k}}   (0 &lt; k &lt; n)</div>
+  <p><b>Prova por contagem:</b> separe os subconjuntos de k elementos de {1, …, n} em dois casos disjuntos. Os que <b>contêm</b> o elemento n: falta escolher k − 1 entre os outros n − 1. Os que <b>não contêm</b> n: escolho os k todos entre os n − 1. Princípio aditivo.</p>
+  {{fig:pascal|Cada número é a soma dos dois acima dele. Linha n = coeficientes de (x + y)ⁿ.|460px}}
+  <div class="callout ex"><div class="ct">Exemplo (Lista 02, ex. 8)</div><p>Para achar {{C:9|6}} com a tabela até n = 6, você não precisa das linhas 7, 8 e 9 inteiras: {{C:9|6}} depende de {{C:8|5}} e {{C:8|6}}, que dependem de {{C:7|4}}, {{C:7|5}}, {{C:7|6}}, que dependem só da linha 6. Linha 7: 35, 21, 7. Linha 8: 56, 28. Linha 9: 56 + 28 = <b>84</b>.</p></div>
+
+  <h2>2.4 Teorema binomial</h2>
+  <div class="formula">(x + y)ⁿ = Σₖ₌₀ⁿ {{C:n|k}} xⁿ⁻ᵏ yᵏ</div>
+  <p><b>Por quê:</b> (x + y)ⁿ = (x + y)(x + y)···(x + y), n fatores. Ao distribuir, cada termo vem de escolher x ou y em <b>cada</b> fator. O termo xⁿ⁻ᵏyᵏ aparece uma vez para cada forma de escolher <b>quais k fatores</b> contribuem com y: {{C:n|k}} vezes.</p>
+  <div class="callout ex"><div class="ct">Exemplo</div><p>(x + y)⁴ = x⁴ + 4x³y + 6x²y² + 4xy³ + y⁴. O coeficiente 6 de x²y² conta as {{C:4|2}} formas de escolher os 2 fatores (de 4) que dão y: yyxx, yxyx, yxxy, xyyx, xyxy, xxyy.</p></div>
+  <p>Consequências, trocando x e y por números:</p>
+  <ul>
+    <li>x = y = 1: Σ {{C:n|k}} = 2ⁿ. Cada subconjunto de um conjunto de n elementos é contado uma vez (cada elemento entra ou não: 2ⁿ).</li>
+    <li>x = 1, y = −1: Σ (−1)ᵏ {{C:n|k}} = 0 (para n ≥ 1). Há tantos subconjuntos de tamanho par quanto de tamanho ímpar.</li>
+    <li>Derivando (1 + x)ⁿ = Σ {{C:n|k}} xᵏ e pondo x = 1: Σ k{{C:n|k}} = n2ⁿ⁻¹ (Lista 02, ex. 10).</li>
+  </ul>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) Escreva a linha n = 8 do triângulo. (b) Verdadeiro ou falso: {{C:n|k}} = {{C:n−2|k−2}} + {{C:n−2|k−1}} + {{C:n−2|k}}?</p><p><i>Respostas:</i> (a) 1 8 28 56 70 56 28 8 1. (b) Falso: com n = 4, k = 2 fica 6 ≠ 1 + 2 + 1 = 4. Aplicando Pascal duas vezes, o certo é {{C:n|k}} = {{C:n−2|k−2}} + <b>2</b>{{C:n−2|k−1}} + {{C:n−2|k}} (os elementos n−1 e n: entram os dois, só um deles de dois jeitos, ou nenhum).</p></div>
+</section>
+
+<!-- ===================================================== CAP 3 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 3</div><h1>Relações, equivalência e o princípio do quociente</h1>
+  <div class="goal">Objetivo: reconhecer as quatro propriedades de uma relação, identificar relações de equivalência e suas classes, e usar o princípio do quociente e os multiconjuntos (estrelas e barras) para contar.</div><div class="src">Base: Lista 02 (ex. 12 a 19), Entrega 01, Prova 01 questão 3</div></div>
+
+  <h2>3.1 O que é uma relação</h2>
+  <p>Uma <b>relação</b> ∼ sobre um conjunto S diz, para cada par ordenado (x, y), se x ∼ y ou não. Formalmente, é um subconjunto de S × S. Exemplos: “x divide y”, “x &lt; y”, “x e y estão na mesma pasta”, “x + y é par”.</p>
+  <p>Num conjunto pequeno, dá para desenhar a relação como uma <b>grade</b>: marque o ponto (x, y) quando x ∼ y. A diagonal são os pares (x, x).</p>
+  {{fig:rel_diag|À esquerda, uma relação de equivalência (blocos quadrados ao longo da diagonal). À direita, x &lt; y (só acima da diagonal).|460px}}
+
+  <h2>3.2 As quatro propriedades</h2>
+  <table class="wide">
+    <tr><th>propriedade</th><th>definição</th><th>no desenho</th><th>para negar</th></tr>
+    <tr><td><b>reflexiva</b></td><td>x ∼ x para todo x</td><td>diagonal inteira marcada</td><td>um x com x ≁ x</td></tr>
+    <tr><td><b>simétrica</b></td><td>x ∼ y ⇒ y ∼ x</td><td>espelhado na diagonal</td><td>um par com x ∼ y e y ≁ x</td></tr>
+    <tr><td><b>antissimétrica</b></td><td>x ∼ y e y ∼ x ⇒ x = y</td><td>nenhum par espelhado fora da diagonal</td><td>x ≠ y com x ∼ y e y ∼ x</td></tr>
+    <tr><td><b>transitiva</b></td><td>x ∼ y e y ∼ z ⇒ x ∼ z</td><td>(difícil ver: teste os caminhos)</td><td>x ∼ y, y ∼ z e x ≁ z</td></tr>
+  </table>
+  <div class="callout warn"><div class="ct">Armadilhas clássicas</div><p><b>Antissimétrica não é o contrário de simétrica.</b> A igualdade (x ∼ y só se x = y) é as duas coisas ao mesmo tempo. Já “x divide y” nos inteiros (incluindo negativos) não é nenhuma das duas: 2 | 6 mas 6 ∤ 2, e 2 | −2 com −2 | 2.</p><p><b>Vacuidade:</b> “x &lt; y” é antissimétrica e transitiva porque a hipótese “x ∼ y e y ∼ x” <b>nunca</b> acontece; uma implicação com hipótese falsa é verdadeira (cap. 6). Uma relação vazia é simétrica, antissimétrica e transitiva, mas não reflexiva (se S ≠ ∅).</p><p><b>Reflexiva exige todo x.</b> “Irmão ou irmã de” (com x ≠ y) não é reflexiva. Também não é transitiva: Ana ∼ Beto e Beto ∼ Ana, mas Ana ≁ Ana.</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (Entrega 01)</div><p>Divisibilidade nos inteiros <b>positivos</b>: reflexiva (x | x), antissimétrica (x | y e y | x com x, y &gt; 0 obriga x = y), transitiva, não simétrica (2 | 6, 6 ∤ 2). Nos inteiros todos, 2 | −2 e −2 | 2 quebram a antissimetria. |x − y| ≤ 1 nos reais: reflexiva e simétrica, mas não transitiva (0 ∼ 1, 1 ∼ 2, 0 ≁ 2).</p></div>
+
+  <h2>3.3 Relações de equivalência e classes</h2>
+  <p>Uma relação <b>reflexiva, simétrica e transitiva</b> é uma <b>relação de equivalência</b>. Ela captura “x e y são iguais em algum aspecto”: mesma pasta, mesmo rótulo, mesmo resto na divisão por 4.</p>
+  <p>A <b>classe</b> de x é [x] = {y ∈ S : y ∼ x}, todos os que são “iguais” a x.</p>
+  <div class="callout key"><div class="ct">Teorema</div><p>As classes de uma relação de equivalência <b>particionam</b> S: todo elemento está em exatamente uma classe. (i) x ∈ [x] pela reflexividade. (ii) Se [x] e [y] têm um elemento z em comum, então z ∼ x e z ∼ y; por simetria e transitividade x ∼ y, e daí qualquer elemento de [x] está em [y] e vice-versa: [x] = [y]. Duas classes são <b>iguais ou disjuntas</b>.</p></div>
+  {{fig:particao|Uma relação de equivalência quebra o conjunto em blocos disjuntos (as classes).|460px}}
+  <div class="callout ex"><div class="ct">Exemplo (Prova 01)</div><p>Sobre {1, …, 12}, x ∼ y quando x + y é par. É equivalência: x + x = 2x é par; a soma é comutativa; se x + y e y + z são pares, então x + z = (x + y) + (y + z) − 2y é par. Duas classes: os pares e os ímpares. Já X ⊆ Y entre subconjuntos é reflexiva, antissimétrica e transitiva, mas não simétrica: é uma <b>ordem parcial</b>, não uma equivalência.</p></div>
+  <div class="callout deep"><div class="ct">Ordens parciais e totais</div><p><b>Ordem parcial</b>: reflexiva, antissimétrica e transitiva (⊆, divisibilidade nos positivos, “é prefixo de”, “é ancestral ou igual” num histórico Git). <b>Ordem total</b>: ordem parcial em que quaisquer dois elementos são comparáveis (≤ nos reais). Em divisibilidade, 2 e 3 não são comparáveis, então ela é só parcial.</p></div>
+
+  <h2>3.4 Princípio do quociente</h2>
+  <p>Se um conjunto de <b>p</b> objetos é repartido em classes, <b>todas com exatamente r</b> elementos, então o número de classes é</p>
+  <div class="formula">q = p / r</div>
+  <p>Na prática: conte as configurações com <b>rótulos demais</b> (p), descubra quantas vezes cada configuração que interessa aparece (r), e divida. Foi isso que fizemos com subconjuntos: p = n<sup><u>k</u></sup> listas, cada subconjunto aparece r = k! vezes.</p>
+  <div class="callout ex"><div class="ct">Mesa redonda (Lista 02, ex. 12)</div><p>n pessoas em torno de uma mesa, onde só importa quem está à direita de quem. Em fila há n! arranjos. Cada disposição da mesa corresponde a n filas (as n rotações, começando de cada pessoa). Resposta: n!/n = <b>(n − 1)!</b>.</p></div>
+  <div class="callout ex"><div class="ct">Anagramas com letras repetidas (Lista 02, ex. 13)</div><p>Dispor 3 maçãs vermelhas idênticas e 2 douradas idênticas em fila. Com rótulos (V₁V₂V₃D₁D₂) são 5! = 120 filas. Cada fila sem rótulos aparece 3!·2! = 12 vezes (permutando os rótulos dentro de cada cor). Resposta: 120/12 = 10 = {{C:5|2}} (escolher as posições das douradas).</p></div>
+  <div class="callout warn"><div class="ct">Cuidado</div><p>O princípio do quociente só vale se <b>todas</b> as classes têm o <b>mesmo</b> tamanho r. Colares com simetrias (rotações que deixam o colar igual a si mesmo) quebram isso, e a divisão dá um número errado.</p></div>
+
+  <h2>3.5 Multiconjuntos: estrelas e barras</h2>
+  <p>Distribuir k objetos <b>idênticos</b> entre n destinos (cada um pode receber qualquer quantidade, até zero). Represente os objetos por estrelas e use n − 1 barras para separar os destinos:</p>
+  {{fig:estrelas|★★|★||★★★ = 2, 1, 0 e 3 camisetas para as crianças 1, 2, 3 e 4.|470px}}
+  <p>Cada distribuição é uma fila de k estrelas e n − 1 barras, e vice-versa (bijeção). Escolhemos as posições das barras entre k + n − 1 lugares:</p>
+  <div class="formula">{{C:n+k−1|k}} = {{C:n+k−1|n−1}}</div>
+  <p>Isso também conta os <b>multiconjuntos</b> de tamanho k de um conjunto com n tipos (escolhas sem ordem, com repetição): quantas bolas de cada um dos n sabores.</p>
+  <div class="callout ex"><div class="ct">Exemplo (Prova 01)</div><p>10 camisetas idênticas para 12 monitores: n = 12, k = 10, {{C:21|10}}. Casquinhas de 2 bolas com 10 sabores (ordem não importa, pode repetir): {{C:11|2}} = 55, como no cap. 1.</p></div>
+  <div class="callout key"><div class="ct">“Pelo menos um para cada”</div><p>Se cada um dos n destinos deve receber pelo menos 1 (k ≥ n): dê 1 a cada um primeiro e distribua os k − n restantes livremente: {{C:k−1|n−1}}. Pelas estrelas: entre as k estrelas há k − 1 vãos, e escolhemos n − 1 deles para pôr barras (nunca duas juntas).</p></div>
+  <div class="callout deep"><div class="ct">Aprofundando (Lista 02, ex. 17)</div><p>k livros <b>distintos</b> em n prateleiras, pelo menos um em cada: ordene os livros (k!) e escolha onde cortar a fila em n blocos não vazios ({{C:k−1|n−1}}): k!·{{C:k−1|n−1}}.</p></div>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) Quantas soluções inteiras não negativas tem x₁ + x₂ + x₃ + x₄ = 7? (b) E com cada xᵢ ≥ 1? (c) De quantas formas n homens e n mulheres sentam alternados numa mesa redonda?</p><p><i>Respostas:</i> (a) {{C:10|3}} = 120. (b) {{C:6|3}} = 20. (c) Em fila alternada (começando por qualquer gênero) há 2·n!·n!; cada mesa aparece 2n vezes (rotações): 2·n!·n!/(2n) = n!(n−1)!.</p></div>
+</section>

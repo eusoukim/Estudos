@@ -1,0 +1,172 @@
+<!-- ===================================================== CAP 8 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 8</div><h1>Indução matemática</h1>
+  <div class="goal">Objetivo: provar afirmações “para todo n” com o menor contraexemplo, com indução fraca e com indução forte, escrevendo base, hipótese e passo sem furos.</div><div class="src">Base: Lista 06 (ex. 1 a 14)</div></div>
+
+  <h2>8.1 A ideia: o menor contraexemplo</h2>
+  <p>Queremos provar que p(n) vale para todo inteiro n ≥ b. Suponha que não. Então existe um contraexemplo, e entre os contraexemplos (inteiros ≥ b) existe um <b>menor</b>, digamos m. (Todo conjunto não vazio de inteiros ≥ b tem um menor elemento: é o <b>princípio da boa ordem</b>.) Se conseguirmos mostrar que:</p>
+  <ol><li>p(b) vale, então m ≠ b, e m − 1 ≥ b;</li><li>como m é o menor contraexemplo, p(m − 1) vale;</li><li>e se provamos que <b>p(m − 1) ⇒ p(m)</b>, então p(m) vale, contradição.</li></ol>
+  <p>Logo não há contraexemplo. A implicação que realmente precisamos provar é <b>p(n − 1) ⇒ p(n)</b> (Lista 06, ex. 1 e 2).</p>
+  <div class="callout warn"><div class="ct">E o maior contraexemplo? (Lista 06, ex. 4)</div><p>Não funciona: um conjunto infinito de inteiros pode não ter maior elemento. A boa ordem vale “para baixo” (há um mínimo), não “para cima”.</p></div>
+
+  <h2>8.2 O princípio da indução (fraca)</h2>
+  {{fig:domino|Dominós: se o primeiro cai e cada um derruba o seguinte, todos caem.|470px}}
+  <div class="callout key"><div class="ct">Indução</div><p>Se (1) <b>base</b>: p(b) é verdadeira; e (2) <b>passo indutivo</b>: para todo n &gt; b, p(n − 1) ⇒ p(n); então p(n) é verdadeira para todo n ≥ b.</p></div>
+  <p>Roteiro para escrever na prova:</p>
+  <ol>
+    <li><b>Enuncie p(n)</b> claramente.</li>
+    <li><b>Base:</b> verifique p(b) fazendo a conta dos dois lados.</li>
+    <li><b>Hipótese de indução (HI):</b> “suponha que p(k) vale para algum k ≥ b”.</li>
+    <li><b>Passo:</b> prove p(k + 1), <b>usando a HI</b> em algum ponto (marque onde).</li>
+    <li><b>Conclusão:</b> “pelo princípio da indução, p(n) vale para todo n ≥ b”.</li>
+  </ol>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 06, ex. 5): 1 + 3 + 5 + … + (2k − 1) = k²</div><p><b>Base</b> (k = 1): lado esquerdo 1, lado direito 1² = 1. ✓<br><b>HI:</b> suponha 1 + 3 + … + (2k − 1) = k² para algum k ≥ 1.<br><b>Passo:</b> 1 + 3 + … + (2k − 1) + (2k + 1) = k² + 2k + 1 (pela HI) = (k + 1)². ✓<br>Logo vale para todo k ≥ 1. ∎</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 06, ex. 7): 2/3 + 2/9 + … + 2/3ⁿ = 1 − 1/3ⁿ</div><p><b>Base</b> (n = 1): 2/3 = 1 − 1/3. ✓ <b>Passo:</b> pela HI, somar até 2/3ᵏ⁺¹ dá 1 − 1/3ᵏ + 2/3ᵏ⁺¹ = 1 − 3/3ᵏ⁺¹ + 2/3ᵏ⁺¹ = 1 − 1/3ᵏ⁺¹. ✓ ∎</p></div>
+  <div class="callout ex"><div class="ct">Exemplo com desigualdade (Lista 06, ex. 6): 2ⁿ &gt; n²</div><p>Testando: n = 0, 1 valem; n = 2, 3, 4 falham (4 = 4, 8 &lt; 9, 16 = 16); de n = 5 em diante vale (32 &gt; 25). <b>Afirmação:</b> 2ⁿ &gt; n² para n ≥ 5 (e para n = 0, 1).<br><b>Base:</b> 2⁵ = 32 &gt; 25. ✓ <b>Passo</b> (k ≥ 5): 2ᵏ⁺¹ = 2·2ᵏ &gt; 2k² (HI). Falta 2k² ≥ (k + 1)² = k² + 2k + 1, ou seja, k² ≥ 2k + 1, que vale para k ≥ 3 (k² − 2k − 1 = (k−1)² − 2 ≥ 4 − 2 (k² − 2k − 1 = (k−1)² − 2 ≥ 4 − 2 &gt; 0)gt; 0). ✓ ∎</p></div>
+  <div class="callout warn"><div class="ct">A base importa (Lista 06, ex. 3)</div><p>2ⁿ⁺¹ ≥ n² + 3 falha em n = 0 (2 &lt; 3) mas vale de n = 1 em diante. O passo funciona igual; o que muda é onde a base começa. Sem conferir a base, você “prova” coisas falsas (ex.: “n = n + 1 ⇒ n + 1 = n + 2” é um passo correto, e a afirmação é sempre falsa).</p></div>
+
+  <h2>8.3 Indução forte</h2>
+  <p>Às vezes p(k + 1) depende não só de p(k), mas de casos anteriores. Na <b>indução forte</b> a hipótese é “p(j) vale para <b>todo</b> j com b ≤ j ≤ k”. É tão válida quanto a fraca (o menor contraexemplo m tem todos os anteriores verdadeiros).</p>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 06, ex. 11): todo n ≥ 8 é 3a + 5b (a, b ≥ 0)</div><p><b>Bases:</b> 8 = 3 + 5, 9 = 3·3, 10 = 5·2. <b>Passo</b> (n ≥ 11): por HI forte, n − 3 ≥ 8 se escreve como 3a + 5b, então n = 3(a + 1) + 5b. ∎ Precisamos de <b>três</b> bases porque o passo “volta” 3 posições.</p></div>
+  <div class="callout ex"><div class="ct">Exemplo: todo n ≥ 2 é produto de primos</div><p>Se n é primo, pronto. Senão, n = a·b com 2 ≤ a, b &lt; n; pela HI forte, a e b são produtos de primos, e então n também. ∎</p></div>
+
+  <h2>8.4 Onde a indução quebra: “todos os inteiros são iguais”</h2>
+  <p>A “prova” da Lista 06 (ex. 13) usa dois conjuntos N′ (primeiros n − 1) e N″ (últimos n − 1) e diz que, como cada um tem todos iguais, todos de N são iguais. Isso exige que N′ e N″ tenham <b>algum elemento em comum</b> para “colar” as igualdades. Para n = 2, N′ = {a₁} e N″ = {a₂} são disjuntos. O passo p(1) ⇒ p(2) é falso, e a corrente de dominós quebra logo no começo.</p>
+  <div class="callout key"><div class="ct">Ideia-chave</div><p>O passo indutivo tem que valer para <b>todo</b> k a partir da base, inclusive o primeiro. Teste o seu argumento com o menor k.</p></div>
+
+  <h2>8.5 Fórmulas úteis (todas provadas por indução)</h2>
+  <table class="wide">
+    <tr><th>soma</th><th>fórmula</th></tr>
+    <tr><td>1 + 2 + … + n</td><td>n(n + 1)/2</td></tr>
+    <tr><td>1·2 + 2·3 + … + n(n + 1)</td><td>n(n + 1)(n + 2)/3</td></tr>
+    <tr><td>1² + 2² + … + n²</td><td>n(n + 1)(2n + 1)/6</td></tr>
+    <tr><td>1³ + 2³ + … + n³</td><td>n²(n + 1)²/4 = (1 + 2 + … + n)²</td></tr>
+    <tr><td>1 + r + r² + … + rⁿ (r ≠ 1)</td><td>(rⁿ⁺¹ − 1)/(r − 1)</td></tr>
+    <tr><td>Σᵢ₌₁ⁿ i·xⁱ (x ≠ 1)</td><td>(n xⁿ⁺² − (n+1)xⁿ⁺¹ + x)/(x − 1)²</td></tr>
+  </table>
+  <div class="callout deep"><div class="ct">Indução também prova O(·) (Lista 06, ex. 12)</div><p>1⁴ + 2⁴ + … + n⁴ ≤ n·n⁴ = n⁵ (são n termos, cada um ≤ n⁴), logo é O(n⁵). Às vezes nem precisa de indução: uma cota grosseira basta.</p></div>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) Prove 1·2 + 2·3 + … + n(n+1) = n(n+1)(n+2)/3. (b) Prove que 3 divide n³ − n para todo n ≥ 0.</p><p><i>Respostas:</i> (a) Base n = 1: 2 = 1·2·3/3. Passo: k(k+1)(k+2)/3 + (k+1)(k+2) = (k+1)(k+2)(k/3 + 1) = (k+1)(k+2)(k+3)/3. (b) Base: 0. Passo: (k+1)³ − (k+1) = (k³ − k) + 3k² + 3k; o primeiro termo é múltiplo de 3 pela HI, e o resto é 3(k² + k).</p></div>
+</section>
+
+<!-- ===================================================== CAP 9 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 9</div><h1>Recorrências</h1>
+  <div class="goal">Objetivo: montar recorrências a partir de algoritmos e situações, e resolvê-las por iteração: T(n) = rT(n−1) + g(n), Fibonacci e árvores de recursão para T(n) = aT(n/b) + f(n).</div><div class="src">Base: Lista 06 (ex. 15 a 29)</div></div>
+
+  <h2>9.1 O que é uma recorrência</h2>
+  <p>Uma <b>recorrência</b> define T(n) em função de valores menores, mais uma <b>condição inicial</b>. Exemplo: Torres de Hanói. Para mover n discos: mova n − 1 para o pino auxiliar, mova o maior, mova os n − 1 de volta por cima. H(n) = 2H(n − 1) + 1, H(0) = 0.</p>
+  <div class="callout key"><div class="ct">Ideia-chave</div><p>A recorrência mais a condição inicial determinam <b>uma única</b> função (por indução: T(0) está dado, e cada T(n) é calculado a partir de T(n − 1)). Sem condição inicial, existem infinitas soluções.</p></div>
+
+  <h2>9.2 Iteração: abrir a recorrência</h2>
+  <p>Substitua a recorrência nela mesma até enxergar o padrão:</p>
+  <div class="callout ex"><div class="ct">Exemplo: Hanói</div><p>H(n) = 2H(n−1) + 1 = 2(2H(n−2) + 1) + 1 = 4H(n−2) + 2 + 1 = 8H(n−3) + 4 + 2 + 1 = … = 2ⁿH(0) + (2ⁿ⁻¹ + … + 2 + 1) = <b>2ⁿ − 1</b>.</p></div>
+  <div class="callout key"><div class="ct">Teorema (r constante)</div><p>Se T(n) = rT(n − 1) + a, então</p><p class="formula">T(n) = rⁿT(0) + a(1 − rⁿ)/(1 − r)   (r ≠ 1)       T(n) = T(0) + a·n   (r = 1)</p></div>
+  <div class="callout ex"><div class="ct">Exemplos (Lista 06, ex. 19 a 21)</div><p>M(n) = 3M(n−1) + 1, M(1) = 1: M(n) = (3ⁿ − 1)/2. Cresce como 3ⁿ, mais rápido que Hanói (2ⁿ).<br>M(n) = M(n−1) + 2, M(1) = 1: M(n) = 2n − 1. Cresce linearmente.<br>Peixes: P(n) = 2P(n−1) + 2000 (dobra e recebe 2000): P(n) = 2ⁿP(0) + 2000(2ⁿ − 1).</p></div>
+  <div class="callout deep"><div class="ct">Empréstimo (Lista 06, ex. 15)</div><p>T(n) = (1 + p/1200)·T(n−1) − M. Com r = 1 + p/1200 &gt; 1: T(n) = rⁿA − M(rⁿ − 1)/(r − 1) = rⁿ(A − M/(r−1)) + M/(r−1). A dívida zera algum dia se e só se M &gt; (r − 1)A, ou seja, se a prestação é maior que os juros do primeiro mês. Senão ela fica parada ou cresce para sempre.</p></div>
+
+  <h2>9.3 Soma geométrica em notação Θ</h2>
+  <div class="formula">1 + r + r² + … + rⁿ = Θ(1) se r &lt; 1,   Θ(n) se r = 1,   Θ(rⁿ) se r &gt; 1</div>
+  <p>Ou seja: numa soma geométrica, <b>o maior termo manda</b> (até um fator constante). Essa é a ideia que vai virar o Teorema Mestre no próximo capítulo.</p>
+
+  <h2>9.4 T(n) = rT(n − 1) + g(n)</h2>
+  <p>Abrindo a recorrência:</p>
+  <div class="formula">T(n) = rⁿT(0) + Σᵢ₌₁ⁿ rⁿ⁻ⁱ g(i)</div>
+  <p>Para calcular a soma, um atalho: chute uma <b>solução particular</b> do mesmo “formato” de g e acerte as constantes; depois some c·rⁿ e use a condição inicial.</p>
+  <table class="wide">
+    <tr><th>g(n)</th><th>chute de solução particular</th></tr>
+    <tr><td>constante a</td><td>constante A (se r ≠ 1)</td></tr>
+    <tr><td>n</td><td>An + B (se r ≠ 1)</td></tr>
+    <tr><td>sⁿ, com s ≠ r</td><td>A·sⁿ</td></tr>
+    <tr><td>rⁿ (mesma base!)</td><td>A·n·rⁿ</td></tr>
+  </table>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 06, ex. 16): T(n) = 4T(n−1) + 2ⁿ, T(0) = 6</div><p>Chute A·2ⁿ: A2ⁿ = 4A2ⁿ⁻¹ + 2ⁿ ⇒ A = 2A + 1 ⇒ A = −1. Solução geral: T(n) = c·4ⁿ − 2ⁿ. T(0) = c − 1 = 6 ⇒ c = 7. <b>T(n) = 7·4ⁿ − 2ⁿ</b>. Conferindo: T(1) = 4·6 + 2 = 26 = 28 − 2. ✓</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 06, ex. 17): T(n) = 3T(n−1) + n, T(0) = 10</div><p>Chute An + B: An + B = 3(A(n−1) + B) + n ⇒ A = 3A + 1 e B = −3A + 3B ⇒ A = −1/2, B = −3/4. T(n) = c·3ⁿ − n/2 − 3/4, e T(0) = 10 dá c = 43/4. <b>T(n) = (43·3ⁿ − 2n − 3)/4</b>. Conferindo: T(1) = 31 = (129 − 5)/4. ✓</p></div>
+  <div class="callout ex"><div class="ct">Mesma base (Lista 06, ex. 23d): T(n) = rT(n−1) + rⁿ, T(0) = 1</div><p>Dividindo por rⁿ: T(n)/rⁿ = T(n−1)/rⁿ⁻¹ + 1, então T(n)/rⁿ = 1 + n. <b>T(n) = (n + 1)rⁿ</b>. Quando g tem a mesma base que r, aparece um fator n.</p></div>
+
+  <h2>9.5 Fibonacci</h2>
+  <p>F(0) = F(1) = 1, F(n) = F(n−1) + F(n−2): 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, … É uma recorrência <b>linear homogênea de 2ª ordem</b>. Chutando F(n) = xⁿ: xⁿ = xⁿ⁻¹ + xⁿ⁻², ou seja, x² = x + 1 (a <b>equação característica</b>). Raízes: φ = (1 + √5)/2 ≈ 1,618 e ψ = (1 − √5)/2 ≈ −0,618.</p>
+  <p>Como a recorrência é linear, qualquer combinação c₁φⁿ + c₂ψⁿ também satisfaz a recorrência. As condições iniciais fixam c₁ e c₂: c₁ + c₂ = 1 e c₁φ + c₂ψ = 1, que dão c₁ = φ/√5 e c₂ = −ψ/√5. Logo</p>
+  <div class="formula">F(n) = (φⁿ⁺¹ − ψⁿ⁺¹)/√5 = Θ(φⁿ)</div>
+  <p>Como |ψ| &lt; 1, o termo ψⁿ⁺¹ some: F(n) é o inteiro mais próximo de φⁿ⁺¹/√5.</p>
+
+  <h2>9.6 Árvores de recursão: T(n) = aT(n/b) + f(n)</h2>
+  <p>Algoritmos de <b>divisão e conquista</b> (merge sort, busca binária) quebram o problema em a subproblemas de tamanho n/b e gastam f(n) para dividir e juntar. Desenhe a árvore: cada nó é uma chamada, com o custo f do tamanho dela.</p>
+  {{fig:arvore_rec|T(n) = 2T(n/2) + n. Cada nível custa n no total; há log₂n níveis mais as folhas.|540px}}
+  <p>No nível i há <b>aⁱ</b> nós, cada um com tamanho <b>n/bⁱ</b>, então o nível custa aⁱ·f(n/bⁱ). A árvore tem <b>log_b n</b> níveis até chegar em T(1), e o último nível tem a^(log_b n) = n^(log_b a) folhas.</p>
+  <div class="formula">T(n) = Σᵢ₌₀^(log_b n − 1) aⁱ f(n/bⁱ) + n^(log_b a)·T(1)</div>
+  <div class="callout ex"><div class="ct">Exemplo: T(n) = 2T(n/2) + n, T(1) = 1</div><p>Nível i: 2ⁱ·(n/2ⁱ) = n. São log₂n níveis internos: n log₂n. Folhas: n·1. <b>T(n) = n log₂n + n = Θ(n log n)</b>. É o merge sort.</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 06, ex. 25): T(n) = 4T(n/2) + n, T(1) = 1</div><p>Nível i: 4ⁱ·n/2ⁱ = 2ⁱn. Soma: n(1 + 2 + … + 2^(log n − 1)) = n(n − 1). Folhas: 4^(log₂n) = n². <b>T(n) = 2n² − n = Θ(n²)</b>. Os níveis crescem, e as folhas mandam.</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 06, ex. 28): T(n) = T(n/2) + n, T(1) = 1</div><p>n + n/2 + n/4 + … + 2 + 1 = <b>2n − 1 = Θ(n)</b>. Os níveis decrescem, e a raiz manda.</p></div>
+  <div class="callout key"><div class="ct">Ideia-chave</div><p>Os custos dos níveis formam (quase) uma <b>progressão geométrica</b>. Se crescem, as folhas dominam; se são iguais, multiplica pelo número de níveis (log n); se decrescem, a raiz domina. Isso é o Teorema Mestre.</p></div>
+  <div class="callout deep"><div class="ct">A base do log não importa em Θ (Lista 06, ex. 29)</div><p>log_b n = log₂n / log₂b, e 1/log₂b é uma constante. Então log_b n = Θ(log₂n) para qualquer b &gt; 1. Por isso escrevemos só Θ(log n).</p></div>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) Resolva T(n) = 2T(n−1) + 3ⁿ, T(0) = 1. (b) Ache a solução exata de T(n) = 3T(n/3) + n², T(1) = 1, n potência de 3.</p><p><i>Respostas:</i> (a) Chute A3ⁿ: A = 2A/3 + 1 ⇒ A = 3. T(n) = c2ⁿ + 3ⁿ⁺¹, T(0) = c + 3 = 1 ⇒ c = −2: T(n) = 3ⁿ⁺¹ − 2ⁿ⁺¹. (b) Nível i: 3ⁱ(n/3ⁱ)² = n²/3ⁱ. Soma dos níveis internos: n²(1 − 1/n)/(1 − 1/3) = (3/2)(n² − n). Folhas: n. T(n) = (3n² − n)/2 = Θ(n²).</p></div>
+</section>
+
+<!-- ===================================================== CAP 10 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 10</div><h1>Crescimento, Teorema Mestre e seleção</h1>
+  <div class="goal">Objetivo: comparar funções com O, Ω e Θ, aplicar o Teorema Mestre em segundos, provar cotas por indução (substituição) e analisar a seleção pela mediana das medianas.</div><div class="src">Base: Lista 07</div></div>
+
+  <h2>10.1 O, Ω e Θ</h2>
+  <ul>
+    <li><b>f = O(g)</b>: existem c &gt; 0 e n₀ com f(n) ≤ c·g(n) para todo n ≥ n₀ (“f cresce no máximo como g”).</li>
+    <li><b>f = Ω(g)</b>: f(n) ≥ c·g(n) para n ≥ n₀ (“no mínimo como g”).</li>
+    <li><b>f = Θ(g)</b>: as duas coisas (“exatamente na mesma ordem”).</li>
+  </ul>
+  {{fig:crescimento|Ordens de crescimento comuns. Para n grande, cada curva passa todas as anteriores.|470px}}
+  <div class="formula">1 ≺ log n ≺ √n ≺ n ≺ n log n ≺ n² ≺ n³ ≺ 2ⁿ ≺ 3ⁿ ≺ n!</div>
+  <div class="callout ex"><div class="ct">Exemplos (Lista 07, ex. 2 e 3)</div><p>f(x) = x² log x: f(bx) = b²x²(log b + log x) = Θ(x² log x), porque mudar a escala por constante não muda a ordem de um polinômio vezes log. Já f(x) = 3ˣ: f(2x) = 9ˣ = 3ˣ·3ˣ, e 3ˣ não é limitado: f(2x) <b>não</b> é O(f(x)). Exponenciais são sensíveis à escala.</p></div>
+  <div class="callout deep"><div class="ct">Uma identidade útil (Lista 07, ex. 1)</div><p>x^(log_y z) = z^(log_y x). Prova: aplique log_y aos dois lados: (log_y z)(log_y x) nos dois. Uso: o número de folhas a^(log_b n) = n^(log_b a).</p></div>
+
+  <h2>10.2 O Teorema Mestre</h2>
+  <div class="callout key"><div class="ct">Teorema Mestre (versão do curso)</div><p>Sejam a ≥ 1, b &gt; 1, d ≥ 0 constantes e T(n) = aT(n/b) + Θ(nᵈ) para n &gt; 1 (n potência de b), com T(1) &gt; 0. Compare <b>a</b> com <b>bᵈ</b> (equivalentemente, log_b a com d):</p>
+  <p class="formula">a &lt; bᵈ ⇒ T(n) = Θ(nᵈ)<br>a = bᵈ ⇒ T(n) = Θ(nᵈ log n)<br>a &gt; bᵈ ⇒ T(n) = Θ(n^(log_b a))</p></div>
+  {{fig:mestre_casos|Os três casos: custos por nível decrescentes (a raiz manda), iguais (log n níveis iguais) ou crescentes (as folhas mandam).|560px}}
+  <p><b>Por quê:</b> o nível i custa aⁱ(n/bⁱ)ᵈ = nᵈ(a/bᵈ)ⁱ. É uma soma geométrica de razão r = a/bᵈ com log_b n termos. Pela seção 9.3: r &lt; 1 dá Θ(nᵈ), r = 1 dá Θ(nᵈ log n), e r &gt; 1 dá Θ(nᵈ·r^(log_b n)) = Θ(n^(log_b a)).</p>
+  <table class="wide">
+    <tr><th>recorrência (Lista 07, ex. 4 a 7)</th><th>a vs bᵈ</th><th>resposta</th></tr>
+    <tr><td>8T(n/2) + n</td><td>8 &gt; 2¹</td><td>Θ(n³)</td></tr>
+    <tr><td>8T(n/2) + n³</td><td>8 = 2³</td><td>Θ(n³ log n)</td></tr>
+    <tr><td>3T(n/2) + n</td><td>3 &gt; 2</td><td>Θ(n^(log₂3)) ≈ Θ(n^1,585)</td></tr>
+    <tr><td>T(n/4) + 1</td><td>1 = 4⁰</td><td>Θ(log n)</td></tr>
+    <tr><td>3T(n/3) + n²</td><td>3 &lt; 9</td><td>Θ(n²)</td></tr>
+    <tr><td>2T(n/3) + 4n^(3/2)</td><td>2 &lt; 3^1,5 ≈ 5,2</td><td>Θ(n^(3/2))</td></tr>
+    <tr><td>3T(n/2) + n√n + 1</td><td>3 &gt; 2^1,5 ≈ 2,83</td><td>Θ(n^(log₂3))</td></tr>
+    <tr><td>2T(n/2) + n (merge sort)</td><td>2 = 2</td><td>Θ(n log n)</td></tr>
+    <tr><td>T(n/2) + 1 (busca binária)</td><td>1 = 2⁰</td><td>Θ(log n)</td></tr>
+  </table>
+  <div class="callout warn"><div class="ct">Quando não encaixa (Lista 07, ex. 16)</div><p>T(n) = 4T(n/2) + n log n: n log n não é Θ(nᵈ) para nenhum d. Mas n log n ≤ n^1,5 para n grande, e 4 &gt; 2^1,5, então os níveis ainda crescem geometricamente e T(n) = O(n²). Como T(n) ≥ folhas = n², fica Θ(n²). Quando f fica “entre” potências, compare com uma potência um pouco acima ou abaixo.</p></div>
+  <div class="callout deep"><div class="ct">Pisos, tetos e a condição inicial (Lista 07, ex. 10 a 13)</div><p>Trocar n/2 por ⌈n/2⌉ ou somar constantes pequenas (√n + 3 no lugar de √n) não muda a ordem de crescimento. Trocar T(1) = c por outra constante positiva também não: a condição inicial só mexe no termo das folhas, n^(log_b a)·T(1), por um fator constante. (Com T(1) = 0, o termo das folhas some, e se as folhas mandavam, a ordem pode mudar.)</p></div>
+
+  <h2>10.3 Provando cotas por indução (substituição)</h2>
+  <p>O Teorema Mestre não se aplica a desigualdades “estranhas” como T(n) ≤ T(n/5) + T(3n/4) + cn. Nesses casos: <b>chute</b> a cota e <b>prove por indução forte</b>.</p>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 07, ex. 14): T(n) ≤ 2T(n/2) + cn ⇒ T(n) = O(n log n)</div><p><b>Afirmação:</b> existe k com T(n) ≤ k·n log₂n para todo n = 2ʲ ≥ 2. <b>Base</b> n = 2: T(2) ≤ 2T(1) + 2c, então basta k ≥ T(1) + c. <b>Passo:</b> T(n) ≤ 2·k(n/2)log₂(n/2) + cn = kn(log₂n − 1) + cn = kn log₂n − kn + cn ≤ kn log₂n se k ≥ c. Tome k = max(T(1) + c, c). ∎</p></div>
+  <div class="callout warn"><div class="ct">Armadilha</div><p>A constante tem que ser <b>a mesma</b> na hipótese e na conclusão. Provar “T(n) ≤ kn + n” a partir de “T(n/2) ≤ k(n/2)” não prova T(n) = O(n): a constante cresceria a cada nível. Se a conta não fecha, fortaleça a hipótese (ex.: prove T(n) ≤ kn² − ℓn em vez de T(n) ≤ kn²).</p></div>
+
+  <h2>10.4 Seleção: mínimo, segundo menor e mediana</h2>
+  <ul>
+    <li><b>Mínimo</b> (ou máximo): percorra guardando o menor até agora: <b>n − 1</b> comparações, e não dá para fazer com menos (cada elemento, exceto o mínimo, precisa “perder” alguma comparação).</li>
+    <li><b>Segundo menor</b>: duas passadas dão 2n − 3; com um torneio (chaveamento), o segundo menor perdeu para o campeão, então basta comparar os ⌈log₂n⌉ que perderam para ele: n + ⌈log₂n⌉ − 2.</li>
+    <li><b>i-ésimo menor</b>: i passadas dão O(i·n); ordenar dá O(n log n). Para a mediana (i ≈ n/2), as duas dão pelo menos n log n ou n².</li>
+  </ul>
+  <p>Dá para achar a mediana em <b>O(n)</b>. A ideia é escolher um pivô p que garanta que nenhum lado fique grande demais.</p>
+
+  <h2>10.5 Mediana das medianas</h2>
+  <pre><code>Select(A, i):                     // i-ésimo menor de A
+  se |A| é pequeno: ordene e devolva A[i]
+  divida A em grupos de 5; ordene cada grupo; M = medianas dos grupos
+  p = Select(M, ⌈|M|/2⌉)            // mediana das medianas
+  L = {x ∈ A : x ≤ p},  H = {x ∈ A : x &gt; p}
+  se i ≤ |L|: devolva Select(L, i)
+  senão:      devolva Select(H, i − |L|)</code></pre>
+  {{fig:mom|Grupos de 5 em colunas, ordenadas pela mediana. Metade das medianas é ≤ p, e cada uma tem 2 elementos menores no seu grupo.|420px}}
+  <p><b>Por que o pivô é bom:</b> cerca de metade dos ⌈n/5⌉ grupos tem mediana ≤ p, e cada um desses grupos tem 3 elementos ≤ p (a mediana e os 2 menores). Então pelo menos ≈ 3n/10 elementos são ≤ p, e o lado H tem no máximo ≈ 7n/10. O mesmo vale para L. A Lista 07 usa a cota mais folgada |L|, |H| ≤ 3n/4 (válida para n ≥ 40).</p>
+  <div class="formula">T(n) ≤ T(⌈n/5⌉) + T(⌊3n/4⌋) + cn</div>
+  <p>A chave: <b>1/5 + 3/4 = 19/20 &lt; 1</b>. Os dois subproblemas somados são menores que o original, então os custos dos níveis caem geometricamente (razão 19/20) e o total é O(n).</p>
+  <div class="callout ex"><div class="ct">Prova por indução</div><p>Chute T(n) ≤ Kn. Pela HI forte: T(n) ≤ K(n/5 + 1) + K(3n/4) + cn = (19/20)Kn + K + cn. Queremos ≤ Kn, ou seja, Kn/20 ≥ K + cn. Com K = 40c: 2cn ≥ 40c + cn ⇔ n ≥ 40. ✓ (Para n &lt; 40, ordena-se direto em tempo constante, e K maior cobre esses casos.) Então T(n) = O(n). ∎</p></div>
+  <div class="callout key"><div class="ct">Por que grupos de 5?</div><p>Com grupos de 3, a garantia vira ≈ n/3 de cada lado, e a recorrência fica T(n/3) + T(2n/3) + cn: soma 1/3 + 2/3 = 1, que dá Θ(n log n). Com 5 (ou mais), a soma das frações fica abaixo de 1 e o total é linear.</p></div>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) T(n) = 9T(n/3) + n². (b) T(n) = 2T(n/4) + √n. (c) T(n) = 7T(n/2) + n² (Strassen). (d) Se T(n) ≤ T(n/3) + cn, prove que T(n) = O(n).</p><p><i>Respostas:</i> (a) 9 = 3²: Θ(n² log n). (b) 2 = 4^(1/2): Θ(√n log n). (c) 7 &gt; 4: Θ(n^(log₂7)) ≈ Θ(n^2,81). (d) Abrindo: cn(1 + 1/3 + 1/9 + …) + T(1) ≤ (3/2)cn + T(1) = O(n).</p></div>
+</section>

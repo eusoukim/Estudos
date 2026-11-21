@@ -27,7 +27,7 @@ Estilo neo-brutalista: fundo creme, bordas pretas grossas (`--bw`), sombras dura
 “afundam” ao clicar, títulos em Archivo Black. Cada matéria tem uma cor principal (`cor` no catálogo e em
 `CURSO.cor`), que vira `--mat` e pinta a barra do topo, o cabeçalho dos capítulos, tabelas e destaques.
 Escolha uma cor clara e saturada (texto preto por cima) e diferente das já usadas:
-SSC118 `#ff7a1a` (laranja), AED `#3ddc97` (verde). Sugestões livres: `#ffd23f`, `#7cc6fe`, `#ff8fb1`, `#b69cff`.
+SSC118 `#ff7a1a` (laranja), AED `#3ddc97` (verde), Discreta `#ff8fb1` (rosa). Sugestões livres: `#ffd23f`, `#7cc6fe`, `#b69cff`.
 
 ## Como a página de matéria funciona
 
@@ -46,6 +46,9 @@ SSC118 `#ff7a1a` (laranja), AED `#3ddc97` (verde). Sugestões livres: `#ffd23f`,
 - `aed` · Algoritmos e Estruturas de Dados (código em C). Figuras com `_fonte/aedfigs.py` + `fig_defs.py`;
   o `gerar.py` dela também colore código C em `<pre><code class="c">`. Labs de AVL, rubro-negra e heap usam
   o `Stepper` (passo a passo) definido em `labs.js`.
+- `discreta` · SMA0180 Matemática Discreta (contagem, relações, modular/RSA, lógica, indução, recorrências,
+  Teorema Mestre). Figuras com `_fonte/figkit.py` + `fig_defs.py`; o `gerar.py` lê todos os `c*.html` em ordem e
+  aceita `{{C:n|k}}` (binomial) e `{{F:a|b}}` (fração), com CSS `.binom`/`.frac` no `engine.css`.
 
 ## Editar uma matéria (ex.: SSC118)
 
