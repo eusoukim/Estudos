@@ -106,7 +106,7 @@ label.ctl{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:500
 .divider::after{content:"";position:absolute;left:4px;top:50%;width:6px;height:44px;margin-top:-22px;border-radius:3px;background:var(--mat);transition:height .15s,margin .15s}
 .divider:hover::after,.divider.drag::after{height:80px;margin-top:-40px}
 body[data-mode="ap"] .split{grid-template-columns:1fr 0 0}
-body[data-mode="pr"] .split{grid-template-columns:0 0 1fr}
+body[data-mode="pr"] .split{grid-template-columns:1fr}
 body[data-mode="ap"] .pane-pr,body[data-mode="ap"] .divider,body[data-mode="pr"] .pane-ap,body[data-mode="pr"] .divider{display:none}
 @media (max-width:900px){
   .top{flex-wrap:wrap;height:auto;padding-block:8px;row-gap:8px}

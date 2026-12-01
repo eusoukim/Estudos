@@ -529,155 +529,73 @@
   <div class="divider" id="divider" role="separator" aria-orientation="vertical" aria-label="Arraste para redimensionar" tabindex="0"></div>
   <div class="pane pane-pr" id="pr"><div class="pr-inner">
 <section class="pr-cap" id="v-rn" data-cap="rn" hidden>
-<div class="lab" data-ref="1.2"><div class="lab-h"><h2><span class="tag">Lab</span>Calculadora de vetores em R³</h2></div>
- <div class="lab-b">
-  <div class="row"><label class="ctl" for="ve-p">P</label><input type="text" id="ve-p" value="1, -2, 2" style="width:130px"><label class="ctl" for="ve-q">Q</label><input type="text" id="ve-q" value="3, 1, -2" style="width:130px"><button class="btn primary" id="ve-go">Calcular</button></div>
-  <div class="tscroll" id="ve-out"></div>
- </div></div>
-<div class="lab" data-ref="1.4"><div class="lab-h"><h2><span class="tag">Lab</span>Interior, fronteira ou exterior?</h2></div>
- <div class="lab-b">
-  <div class="row"><label class="ctl" for="tp-set">Conjunto</label><select id="tp-set" style="flex:1;min-width:200px"></select></div>
-  <div class="row"><label class="ctl" for="tp-r">raio da bola</label><input type="range" id="tp-r" min="0.02" max="0.8" step="0.02" value="0.3"><span class="mono" id="tp-rv"></span></div>
-  <p class="hint">Clique num ponto do plano. A bola em volta dele mostra se cabe dentro do conjunto (interior), fora (exterior) ou se pega os dois lados (fronteira). Diminua o raio para ter certeza.</p>
-  <canvas id="tp-cv" width="420" height="420" class="plot"></canvas>
-  <div class="status" id="tp-st"></div>
- </div></div>
+<div class="lab" data-ref="1.4"><div class="lab-h"><h2><span class="tag">Lab</span>Bolas: interior, fronteira ou fora?</h2></div>
+ <div class="lab-b"><div class="vz" id="L-bolas"></div></div></div>
+<div class="lab" data-ref="1.2"><div class="lab-h"><h2><span class="tag">Lab</span>Vetores no espaço</h2></div>
+ <div class="lab-b"><div class="vz" id="L-vetores"></div></div></div>
 </section>
 
 <section class="pr-cap" id="v-curvas" data-cap="curvas" hidden>
-<div class="lab" data-ref="2.4"><div class="lab-h"><h2><span class="tag">Lab</span>Traçador de curvas: posição, velocidade e aceleração</h2></div>
- <div class="lab-b">
-  <div class="row"><label class="ctl" for="cu-pre">Exemplo</label><select id="cu-pre" style="flex:1;min-width:200px"></select></div>
-  <div class="row"><label class="ctl" for="cu-x">x(t) =</label><input type="text" id="cu-x" style="width:150px"><label class="ctl" for="cu-y">y(t) =</label><input type="text" id="cu-y" style="width:150px"></div>
-  <div class="row"><label class="ctl" for="cu-a">t de</label><input type="text" id="cu-a" style="width:70px"><label class="ctl" for="cu-b">até</label><input type="text" id="cu-b" style="width:70px"><button class="btn primary" id="cu-go">Desenhar</button></div>
-  <div class="row"><label class="ctl" for="cu-t">t</label><input type="range" id="cu-t" min="0" max="1000" value="300" style="flex:1"><span class="mono" id="cu-tv"></span><button class="btn small" id="cu-play">▶ animar</button></div>
-  <canvas id="cu-cv" width="460" height="380" class="plot"></canvas>
-  <div class="status" id="cu-st"></div>
- </div></div>
-<div class="lab" data-ref="2.6"><div class="lab-h"><h2><span class="tag">Lab</span>Projétil</h2></div>
- <div class="lab-b">
-  <div class="row"><label class="ctl" for="pj-v">v₀ (m/s)</label><input type="range" id="pj-v" min="5" max="40" value="20"><span class="mono" id="pj-vv"></span><label class="ctl" for="pj-th">θ (graus)</label><input type="range" id="pj-th" min="5" max="85" value="30"><span class="mono" id="pj-thv"></span></div>
-  <canvas id="pj-cv" width="460" height="260" class="plot"></canvas>
-  <div class="status" id="pj-st"></div>
- </div></div>
-<div class="lab" data-ref="2.7"><div class="lab-h"><h2><span class="tag">Lab</span>cosh e sinh na hipérbole</h2></div>
- <div class="lab-b">
-  <div class="row"><label class="ctl" for="hy-t">t</label><input type="range" id="hy-t" min="-2" max="2" step="0.01" value="1" style="flex:1"><span class="mono" id="hy-tv"></span></div>
-  <canvas id="hy-cv" width="420" height="320" class="plot"></canvas>
-  <div class="status" id="hy-st"></div>
- </div></div>
+<div class="lab" data-ref="2.4"><div class="lab-h"><h2><span class="tag">Lab</span>Curvas no espaço, com velocidade e aceleração</h2></div>
+ <div class="lab-b"><div class="vz" id="L-curvas"></div></div></div>
+<div class="lab" data-ref="2.6"><div class="lab-h"><h2><span class="tag">Lab</span>Projétil em câmera lenta</h2></div>
+ <div class="lab-b"><div class="vz" id="L-projetil"></div></div></div>
+<div class="lab" data-ref="2.7"><div class="lab-h"><h2><span class="tag">Lab</span>Círculo × hipérbole: cos/sen e cosh/sinh</h2></div>
+ <div class="lab-b"><div class="vz" id="L-hiper"></div></div></div>
 </section>
 
 <section class="pr-cap" id="v-funcoes" data-cap="funcoes" hidden>
-<div class="lab" data-ref="3.2"><div class="lab-h"><h2><span class="tag">Lab</span>Mapa de nível e gráfico 3D</h2></div>
- <div class="lab-b">
-  <div class="row"><label class="ctl" for="nv-pre">Exemplo</label><select id="nv-pre" style="flex:1;min-width:160px"></select></div>
-  <div class="row"><label class="ctl" for="nv-f">f(x, y) =</label><input type="text" id="nv-f" style="flex:1;min-width:180px"><button class="btn primary" id="nv-go">Desenhar</button></div>
-  <div class="row"><label class="ctl" for="nv-c">destacar nível c =</label><input type="range" id="nv-c" min="0" max="1000" value="500" style="flex:1"><span class="mono" id="nv-cv"></span></div>
-  <div class="cols"><canvas id="nv-cv2" width="300" height="300" class="plot"></canvas><canvas id="nv-3d" width="320" height="300" class="plot" style="cursor:grab"></canvas></div>
-  <p class="hint">Arraste o gráfico 3D para girar. O nível destacado aparece em vermelho nos dois desenhos.</p>
-  <div class="status" id="nv-st"></div>
- </div></div>
+<div class="lab" data-ref="3.2"><div class="lab-h"><h2><span class="tag">Lab</span>Fatiando o gráfico: de onde vêm as curvas de nível</h2></div>
+ <div class="lab-b"><div class="vz" id="L-fatias"></div></div></div>
+<div class="lab" data-ref="3.3"><div class="lab-h"><h2><span class="tag">Lab</span>Cortes verticais</h2></div>
+ <div class="lab-b"><div class="vz" id="L-cortes"></div></div></div>
+<div class="lab" data-ref="3.2"><div class="lab-h"><h2><span class="tag">Lab</span>Superfícies de nível em 3D</h2></div>
+ <div class="lab-b"><div class="vz" id="L-nivel3d"></div></div></div>
+<div class="lab" data-ref="3.3"><div class="lab-h"><h2><span class="tag">Lab</span>Desafio: qual mapa é de qual gráfico?</h2></div>
+ <div class="lab-b"><div class="vz" id="L-qualmapa"></div></div></div>
 </section>
 
 <section class="pr-cap" id="v-limites" data-cap="limites" hidden>
-<div class="lab" data-ref="4.3"><div class="lab-h"><h2><span class="tag">Lab</span>Caminhos até a origem</h2></div>
- <div class="lab-b">
-  <div class="row"><label class="ctl" for="lm-pre">f(x, y)</label><select id="lm-pre" style="flex:1;min-width:200px"></select></div>
-  <div class="row"><label class="ctl" for="lm-f">ou digite</label><input type="text" id="lm-f" style="flex:1;min-width:180px"></div>
-  <div class="row"><label class="ctl" for="lm-cam">caminho</label><select id="lm-cam"><option value="reta">reta y = m·x</option><option value="par">parábola y = m·x²</option><option value="par2">parábola x = m·y²</option><option value="cub">cúbica y = m·x³</option></select><label class="ctl" for="lm-m">m</label><input type="range" id="lm-m" min="-3" max="3" step="0.1" value="1"><span class="mono" id="lm-mv"></span></div>
-  <div class="cols"><div class="tscroll" id="lm-tab"></div><canvas id="lm-cv" width="300" height="220" class="plot"></canvas></div>
-  <div class="status" id="lm-st"></div>
- </div></div>
-<div class="lab" data-ref="4.4"><div class="lab-h"><h2><span class="tag">Lab</span>Teste das polares: f(r cos θ, r sen θ)</h2></div>
- <div class="lab-b">
-  <p class="hint">Usa a mesma função do lab acima. Cada curva mostra f num círculo de raio r em volta da origem. Se as curvas se achatam numa constante L quando r diminui, o limite é L; se continuam onduladas, não existe.</p>
-  <canvas id="po-cv" width="460" height="240" class="plot"></canvas>
-  <div class="status" id="po-st"></div>
- </div></div>
+<div class="lab" data-ref="4.3"><div class="lab-h"><h2><span class="tag">Lab</span>Subindo pela superfície até a origem</h2></div>
+ <div class="lab-b"><div class="vz" id="L-lim"></div></div></div>
 </section>
 
 <section class="pr-cap" id="v-parciais" data-cap="parciais" hidden>
-<div class="lab" data-ref="5.1"><div class="lab-h"><h2><span class="tag">Lab</span>Derivada parcial pela definição</h2></div>
- <div class="lab-b">
-  <div class="row"><label class="ctl" for="pd-f">f(x, y) =</label><input type="text" id="pd-f" value="x^2*y" style="flex:1;min-width:160px"><label class="ctl" for="pd-a">a</label><input type="text" id="pd-a" value="1" style="width:60px"><label class="ctl" for="pd-b">b</label><input type="text" id="pd-b" value="2" style="width:60px"><button class="btn primary" id="pd-go">Calcular</button></div>
-  <div class="cols"><div class="tscroll" id="pd-tab"></div><div><canvas id="pd-cx" width="260" height="170" class="plot"></canvas><canvas id="pd-cy" width="260" height="170" class="plot"></canvas></div></div>
-  <div class="status" id="pd-st"></div>
- </div></div>
+<div class="lab" data-ref="5.1"><div class="lab-h"><h2><span class="tag">Lab</span>A derivada parcial é uma inclinação</h2></div>
+ <div class="lab-b"><div class="vz" id="L-parcial"></div></div></div>
 </section>
 
 <section class="pr-cap" id="v-diferenciavel" data-cap="diferenciavel" hidden>
-<div class="lab" data-ref="6.2"><div class="lab-h"><h2><span class="tag">Lab</span>O resto E/‖(h, k)‖ vai a zero?</h2></div>
- <div class="lab-b">
-  <div class="row"><label class="ctl" for="df-pre">f e ponto</label><select id="df-pre" style="flex:1;min-width:220px"></select></div>
-  <canvas id="df-cv" width="460" height="240" class="plot"></canvas>
-  <div class="status" id="df-st"></div>
- </div></div>
-<div class="lab" data-ref="6.4"><div class="lab-h"><h2><span class="tag">Lab</span>Plano tangente e aproximação linear</h2></div>
- <div class="lab-b">
-  <div class="row"><label class="ctl" for="pt-f">f(x, y) =</label><input type="text" id="pt-f" value="-2*x^2 - y^2" style="flex:1;min-width:160px"><label class="ctl" for="pt-a">a</label><input type="text" id="pt-a" value="1" style="width:60px"><label class="ctl" for="pt-b">b</label><input type="text" id="pt-b" value="1" style="width:60px"><button class="btn primary" id="pt-go">Calcular</button></div>
-  <div class="status" id="pt-eq"></div>
-  <div class="tscroll" id="pt-tab"></div>
- </div></div>
+<div class="lab" data-ref="6.4"><div class="lab-h"><h2><span class="tag">Lab</span>Plano tangente e zoom: o gráfico vira plano?</h2></div>
+ <div class="lab-b"><div class="vz" id="L-zoom"></div></div></div>
+<div class="lab" data-ref="6.2"><div class="lab-h"><h2><span class="tag">Lab</span>O resto E/r vai a zero?</h2></div>
+ <div class="lab-b"><div class="vz" id="L-resto"></div></div></div>
 </section>
 
 <section class="pr-cap" id="v-cadeia" data-cap="cadeia" hidden>
-<div class="lab" data-ref="7.1"><div class="lab-h"><h2><span class="tag">Lab</span>Regra da cadeia, termo a termo</h2></div>
- <div class="lab-b">
-  <div class="row"><label class="ctl" for="ch-pre">Exemplo</label><select id="ch-pre" style="flex:1;min-width:200px"></select></div>
-  <div class="row"><label class="ctl" for="ch-f">z = f(x, y) =</label><input type="text" id="ch-f" style="flex:1;min-width:140px"></div>
-  <div class="row"><label class="ctl" for="ch-x">x(t) =</label><input type="text" id="ch-x" style="width:150px"><label class="ctl" for="ch-y">y(t) =</label><input type="text" id="ch-y" style="width:150px"><label class="ctl" for="ch-t">t₀</label><input type="text" id="ch-t" style="width:70px"><button class="btn primary" id="ch-go">Calcular</button></div>
-  <div class="tscroll" id="ch-tab"></div>
-  <div class="status" id="ch-st"></div>
- </div></div>
+<div class="lab" data-ref="7.1"><div class="lab-h"><h2><span class="tag">Lab</span>A sombra que sobe: regra da cadeia em movimento</h2></div>
+ <div class="lab-b"><div class="vz" id="L-sombra"></div></div></div>
 </section>
 
 <section class="pr-cap" id="v-gradiente" data-cap="gradiente" hidden>
-<div class="lab" data-ref="8.3"><div class="lab-h"><h2><span class="tag">Lab</span>Bússola do gradiente</h2></div>
- <div class="lab-b">
-  <div class="row"><label class="ctl" for="gd-pre">Exemplo</label><select id="gd-pre" style="flex:1;min-width:200px"></select></div>
-  <div class="row"><label class="ctl" for="gd-f">f(x, y) =</label><input type="text" id="gd-f" style="flex:1;min-width:160px"><button class="btn primary" id="gd-go">Desenhar</button></div>
-  <div class="row"><label class="ctl" for="gd-th">direção u: ângulo</label><input type="range" id="gd-th" min="0" max="359" value="45" style="flex:1"><span class="mono" id="gd-thv"></span></div>
-  <p class="hint">Clique no mapa para escolher o ponto P. Vermelho: ∇f(P). Azul: a direção u.</p>
-  <div class="cols"><canvas id="gd-cv" width="340" height="340" class="plot" style="cursor:crosshair"></canvas><canvas id="gd-pl" width="260" height="200" class="plot"></canvas></div>
-  <div class="status" id="gd-st"></div>
- </div></div>
+<div class="lab" data-ref="8.4"><div class="lab-h"><h2><span class="tag">Lab</span>Campo gradiente (e desafio)</h2></div>
+ <div class="lab-b"><div class="vz" id="L-campo"></div></div></div>
+<div class="lab" data-ref="8.3"><div class="lab-h"><h2><span class="tag">Lab</span>Bússola: derivada direcional em 3D</h2></div>
+ <div class="lab-b"><div class="vz" id="L-bussola"></div></div></div>
 </section>
 
 <section class="pr-cap" id="v-taylor" data-cap="taylor" hidden>
-<div class="lab" data-ref="9.1"><div class="lab-h"><h2><span class="tag">Lab</span>Taylor de 1ª e 2ª ordem</h2></div>
- <div class="lab-b">
-  <div class="row"><label class="ctl" for="ty-pre">Exemplo</label><select id="ty-pre" style="flex:1;min-width:200px"></select></div>
-  <div class="row"><label class="ctl" for="ty-f">f(x, y) =</label><input type="text" id="ty-f" style="flex:1;min-width:150px"><label class="ctl" for="ty-a">a</label><input type="text" id="ty-a" style="width:60px"><label class="ctl" for="ty-b">b</label><input type="text" id="ty-b" style="width:60px"><button class="btn primary" id="ty-go">Calcular</button></div>
-  <div class="status" id="ty-eq"></div>
-  <div class="row"><label class="ctl" for="ty-th">corte na direção (graus)</label><input type="range" id="ty-th" min="0" max="179" value="30" style="flex:1"><span class="mono" id="ty-thv"></span></div>
-  <div class="cols"><canvas id="ty-cv" width="320" height="230" class="plot"></canvas><div class="tscroll" id="ty-tab"></div></div>
- </div></div>
+<div class="lab" data-ref="9.1"><div class="lab-h"><h2><span class="tag">Lab</span>Encaixando P₁ e P₂ na superfície</h2></div>
+ <div class="lab-b"><div class="vz" id="L-taylor"></div></div></div>
 </section>
 
 <section class="pr-cap" id="v-extremos" data-cap="extremos" hidden>
-<div class="lab" data-ref="10.2"><div class="lab-h"><h2><span class="tag">Lab</span>Caçador de pontos críticos</h2></div>
- <div class="lab-b">
-  <div class="row"><label class="ctl" for="ex-pre">Exemplo</label><select id="ex-pre" style="flex:1;min-width:200px"></select></div>
-  <div class="row"><label class="ctl" for="ex-f">f(x, y) =</label><input type="text" id="ex-f" style="flex:1;min-width:160px"><label class="ctl" for="ex-r">janela ±</label><input type="text" id="ex-r" value="2" style="width:50px"><button class="btn primary" id="ex-go">Procurar</button></div>
-  <div class="cols"><canvas id="ex-cv" width="320" height="320" class="plot"></canvas><div class="tscroll" id="ex-tab"></div></div>
-  <div class="status" id="ex-st"></div>
- </div></div>
-<div class="lab" data-ref="10.4"><div class="lab-h"><h2><span class="tag">Lab</span>Lagrange no círculo</h2></div>
- <div class="lab-b">
-  <div class="row"><label class="ctl" for="lg-f">f(x, y) =</label><input type="text" id="lg-f" value="x*y" style="flex:1;min-width:140px"><label class="ctl" for="lg-r">raio R</label><input type="text" id="lg-r" value="1" style="width:60px"><button class="btn primary" id="lg-go">Desenhar</button></div>
-  <div class="row"><label class="ctl" for="lg-th">ponto no vínculo: ângulo</label><input type="range" id="lg-th" min="0" max="359" value="20" style="flex:1"><span class="mono" id="lg-thv"></span></div>
-  <div class="cols"><canvas id="lg-cv" width="320" height="320" class="plot"></canvas><canvas id="lg-pl" width="280" height="200" class="plot"></canvas></div>
-  <div class="status" id="lg-st"></div>
- </div></div>
-<div class="lab" data-ref="10.5"><div class="lab-h"><h2><span class="tag">Lab</span>Descida do gradiente</h2></div>
- <div class="lab-b">
-  <div class="row"><label class="ctl" for="gdz-pre">Função</label><select id="gdz-pre" style="flex:1;min-width:200px"></select></div>
-  <div class="row"><label class="ctl" for="gdz-eta">η</label><input type="range" id="gdz-eta" min="0.01" max="0.6" step="0.01" value="0.1" style="flex:1"><span class="mono" id="gdz-etav"></span><label class="ctl" for="gdz-n">passos</label><input type="number" id="gdz-n" value="25" min="1" max="200" style="width:64px"></div>
-  <p class="hint">Clique no mapa para escolher o ponto de partida.</p>
-  <canvas id="gdz-cv" width="440" height="300" class="plot" style="cursor:crosshair"></canvas>
-  <div class="status" id="gdz-st"></div>
- </div></div>
+<div class="lab" data-ref="10.2"><div class="lab-h"><h2><span class="tag">Lab</span>Raio-X dos pontos críticos (e desafio)</h2></div>
+ <div class="lab-b"><div class="vz" id="L-raiox"></div></div></div>
+<div class="lab" data-ref="10.4"><div class="lab-h"><h2><span class="tag">Lab</span>Lagrange: a cerca sobre o vínculo</h2></div>
+ <div class="lab-b"><div class="vz" id="L-cerca"></div></div></div>
+<div class="lab" data-ref="10.5"><div class="lab-h"><h2><span class="tag">Lab</span>Bolinhas rolando: descida do gradiente</h2></div>
+ <div class="lab-b"><div class="vz" id="L-bolinhas"></div></div></div>
 </section>
 
 <section class="pr-cap" id="v-revisao" data-cap="revisao" hidden>

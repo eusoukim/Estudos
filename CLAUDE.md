@@ -51,8 +51,11 @@ SSC118 `#ff7a1a` (laranja), AED `#3ddc97` (verde), Discreta `#ff8fb1` (rosa), C�
   aceita `{{C:n|k}}` (binomial) e `{{F:a|b}}` (fração), com CSS `.binom`/`.frac` no `engine.css`.
 - `calc2` · SMA0354 Cálculo II (Rⁿ, curvas, várias variáveis, limites, parciais, diferenciabilidade, cadeia,
   gradiente, Taylor, extremos e Lagrange). Mesmo gerador da `discreta`; figuras com `figkit.py` + `fig_defs.py`
-  (inclui projeção 3D em `Cena3D`). Os labs têm um leitor de expressões (`Expr.xy`/`Expr.t`), mapa de nível
-  em canvas (`Mapa`) e gráfico de linhas (`Linhas`); canvas usa a classe `.plot` do `engine.css`.
+  (inclui projeção 3D em `Cena3D`). Os labs (`labs.js`) têm visual próprio escuro e um motor 3D sem bibliotecas:
+  `Viz3D` (superfícies sombreadas, planos, curvas, setas; girar/zoom/pinça), `Map2D` (mapa de nível com arrasto),
+  `Graf` (linhas), `Anim` (animação), `UI` (chips, sliders) e o leitor de expressões `Expr.xy`/`Expr.t`.
+  `pratica.html` só tem `<div class="vz" id="L-...">`; cada lab se monta em JS. Figuras da apostila ganham
+  o botão “ver interativo” (mapa figura → lab no fim do `labs.js`).
 
 ## Editar uma matéria (ex.: SSC118)
 
