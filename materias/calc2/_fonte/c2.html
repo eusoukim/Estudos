@@ -1,0 +1,80 @@
+<!-- ===================================================== CAP 3 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 3</div><h1>Funções de várias variáveis</h1>
+  <div class="goal">Objetivo: achar o domínio natural e a imagem, ler o gráfico pelas curvas de nível e pelas seções, e reconhecer as superfícies mais comuns (planos, paraboloides, cones e selas).</div><div class="src">Base: aula “Funções de várias variáveis: domínio, níveis, limite e continuidade”, Lista 3 (ex. 27 a 35)</div></div>
+
+  <h2>3.1 Domínio, imagem e gráfico</h2>
+  <p>Uma função f: A ⊂ Rⁿ → R associa a cada ponto x = (x₁, …, xₙ) de A um número f(x). Para n = 2 escrevemos f(x, y). Os três objetos básicos:</p>
+  <ul>
+    <li><b>Domínio</b> Dom f = A: as entradas permitidas. Sem indicação, é o <b>domínio natural</b>, o maior conjunto onde a expressão faz sentido (sem divisão por zero, sem raiz par de negativo, sem log de não positivo).</li>
+    <li><b>Imagem</b> Im f = {f(x) : x ∈ A} ⊂ R: os valores realmente assumidos.</li>
+    <li><b>Gráfico</b> {(x, f(x)) : x ∈ A} ⊂ Rⁿ⁺¹. Para f(x, y) é uma superfície z = f(x, y) em R³.</li>
+  </ul>
+  <div class="callout ex"><div class="ct">Exemplos (Lista 3, ex. 27)</div><p>f = √(y − x) + √(1 − y): precisa y ≥ x e y ≤ 1. Domínio: a região x ≤ y ≤ 1 (abaixo da reta y = 1 e acima de y = x).</p><p>f = √(25 − x² − y²): disco fechado de raio 5; imagem [0, 5] (o gráfico é o hemisfério superior).</p><p>f = 2/(4x² + 9y²): tudo menos a origem; imagem (0, ∞).</p><p>f = ln(2x² + y² − 1): 2x² + y² &gt; 1, o lado de fora da elipse (aberto).</p></div>
+  <div class="callout warn"><div class="ct">Cuidado (Lista 3, ex. 30)</div><p>Ao multiplicar uma equação por um denominador, mantenha as exclusões. O nível 0 de y/(x − 2) é a reta y = 0 <b>sem o ponto (2, 0)</b>.</p></div>
+
+  <h2>3.2 Curvas e superfícies de nível</h2>
+  <p>O <b>conjunto de nível</b> c é {x ∈ A : f(x) = c}. Para f(x, y) são <b>curvas de nível</b> no plano (como as linhas de altitude de um mapa); para f(x, y, z) são <b>superfícies de nível</b> em R³. Geometricamente, a curva de nível c é a projeção no plano xy do corte do gráfico pelo plano horizontal z = c.</p>
+  {{fig:niveis|Três mapas de nível clássicos: círculos (paraboloide), hipérboles com as diagonais no nível 0 (sela), hipérboles com os eixos no nível 0.|560px}}
+  <ul>
+    <li><b>Afim</b> f = ax + by + c: níveis são retas paralelas, igualmente espaçadas.</li>
+    <li><b>x² + y²</b>: círculos de raio √c (c &gt; 0), a origem (c = 0), vazio (c &lt; 0).</li>
+    <li><b>4x² + y²</b>: elipses. <b>1/(x² + y²)</b>: círculos de raio 1/√c (c &gt; 0).</li>
+    <li><b>x² − y²</b>: hipérboles; o nível 0 é o par de retas y = ±x.</li>
+  </ul>
+  <div class="callout intuit"><div class="ct">Lendo um mapa de nível</div><p>Níveis <b>próximos</b> entre si = função variando rápido (encosta íngreme). Níveis <b>espaçados</b> = variação lenta. Níveis que se fecham em volta de um ponto indicam máximo ou mínimo; níveis que se cruzam em X indicam sela.</p></div>
+  <div class="callout key"><div class="ct">Gráfico × nível (Lista 3, ex. 34)</div><p>O gráfico de f(x, y) = x² + y² é uma superfície em R³ (paraboloide). Sua curva de nível 1 é um círculo em R². Já a superfície de nível 1 de g(x, y, z) = x² + y² + z² é uma esfera em R³. Não confunda os espaços: gráfico de f mora em Rⁿ⁺¹, níveis de f moram em Rⁿ.</p></div>
+
+  <h2>3.3 Seções e superfícies comuns</h2>
+  <p>Além dos cortes horizontais (níveis), corte o gráfico por planos verticais x = k ou y = k: aparecem curvas de uma variável que você já sabe desenhar. Juntando níveis e seções, dá para esboçar quase qualquer superfície.</p>
+  {{fig:quadricas|Gráficos com seus níveis desenhados em vermelho na altura de cada nível.|560px}}
+  <table class="wide">
+    <tr><th>z = f(x, y)</th><th>níveis</th><th>seções verticais</th><th>superfície</th></tr>
+    <tr><td>ax + by + c</td><td>retas paralelas</td><td>retas</td><td>plano</td></tr>
+    <tr><td>x² + y²</td><td>círculos</td><td>parábolas</td><td>paraboloide de revolução</td></tr>
+    <tr><td>4x² + y²</td><td>elipses</td><td>parábolas</td><td>paraboloide elíptico</td></tr>
+    <tr><td>√(x² + y²)</td><td>círculos igualmente espaçados</td><td>retas (|x| em y = 0)</td><td>cone</td></tr>
+    <tr><td>√(1 − x² − y²)</td><td>círculos</td><td>semicírculos</td><td>hemisfério superior</td></tr>
+    <tr><td>x² − y²</td><td>hipérboles</td><td>parábolas para cima (y = k) e para baixo (x = k)</td><td>sela (paraboloide hiperbólico)</td></tr>
+  </table>
+  <div class="callout ex"><div class="ct">Mudança de coordenadas (Lista 3, ex. 31)</div><p>f = x² + 2xy = (x + y)² − y². Com u = x + y e v = y, f = u² − v²: é uma sela, “inclinada” em relação aos eixos. Nível 0: x = 0 ou x = −2y (duas retas).</p></div>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) Domínio e imagem de f = √(y − x²). (b) Níveis de f = x − 2y. (c) Superfícies de nível de x² + y²/4 + z²/9.</p><p><i>Respostas:</i> (a) y ≥ x² (região acima da parábola, fechada); imagem [0, ∞). (b) Retas x − 2y = c, paralelas, de inclinação ½. (c) Elipsoides x² + y²/4 + z²/9 = c² (c &gt; 0) e a origem (c = 0); vazio para c &lt; 0.</p></div>
+</section>
+
+<!-- ===================================================== CAP 4 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 4</div><h1>Limites e continuidade</h1>
+  <div class="goal">Objetivo: provar que um limite existe (estimativas, confronto, polares, composição) ou que não existe (dois caminhos com limites diferentes), e decidir onde uma função é contínua.</div><div class="src">Base: aula “Funções de várias variáveis: domínio, níveis, limite e continuidade”, Lista 3 (ex. 36 a 52)</div></div>
+
+  <h2>4.1 A definição</h2>
+  <p>Seja P₀ ponto de acumulação do domínio D. Dizemos que lim<sub>P→P₀</sub> f(P) = L quando</p>
+  <div class="formula">para todo ε &gt; 0 existe δ &gt; 0 tal que P ∈ D e 0 &lt; ‖P − P₀‖ &lt; δ ⇒ |f(P) − L| &lt; ε</div>
+  <p>Em palavras: f(P) fica tão perto de L quanto se queira, desde que P esteja perto o bastante de P₀, <b>vindo de qualquer direção dentro do domínio</b>. Em uma variável só havia dois lados (esquerda e direita); no plano há infinitas maneiras de chegar.</p>
+
+  <h2>4.2 Quando é só substituir</h2>
+  <p>Valem as propriedades de Cálculo I: limite da soma, do produto, do quociente (denominador com limite ≠ 0) e da composição com função contínua. Polinômios, exponenciais, senos e cossenos são contínuos: se a expressão está definida e é contínua em P₀, o limite é f(P₀).</p>
+  <div class="callout ex"><div class="ct">Exemplos (Lista 3, ex. 36)</div><p>lim<sub>(0,0)</sub> (x³ + 2x²y − y² + 2) = 2. lim<sub>(0,0)</sub> (x² − y²)/(1 + x² + y²) = 0. lim<sub>(0,0)</sub> (1 + y²) sen x / x = 1·1 = 1. lim<sub>(0,0)</sub> sen(x² + y²)/(x² + y²) = lim<sub>u→0⁺</sub> sen u / u = 1 (composição com u = x² + y²).</p></div>
+
+  <h2>4.3 Provando que NÃO existe: dois caminhos</h2>
+  <div class="callout key"><div class="ct">Teorema dos caminhos</div><p>Se o limite existe e vale L, então ao longo de <b>qualquer</b> curva γ(t) → P₀ contida no domínio (com γ(t) ≠ P₀) temos f(γ(t)) → L. Logo, se dois caminhos dão limites diferentes, ou se um caminho não tem limite, <b>o limite não existe</b>.</p></div>
+  {{fig:caminhos|f = xy/(x² + y²) ao longo da reta y = mx vale m/(1 + m²): cada reta dá um valor.|320px}}
+  <div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 38b)</div><p>f = xy/(x² + y²). Em y = mx: f = mx²/((1 + m²)x²) = m/(1 + m²). Com m = 0 dá 0, com m = 1 dá ½. Não existe.</p></div>
+  <div class="callout ex"><div class="ct">Retas não bastam (Lista 3, ex. 39d)</div><p>f = 2xy²/(x² + y⁴). Em y = mx: 2m²x³/(x² + m⁴x⁴) = 2m²x/(1 + m⁴x²) → 0 para todo m. Mas na parábola x = y²: 2y⁴/(y⁴ + y⁴) = 1. Não existe. Quando aparecem potências diferentes (x² com y⁴), teste o caminho que <b>equilibra os graus</b>: x = y².</p></div>
+  <div class="callout warn"><div class="ct">Caminhos só provam a inexistência</div><p>Testar duas, dez ou todas as retas e achar o mesmo valor <b>não prova</b> que o limite existe (Lista 3, ex. 43a e 43b são falsas pelo exemplo acima). Para provar existência, use estimativas.</p></div>
+
+  <h2>4.4 Provando que existe: estimativas e confronto</h2>
+  <p>A ideia é limitar |f(P) − L| por algo que vai a zero e não depende da direção. Ferramentas que sempre aparecem:</p>
+  <div class="formula">|x| ≤ √(x² + y²)      |y| ≤ √(x² + y²)      x²/(x² + y²) ≤ 1      |sen u| ≤ 1      2|xy| ≤ x² + y²</div>
+  <div class="callout ex"><div class="ct">Exemplos (Lista 3, ex. 37)</div><p>x²y/(x² + y²): |f| = |y| · x²/(x² + y²) ≤ |y| → 0. Limite 0.</p><p>xy/√(x² + y²): |f| = |x| · |y|/√(x² + y²) ≤ |x| → 0. Limite 0.</p><p>x sen(1/(x² + y²)): |f| ≤ |x| → 0. (“Infinitésimo vezes limitada vai a zero.”)</p><p>e^(−1/(x² + y²)): com u = x² + y² → 0⁺, e^(−1/u) → 0.</p></div>
+  <div class="callout key"><div class="ct">Coordenadas polares</div><p>Escreva x = r cos θ, y = r sen θ. Se |f − L| ≤ g(r) com g(r) → 0 <b>independentemente de θ</b>, o limite é L. Exemplo: x²y/(x² + y²) = r cos²θ sen θ, e |r cos²θ sen θ| ≤ r → 0.</p><p>Se, em polares, o resultado depender de θ (como xy/(x² + y²) = cos θ sen θ), o limite não existe.</p></div>
+  <div class="callout warn"><div class="ct">Armadilha das polares</div><p>“Para cada θ fixo o limite em r é 0” não basta: é o mesmo que testar só retas. Em 2xy²/(x² + y⁴) cada θ fixo dá 0, mas θ variando junto com r (a parábola) dá 1. A cota tem que ser uniforme em θ.</p></div>
+
+  <h2>4.5 Continuidade</h2>
+  <p>f é <b>contínua em P₀ ∈ D</b> quando lim<sub>P→P₀</sub> f(P) = f(P₀) (ou P₀ é isolado). Somas, produtos, quocientes (onde o denominador não zera) e compostas de contínuas são contínuas. Na prática, uma função dada por fórmula é contínua em todo o seu domínio natural; o trabalho está nos pontos “colados” de funções definidas por partes.</p>
+  <div class="callout ex"><div class="ct">Funções por partes (Lista 3, ex. 45)</div><p>q = xy²/(x² + y²) fora da origem, q(0, 0) = 0: |q| ≤ |x| → 0 = q(0, 0). Contínua em todo o plano.</p><p>p = ln(1 + x² + y²)/(x² + y²) fora da origem: com u = x² + y², ln(1 + u)/u → 1. Se p(0, 0) = e, <b>não</b> é contínua; trocando para p(0, 0) = 1, passa a ser.</p><p>h = (x − 3y)/(x² + y²): em y = 0 fica 1/x, que explode. Nenhum valor na origem a torna contínua.</p><p>g = 3xyz/(x² + y² + z²): |g| ≤ 3|z|·|xy|/(x² + y²) ≤ (3/2)|z| → 0. Contínua com g(0) = 0.</p></div>
+  <div class="callout key"><div class="ct">Teorema de Weierstrass</div><p>Se K é <b>compacto</b> (fechado e limitado) e não vazio, e f: K → R é contínua, então f atinge um <b>máximo</b> e um <b>mínimo</b> em K. É o que garante que problemas de otimização em regiões fechadas e limitadas têm resposta (cap. 10).</p></div>
+  <div class="callout deep"><div class="ct">Conservação do sinal (Lista 3, ex. 49 e 50)</div><p>Se f é contínua em P₀ e f(P₀) &gt; 0, então f &gt; 0 numa bola em volta de P₀ (tome ε = f(P₀)/2). Consequência: se f é contínua num aberto, {f &lt; c} é aberto. É por isso que desigualdades estritas dão conjuntos abertos.</p></div>
+
+  <div class="callout try"><div class="ct">Tente</div><p>Decida se existe o limite na origem: (a) x/√(x² + y²); (b) x²y²/(x² + y²); (c) (x² + xy + y²)/(x² + y²); (d) xyz/(x² + y² + z²).</p><p><i>Respostas:</i> (a) Não: em y = 0 com x &gt; 0 dá 1, com x &lt; 0 dá −1. (b) Sim, 0: |f| ≤ y² (pois x²/(x² + y²) ≤ 1). (c) Não: em polares fica 1 + cos θ sen θ, que depende de θ. (d) Sim, 0: |f| ≤ |z|·|xy|/(x² + y²) ≤ |z|/2.</p></div>
+</section>

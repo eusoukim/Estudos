@@ -30,5 +30,15 @@ const CATALOGO = [
     caminho: "materias/discreta/index.html",
     cor: "#ff8fb1",
     simbolo: "∀"
+  },
+  {
+    id: "calc2",
+    codigo: "SMA0354",
+    titulo: "Cálculo II",
+    descricao: "Curvas, funções de várias variáveis, limites, derivadas parciais, gradiente, Taylor, máximos e mínimos e Lagrange.",
+    capitulos: 11,
+    caminho: "materias/calc2/index.html",
+    cor: "#7cc6fe",
+    simbolo: "∂"
   }
 ];

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SMA0354 · Cálculo II</title>
+<meta name="description" content="Apostila e laboratórios interativos de Cálculo II: curvas, funções de várias variáveis, limites, derivadas parciais, gradiente, Taylor e otimização.">
+<link rel="icon" href="../../assets/icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/engine.css">
+<style>:root{--mat:#7cc6fe}</style>
+</head>
+<body>
+<header class="top" id="top"></header>
+<main class="split" id="split">
+  <div class="pane pane-ap" id="ap"><article class="apostila">
+<section class="ap-cap" data-cap="rn" hidden>
+
+<div class="chap-head"><div class="num">Capítulo 1</div><h1>O espaço Rⁿ: distâncias, bolas e conjuntos</h1>
+<div class="goal">Objetivo: operar com vetores de Rⁿ (norma, distância, produto escalar e vetorial) e classificar conjuntos do plano: interior, fronteira, aberto, fechado, limitado e pontos de acumulação.</div><div class="src">Base: aula “Topologia de Rⁿ e curvas”, Lista 3 (ex. 1, 2 e 26)</div></div>
+<h2>1.1 Pontos e vetores de Rⁿ</h2>
+<p>Em Cálculo I a entrada de uma função era um número. Agora a entrada é uma <b>lista de n números</b>, um ponto P = (x₁, …, xₙ) de Rⁿ. Somamos e multiplicamos por número coordenada a coordenada: (1, 2) + (3, −1) = (4, 1) e 2·(1, 2) = (2, 4).</p>
+<div class="formula">‖P‖ = √(x₁² + … + xₙ²)        d(P, Q) = ‖Q − P‖</div>
+<p>A <b>norma</b> ‖P‖ é o comprimento do vetor (Pitágoras em n dimensões); a <b>distância</b> entre dois pontos é a norma da diferença.</p>
+<div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 1)</div><p>P = (1, −2, 2), Q = (3, 1, −2). Então Q − P = (2, 3, −4), ‖P‖ = √(1 + 4 + 4) = 3 e d(P, Q) = √(4 + 9 + 16) = √29. A esfera de centro P e raio 3 é (x − 1)² + (y + 2)² + (z − 2)² = 9; a bola aberta correspondente troca “=” por “&lt;”.</p></div>
+<p>Propriedades da norma: ‖P‖ ≥ 0 e só vale 0 no vetor nulo; ‖αP‖ = |α|·‖P‖; e a <b>desigualdade triangular</b> ‖P + Q‖ ≤ ‖P‖ + ‖Q‖ (um lado do triângulo nunca é maior que a soma dos outros dois).</p>
+<h2>1.2 Produto escalar e produto vetorial</h2>
+<div class="formula">u · v = u₁v₁ + … + uₙvₙ = ‖u‖ ‖v‖ cos θ</div>
+<ul>
+<li>u · u = ‖u‖². Vetores <b>ortogonais</b>: u · v = 0.</li>
+<li><b>Cauchy-Schwarz</b>: |u · v| ≤ ‖u‖ ‖v‖, com igualdade só quando u e v são paralelos. Isso será a chave para mostrar que o gradiente aponta para o maior crescimento (cap. 8).</li>
+</ul>
+<p>Em R³ existe também o <b>produto vetorial</b>, um vetor perpendicular aos dois fatores, com norma igual à área do paralelogramo que eles formam:</p>
+<div class="formula">u × v = (u₂v₃ − u₃v₂,  u₃v₁ − u₁v₃,  u₁v₂ − u₂v₁)</div>
+<div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 4)</div><p>F(t) = (t, sen t, 2) e G(t) = (3, t, t²). F · G = 3t + t sen t + 2t². F × G = (t² sen t − 2t, 6 − t³, t² − 3 sen t).</p></div>
+<div class="callout warn"><div class="ct">Cuidado</div><p>u × v = −(v × u): a ordem troca o sentido. E u × v = 0 quando u e v são paralelos.</p></div>
+<h2>1.3 Bolas</h2>
+<p>A <b>bola aberta</b> de centro P e raio r &gt; 0 é B(P, r) = {Q : ‖Q − P‖ &lt; r}. No plano é um disco sem a borda; na reta, o intervalo (P − r, P + r); em R³, uma esfera maciça sem a casca. Bolas são a forma precisa de dizer “perto de P”.</p>
+  <figure><div class="fig"><img src="figs/bolas.svg" alt="Um ponto é interior se alguma bola em volta dele cabe dentro de A; de fronteira se toda bola em volta dele pega pontos de dentro e de fora." loading="lazy" style="max-width:360px"></div><figcaption><b>Figura 1.1.</b> Um ponto é interior se alguma bola em volta dele cabe dentro de A; de fronteira se toda bola em volta dele pega pontos de dentro e de fora.</figcaption></figure>
+
+  <h2>1.4 Interior, fronteira, aberto e fechado</h2>
+<p>Seja A ⊂ Rⁿ e P um ponto qualquer.</p>
+<ul>
+<li>P é <b>interior</b> a A se existe uma bola B(P, r) inteiramente contida em A.</li>
+<li>P é <b>exterior</b> se existe uma bola em volta dele que não toca A.</li>
+<li>P é de <b>fronteira</b> se <b>toda</b> bola em volta dele contém pontos de A e pontos fora de A. (P pode ou não pertencer a A.)</li>
+</ul>
+<p>A é <b>aberto</b> quando todos os seus pontos são interiores (não contém nenhum ponto da fronteira). A é <b>fechado</b> quando contém toda a sua fronteira. A é <b>limitado</b> quando cabe em alguma bola. Fechado e limitado ao mesmo tempo = <b>compacto</b>, a hipótese do Teorema de Weierstrass (cap. 4 e 10).</p>
+<table class="wide">
+<tr><th>conjunto (Lista 3, ex. 2)</th><th>interior</th><th>fronteira</th><th>classificação</th></tr>
+<tr><td>x² + y² &lt; 1</td><td>ele mesmo</td><td>círculo x² + y² = 1</td><td>aberto, limitado</td></tr>
+<tr><td>x &gt; 1, y ≤ 2</td><td>x &gt; 1, y &lt; 2</td><td>semirretas x = 1 (y ≤ 2) e y = 2 (x ≥ 1)</td><td>nem aberto nem fechado; ilimitado</td></tr>
+<tr><td>x = 1, y &lt; 2</td><td>vazio</td><td>x = 1, y ≤ 2</td><td>nem aberto nem fechado (falta (1, 2)); ilimitado</td></tr>
+<tr><td>x ≥ 0, y ≥ 0</td><td>x &gt; 0, y &gt; 0</td><td>os dois semieixos</td><td>fechado; ilimitado</td></tr>
+<tr><td>1 &lt; x² + y² ≤ 4</td><td>1 &lt; x² + y² &lt; 4</td><td>círculos de raio 1 e 2</td><td>nem aberto nem fechado; limitado</td></tr>
+<tr><td>y = x²</td><td>vazio</td><td>a própria parábola</td><td>fechado; ilimitado</td></tr>
+</table>
+<div class="callout warn"><div class="ct">“Não aberto” não quer dizer “fechado”</div><p>Um conjunto pode ser as duas coisas (R² inteiro e o vazio) ou nenhuma (1 &lt; x² + y² ≤ 4 tem um pedaço da fronteira e não o outro). Curvas no plano (retas, parábolas) nunca são abertas: o interior delas é vazio.</p></div>
+<div class="callout key"><div class="ct">Atalho prático</div><p>Desigualdades <b>estritas</b> (&lt;, &gt;, ≠) com funções contínuas descrevem conjuntos <b>abertos</b>; desigualdades <b>não estritas</b> e igualdades (≤, ≥, =) descrevem conjuntos <b>fechados</b>. Misturou as duas? Provavelmente não é nenhum dos dois.</p></div>
+<h2>1.5 Pontos de acumulação</h2>
+<p>P é <b>ponto de acumulação</b> de D quando toda bola em volta de P contém algum ponto de D <b>diferente de P</b>. São exatamente os pontos dos quais dá para se aproximar andando dentro de D, e são os únicos pontos onde faz sentido calcular um limite (cap. 4).</p>
+<div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 26)</div><p>D = {0 &lt; x² + y² &lt; 1} (disco furado). (0, 0) e (1, 0) são pontos de acumulação, mesmo sem pertencer a D; (2, 0) não é. O conjunto de todos os pontos de acumulação é o disco fechado x² + y² ≤ 1. Já Z ⊂ R não tem nenhum ponto de acumulação (cada inteiro está isolado), e Q ∩ (0, 1) acumula em todo o [0, 1].</p></div>
+<div class="callout try"><div class="ct">Tente</div><p>(a) Calcule o ângulo entre (1, 1, 0) e (1, 0, 1). (b) Classifique {(x, y) : xy &gt; 0}. (c) Qual a fronteira de {(x, y) : x ∈ Q}?</p><p><i>Respostas:</i> (a) cos θ = 1/(√2·√2) = 1/2, θ = π/3. (b) Os 1º e 3º quadrantes abertos: aberto, ilimitado; fronteira = os dois eixos. (c) O plano inteiro: perto de qualquer ponto há abscissas racionais e irracionais.</p></div>
+
+</section>
+<section class="ap-cap" data-cap="curvas" hidden>
+
+<div class="chap-head"><div class="num">Capítulo 2</div><h1>Curvas parametrizadas e funções hiperbólicas</h1>
+<div class="goal">Objetivo: esboçar uma curva r(t) com seu sentido, eliminar o parâmetro, construir parametrizações, derivar (velocidade, aceleração, reta tangente), integrar, calcular comprimento de arco e usar cosh e sinh.</div><div class="src">Base: aula “Topologia de Rⁿ e curvas”, notas de funções hiperbólicas, Lista 3 (ex. 3 a 25)</div></div>
+<h2>2.1 Funções vetoriais</h2>
+<p>Uma <b>função vetorial</b> r: I ⊂ R → Rⁿ associa a cada instante t um ponto r(t) = (x₁(t), …, xₙ(t)). Pense em t como tempo e r(t) como a posição de uma partícula. O domínio é a interseção dos domínios das componentes.</p>
+<p>Limites, continuidade, derivadas e integrais de r são calculados <b>componente a componente</b>.</p>
+<div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 6b)</div><p>lim<sub>t→0</sub> (tan(3t)/t, (e²ᵗ − 1)/t, t³) = (3, 2, 0). Cada componente é um limite de Cálculo I (tan u ~ u e eᵘ − 1 ~ u quando u → 0).</p></div>
+<h2>2.2 Traço, sentido e eliminação do parâmetro</h2>
+<p>O <b>traço</b> é o conjunto de pontos por onde a partícula passa; o <b>sentido</b> é para onde ela anda quando t cresce. Duas parametrizações podem ter o mesmo traço e movimentos bem diferentes.</p>
+<p>Para reconhecer o traço, <b>elimine o parâmetro</b>: ache uma equação entre x e y e anote as restrições que sobram.</p>
+<table class="wide">
+<tr><th>r(t) (Lista 3, ex. 7)</th><th>eliminando t</th><th>observação</th></tr>
+<tr><td>(2t − 1, t + 2)</td><td>x = 2(y − 2) − 1, ou y = (x + 5)/2</td><td>reta inteira</td></tr>
+<tr><td>(t², t)</td><td>x = y²</td><td>parábola deitada, de baixo para cima</td></tr>
+<tr><td>(t², t⁴)</td><td>y = x², com x ≥ 0</td><td>só meia parábola, percorrida duas vezes (vai e volta)</td></tr>
+<tr><td>(cos t, 2 sen t), 0 ≤ t ≤ 2π</td><td>x² + y²/4 = 1</td><td>elipse, uma volta anti-horária</td></tr>
+<tr><td>(sen t, sen t)</td><td>y = x, −1 ≤ x ≤ 1</td><td>segmento percorrido indo e voltando</td></tr>
+<tr><td>(sen t, sen² t)</td><td>y = x², −1 ≤ x ≤ 1</td><td>arco de parábola, vai e volta</td></tr>
+<tr><td>(2 + cos t, −3 + sen t)</td><td>(x − 2)² + (y + 3)² = 1</td><td>círculo de centro (2, −3)</td></tr>
+</table>
+<div class="callout warn"><div class="ct">Cuidado com as restrições</div><p>Eliminar o parâmetro pode “inventar” pontos. Em (t², t⁴) a equação y = x² inclui x &lt; 0, mas x = t² nunca é negativo. Anote sempre o intervalo que cada coordenada realmente percorre.</p></div>
+<h2>2.3 Construindo parametrizações</h2>
+<ul>
+<li><b>Gráfico</b> y = g(x): r(t) = (t, g(t)). Para inverter o sentido, troque t por −t: a parábola y = x² da direita para a esquerda é (−t, t²).</li>
+<li><b>Círculo</b> de centro (a, b) e raio R: (a + R cos t, b + R sen t), anti-horário; (a + R cos t, b − R sen t), horário.</li>
+<li><b>Elipse</b> x² + 4(y − 1)² = 1 no sentido horário: (cos t, 1 − ½ sen t), 0 ≤ t ≤ 2π.</li>
+<li><b>Segmento</b> de A até B: (1 − t)A + tB, 0 ≤ t ≤ 1. Contornos de polígonos: um segmento por lado (curva por partes).</li>
+<li><b>Círculo no plano x = y</b> de R³, centro na origem, raio 1: (cos t/√2, cos t/√2, sen t). Os vetores (1/√2, 1/√2, 0) e (0, 0, 1) são unitários, ortogonais e estão no plano.</li>
+</ul>
+<h2>2.4 Derivada, reta tangente e movimento</h2>
+<div class="formula">r′(t) = lim<sub>h→0</sub> (r(t + h) − r(t))/h = (x₁′(t), …, xₙ′(t))</div>
+<p>r′(t) é o vetor <b>velocidade</b>, tangente à curva e apontando no sentido do movimento; ‖r′(t)‖ é a <b>rapidez</b>; r″(t) é a <b>aceleração</b>. Se r′(t₀) ≠ 0 (curva <b>regular</b> em t₀), a <b>reta tangente</b> é</p>
+<div class="formula">X(λ) = r(t₀) + λ r′(t₀),  λ ∈ R</div>
+  <figure><div class="fig"><img src="figs/curva_vel.svg" alt="Na elipse (2 cos t, sen t): a velocidade é tangente e a aceleração aponta para o centro." loading="lazy" style="max-width:420px"></div><figcaption><b>Figura 2.1.</b> Na elipse (2 cos t, sen t): a velocidade é tangente e a aceleração aponta para o centro.</figcaption></figure>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 10a)</div><p>r(t) = (3t², e⁻ᵗ, ln(1 + t²)), t₀ = 0. r′(t) = (6t, −e⁻ᵗ, 2t/(1 + t²)), r″(t) = (6, e⁻ᵗ, (2 − 2t²)/(1 + t²)²). Em t₀ = 0: r(0) = (0, 1, 0), r′(0) = (0, −1, 0). Reta tangente: (0, 1 − λ, 0).</p></div>
+<div class="callout ex"><div class="ct">Quando o ponto é dado (Lista 3, ex. 11a)</div><p>r(t) = (2t² − 1, −5t² + 3, 8t + 2), P = (1, −2, 10). A 3ª coordenada dá 8t + 2 = 10, t = 1; confira nas outras: 2 − 1 = 1 e −5 + 3 = −2. ✓ r′(1) = (4, −10, 8). Reta: (1, −2, 10) + λ(4, −10, 8).</p></div>
+<p><b>Regras de derivação</b> (as mesmas de Cálculo I, com o produto certo): (f r)′ = f′r + f r′; (r · s)′ = r′ · s + r · s′; (r × s)′ = r′ × s + r × s′ (mantenha a ordem!).</p>
+<div class="callout deep"><div class="ct">Norma constante (Lista 3, ex. 21)</div><p>Se r(t) · r′(t) = 0 para todo t, então ‖r(t)‖ é constante, porque (‖r‖²)′ = (r · r)′ = 2 r · r′ = 0. Geometricamente: a curva vive numa esfera centrada na origem, e a velocidade é sempre tangente a essa esfera.</p></div>
+<h2>2.5 Integral e comprimento de arco</h2>
+<p>A integral também é componente a componente: ∫₀¹ (t, eᵗ) dt = (½, e − 1). O <b>comprimento</b> da curva entre a e b é a integral da rapidez:</p>
+<div class="formula">L = ∫ₐᵇ ‖r′(t)‖ dt</div>
+<div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 14)</div><p><b>Hélice</b> r(t) = (3 cos t, 3 sen t, 4t), 0 ≤ t ≤ 2π: r′ = (−3 sen t, 3 cos t, 4), ‖r′‖ = √(9 + 16) = 5, L = 10π. Com s = 5t, a parametrização pelo comprimento de arco é (3 cos(s/5), 3 sen(s/5), 4s/5), que tem rapidez 1.</p><p>r(t) = (t², ⅔t³), 0 ≤ t ≤ 1: ‖r′‖ = ‖(2t, 2t²)‖ = 2t√(1 + t²). L = ∫₀¹ 2t√(1 + t²) dt = ⅔(2√2 − 1) ≈ 1,219 (substitua u = 1 + t²).</p></div>
+<div class="callout key"><div class="ct">Comprimento de arco</div><p>Uma parametrização tem <b>rapidez 1</b> (‖r′(s)‖ = 1 para todo s) exatamente quando o parâmetro s mede o comprimento percorrido. Exemplos: (cos s, sen s) e (R cos(s/R), R sen(s/R)).</p></div>
+<h2>2.6 Aplicação: movimento de um projétil</h2>
+<p>Com aceleração constante (0, −g), integrando duas vezes a partir da origem com velocidade v₀(cos θ, sen θ):</p>
+<div class="formula">r(t) = (v₀ cos θ · t,  v₀ sen θ · t − g t²/2)</div>
+<p>Altura máxima quando y′ = 0: H = v₀² sen²θ/(2g). Volta ao chão em T = 2v₀ sen θ/g. Alcance R = v₀² sen(2θ)/g, máximo em θ = π/4.</p>
+  <figure><div class="fig"><img src="figs/projetil.svg" alt="Com v₀ = 20 m/s, θ = π/6 e g = 10: H = 5 m, T = 2 s, R = 20√3 ≈ 34,6 m." loading="lazy" style="max-width:460px"></div><figcaption><b>Figura 2.2.</b> Com v₀ = 20 m/s, θ = π/6 e g = 10: H = 5 m, T = 2 s, R = 20√3 ≈ 34,6 m.</figcaption></figure>
+  <p>No retorno ao chão, a velocidade é (10√3, −10): mesma rapidez da saída, com a componente vertical invertida. A força resultante (2ª lei de Newton) é F = m r″(t).</p>
+<h2>2.7 Funções hiperbólicas</h2>
+<p>Assim como (cos t, sen t) percorre o círculo x² + y² = 1, o par (cosh t, sinh t) percorre o ramo direito da <b>hipérbole</b> x² − y² = 1:</p>
+<div class="formula">cosh t = (eᵗ + e⁻ᵗ)/2      sinh t = (eᵗ − e⁻ᵗ)/2      tanh t = sinh t / cosh t</div>
+  <figure><div class="fig"><img src="figs/hiperbole.svg" alt="t é o dobro da área do setor hiperbólico, como no círculo t é o dobro da área do setor circular." loading="lazy" style="max-width:360px"></div><figcaption><b>Figura 2.3.</b> t é o dobro da área do setor hiperbólico, como no círculo t é o dobro da área do setor circular.</figcaption></figure>
+  <table class="wide">
+<tr><th>identidade ou fórmula</th><th>comparação com o trigonométrico</th></tr>
+<tr><td>cosh²t − sinh²t = 1</td><td>cos²t + sen²t = 1 (troca o sinal)</td></tr>
+<tr><td>(sinh t)′ = cosh t,   (cosh t)′ = sinh t</td><td>(cos t)′ = −sen t (aqui não tem sinal de menos)</td></tr>
+<tr><td>1 − tanh²t = sech²t,   (tanh t)′ = sech²t</td><td>1 + tan²t = sec²t</td></tr>
+<tr><td>cosh é par (mínimo 1 em t = 0); sinh é ímpar e crescente</td><td></td></tr>
+<tr><td>arcsinh x = ln(x + √(x² + 1)),  arccosh x = ln(x + √(x² − 1)), x ≥ 1</td><td>resolvendo uma equação do 2º grau em eᵗ</td></tr>
+</table>
+<div class="callout ex"><div class="ct">De onde vem a fórmula do arcsinh</div><p>sinh x = y ⇔ eˣ − e⁻ˣ = 2y ⇔ (eˣ)² − 2y eˣ − 1 = 0. A raiz positiva é eˣ = y + √(y² + 1), logo x = ln(y + √(y² + 1)).</p></div>
+<div class="callout deep"><div class="ct">Onde aparecem</div><p>Em funções harmônicas como a cos x sinh y + b sen x cosh y (Lista 3, ex. 70c): derivando duas vezes em x aparece −f e em y aparece +f, e a soma dá zero. A hipérbole (tan t, sec t) da Lista 3 (ex. 8k) também tem a parametrização (sinh u, cosh u).</p></div>
+<div class="callout try"><div class="ct">Tente</div><p>(a) Parametrize o segmento de (1, 2) a (4, −1). (b) Comprimento de (eᵗ cos t, eᵗ sen t), 0 ≤ t ≤ 1. (c) Para r(t) = (2 cos 2t, 3 cos t), em que instantes a velocidade é nula?</p><p><i>Respostas:</i> (a) (1 + 3t, 2 − 3t), 0 ≤ t ≤ 1. (b) ‖r′‖ = √2 eᵗ, L = √2(e − 1). (c) r′ = (−4 sen 2t, −3 sen t) = 0 ⇔ sen t = 0, t = kπ (as pontas do arco de parábola, onde a partícula para e volta).</p></div>
+
+</section>
+<section class="ap-cap" data-cap="funcoes" hidden>
+
+<div class="chap-head"><div class="num">Capítulo 3</div><h1>Funções de várias variáveis</h1>
+<div class="goal">Objetivo: achar o domínio natural e a imagem, ler o gráfico pelas curvas de nível e pelas seções, e reconhecer as superfícies mais comuns (planos, paraboloides, cones e selas).</div><div class="src">Base: aula “Funções de várias variáveis: domínio, níveis, limite e continuidade”, Lista 3 (ex. 27 a 35)</div></div>
+<h2>3.1 Domínio, imagem e gráfico</h2>
+<p>Uma função f: A ⊂ Rⁿ → R associa a cada ponto x = (x₁, …, xₙ) de A um número f(x). Para n = 2 escrevemos f(x, y). Os três objetos básicos:</p>
+<ul>
+<li><b>Domínio</b> Dom f = A: as entradas permitidas. Sem indicação, é o <b>domínio natural</b>, o maior conjunto onde a expressão faz sentido (sem divisão por zero, sem raiz par de negativo, sem log de não positivo).</li>
+<li><b>Imagem</b> Im f = {f(x) : x ∈ A} ⊂ R: os valores realmente assumidos.</li>
+<li><b>Gráfico</b> {(x, f(x)) : x ∈ A} ⊂ Rⁿ⁺¹. Para f(x, y) é uma superfície z = f(x, y) em R³.</li>
+</ul>
+<div class="callout ex"><div class="ct">Exemplos (Lista 3, ex. 27)</div><p>f = √(y − x) + √(1 − y): precisa y ≥ x e y ≤ 1. Domínio: a região x ≤ y ≤ 1 (abaixo da reta y = 1 e acima de y = x).</p><p>f = √(25 − x² − y²): disco fechado de raio 5; imagem [0, 5] (o gráfico é o hemisfério superior).</p><p>f = 2/(4x² + 9y²): tudo menos a origem; imagem (0, ∞).</p><p>f = ln(2x² + y² − 1): 2x² + y² &gt; 1, o lado de fora da elipse (aberto).</p></div>
+<div class="callout warn"><div class="ct">Cuidado (Lista 3, ex. 30)</div><p>Ao multiplicar uma equação por um denominador, mantenha as exclusões. O nível 0 de y/(x − 2) é a reta y = 0 <b>sem o ponto (2, 0)</b>.</p></div>
+<h2>3.2 Curvas e superfícies de nível</h2>
+<p>O <b>conjunto de nível</b> c é {x ∈ A : f(x) = c}. Para f(x, y) são <b>curvas de nível</b> no plano (como as linhas de altitude de um mapa); para f(x, y, z) são <b>superfícies de nível</b> em R³. Geometricamente, a curva de nível c é a projeção no plano xy do corte do gráfico pelo plano horizontal z = c.</p>
+  <figure><div class="fig"><img src="figs/niveis.svg" alt="Três mapas de nível clássicos: círculos (paraboloide), hipérboles com as diagonais no nível 0 (sela), hipérboles com os eixos no nível 0." loading="lazy" style="max-width:560px"></div><figcaption><b>Figura 3.1.</b> Três mapas de nível clássicos: círculos (paraboloide), hipérboles com as diagonais no nível 0 (sela), hipérboles com os eixos no nível 0.</figcaption></figure>
+  <ul>
+<li><b>Afim</b> f = ax + by + c: níveis são retas paralelas, igualmente espaçadas.</li>
+<li><b>x² + y²</b>: círculos de raio √c (c &gt; 0), a origem (c = 0), vazio (c &lt; 0).</li>
+<li><b>4x² + y²</b>: elipses. <b>1/(x² + y²)</b>: círculos de raio 1/√c (c &gt; 0).</li>
+<li><b>x² − y²</b>: hipérboles; o nível 0 é o par de retas y = ±x.</li>
+</ul>
+<div class="callout intuit"><div class="ct">Lendo um mapa de nível</div><p>Níveis <b>próximos</b> entre si = função variando rápido (encosta íngreme). Níveis <b>espaçados</b> = variação lenta. Níveis que se fecham em volta de um ponto indicam máximo ou mínimo; níveis que se cruzam em X indicam sela.</p></div>
+<div class="callout key"><div class="ct">Gráfico × nível (Lista 3, ex. 34)</div><p>O gráfico de f(x, y) = x² + y² é uma superfície em R³ (paraboloide). Sua curva de nível 1 é um círculo em R². Já a superfície de nível 1 de g(x, y, z) = x² + y² + z² é uma esfera em R³. Não confunda os espaços: gráfico de f mora em Rⁿ⁺¹, níveis de f moram em Rⁿ.</p></div>
+<h2>3.3 Seções e superfícies comuns</h2>
+<p>Além dos cortes horizontais (níveis), corte o gráfico por planos verticais x = k ou y = k: aparecem curvas de uma variável que você já sabe desenhar. Juntando níveis e seções, dá para esboçar quase qualquer superfície.</p>
+  <figure><div class="fig"><img src="figs/quadricas.svg" alt="Gráficos com seus níveis desenhados em vermelho na altura de cada nível." loading="lazy" style="max-width:560px"></div><figcaption><b>Figura 3.2.</b> Gráficos com seus níveis desenhados em vermelho na altura de cada nível.</figcaption></figure>
+  <table class="wide">
+<tr><th>z = f(x, y)</th><th>níveis</th><th>seções verticais</th><th>superfície</th></tr>
+<tr><td>ax + by + c</td><td>retas paralelas</td><td>retas</td><td>plano</td></tr>
+<tr><td>x² + y²</td><td>círculos</td><td>parábolas</td><td>paraboloide de revolução</td></tr>
+<tr><td>4x² + y²</td><td>elipses</td><td>parábolas</td><td>paraboloide elíptico</td></tr>
+<tr><td>√(x² + y²)</td><td>círculos igualmente espaçados</td><td>retas (|x| em y = 0)</td><td>cone</td></tr>
+<tr><td>√(1 − x² − y²)</td><td>círculos</td><td>semicírculos</td><td>hemisfério superior</td></tr>
+<tr><td>x² − y²</td><td>hipérboles</td><td>parábolas para cima (y = k) e para baixo (x = k)</td><td>sela (paraboloide hiperbólico)</td></tr>
+</table>
+<div class="callout ex"><div class="ct">Mudança de coordenadas (Lista 3, ex. 31)</div><p>f = x² + 2xy = (x + y)² − y². Com u = x + y e v = y, f = u² − v²: é uma sela, “inclinada” em relação aos eixos. Nível 0: x = 0 ou x = −2y (duas retas).</p></div>
+<div class="callout try"><div class="ct">Tente</div><p>(a) Domínio e imagem de f = √(y − x²). (b) Níveis de f = x − 2y. (c) Superfícies de nível de x² + y²/4 + z²/9.</p><p><i>Respostas:</i> (a) y ≥ x² (região acima da parábola, fechada); imagem [0, ∞). (b) Retas x − 2y = c, paralelas, de inclinação ½. (c) Elipsoides x² + y²/4 + z²/9 = c² (c &gt; 0) e a origem (c = 0); vazio para c &lt; 0.</p></div>
+
+</section>
+<section class="ap-cap" data-cap="limites" hidden>
+
+<div class="chap-head"><div class="num">Capítulo 4</div><h1>Limites e continuidade</h1>
+<div class="goal">Objetivo: provar que um limite existe (estimativas, confronto, polares, composição) ou que não existe (dois caminhos com limites diferentes), e decidir onde uma função é contínua.</div><div class="src">Base: aula “Funções de várias variáveis: domínio, níveis, limite e continuidade”, Lista 3 (ex. 36 a 52)</div></div>
+<h2>4.1 A definição</h2>
+<p>Seja P₀ ponto de acumulação do domínio D. Dizemos que lim<sub>P→P₀</sub> f(P) = L quando</p>
+<div class="formula">para todo ε &gt; 0 existe δ &gt; 0 tal que P ∈ D e 0 &lt; ‖P − P₀‖ &lt; δ ⇒ |f(P) − L| &lt; ε</div>
+<p>Em palavras: f(P) fica tão perto de L quanto se queira, desde que P esteja perto o bastante de P₀, <b>vindo de qualquer direção dentro do domínio</b>. Em uma variável só havia dois lados (esquerda e direita); no plano há infinitas maneiras de chegar.</p>
+<h2>4.2 Quando é só substituir</h2>
+<p>Valem as propriedades de Cálculo I: limite da soma, do produto, do quociente (denominador com limite ≠ 0) e da composição com função contínua. Polinômios, exponenciais, senos e cossenos são contínuos: se a expressão está definida e é contínua em P₀, o limite é f(P₀).</p>
+<div class="callout ex"><div class="ct">Exemplos (Lista 3, ex. 36)</div><p>lim<sub>(0,0)</sub> (x³ + 2x²y − y² + 2) = 2. lim<sub>(0,0)</sub> (x² − y²)/(1 + x² + y²) = 0. lim<sub>(0,0)</sub> (1 + y²) sen x / x = 1·1 = 1. lim<sub>(0,0)</sub> sen(x² + y²)/(x² + y²) = lim<sub>u→0⁺</sub> sen u / u = 1 (composição com u = x² + y²).</p></div>
+<h2>4.3 Provando que NÃO existe: dois caminhos</h2>
+<div class="callout key"><div class="ct">Teorema dos caminhos</div><p>Se o limite existe e vale L, então ao longo de <b>qualquer</b> curva γ(t) → P₀ contida no domínio (com γ(t) ≠ P₀) temos f(γ(t)) → L. Logo, se dois caminhos dão limites diferentes, ou se um caminho não tem limite, <b>o limite não existe</b>.</p></div>
+  <figure><div class="fig"><img src="figs/caminhos.svg" alt="f = xy/(x² + y²) ao longo da reta y = mx vale m/(1 + m²): cada reta dá um valor." loading="lazy" style="max-width:320px"></div><figcaption><b>Figura 4.1.</b> f = xy/(x² + y²) ao longo da reta y = mx vale m/(1 + m²): cada reta dá um valor.</figcaption></figure>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 38b)</div><p>f = xy/(x² + y²). Em y = mx: f = mx²/((1 + m²)x²) = m/(1 + m²). Com m = 0 dá 0, com m = 1 dá ½. Não existe.</p></div>
+<div class="callout ex"><div class="ct">Retas não bastam (Lista 3, ex. 39d)</div><p>f = 2xy²/(x² + y⁴). Em y = mx: 2m²x³/(x² + m⁴x⁴) = 2m²x/(1 + m⁴x²) → 0 para todo m. Mas na parábola x = y²: 2y⁴/(y⁴ + y⁴) = 1. Não existe. Quando aparecem potências diferentes (x² com y⁴), teste o caminho que <b>equilibra os graus</b>: x = y².</p></div>
+<div class="callout warn"><div class="ct">Caminhos só provam a inexistência</div><p>Testar duas, dez ou todas as retas e achar o mesmo valor <b>não prova</b> que o limite existe (Lista 3, ex. 43a e 43b são falsas pelo exemplo acima). Para provar existência, use estimativas.</p></div>
+<h2>4.4 Provando que existe: estimativas e confronto</h2>
+<p>A ideia é limitar |f(P) − L| por algo que vai a zero e não depende da direção. Ferramentas que sempre aparecem:</p>
+<div class="formula">|x| ≤ √(x² + y²)      |y| ≤ √(x² + y²)      x²/(x² + y²) ≤ 1      |sen u| ≤ 1      2|xy| ≤ x² + y²</div>
+<div class="callout ex"><div class="ct">Exemplos (Lista 3, ex. 37)</div><p>x²y/(x² + y²): |f| = |y| · x²/(x² + y²) ≤ |y| → 0. Limite 0.</p><p>xy/√(x² + y²): |f| = |x| · |y|/√(x² + y²) ≤ |x| → 0. Limite 0.</p><p>x sen(1/(x² + y²)): |f| ≤ |x| → 0. (“Infinitésimo vezes limitada vai a zero.”)</p><p>e^(−1/(x² + y²)): com u = x² + y² → 0⁺, e^(−1/u) → 0.</p></div>
+<div class="callout key"><div class="ct">Coordenadas polares</div><p>Escreva x = r cos θ, y = r sen θ. Se |f − L| ≤ g(r) com g(r) → 0 <b>independentemente de θ</b>, o limite é L. Exemplo: x²y/(x² + y²) = r cos²θ sen θ, e |r cos²θ sen θ| ≤ r → 0.</p><p>Se, em polares, o resultado depender de θ (como xy/(x² + y²) = cos θ sen θ), o limite não existe.</p></div>
+<div class="callout warn"><div class="ct">Armadilha das polares</div><p>“Para cada θ fixo o limite em r é 0” não basta: é o mesmo que testar só retas. Em 2xy²/(x² + y⁴) cada θ fixo dá 0, mas θ variando junto com r (a parábola) dá 1. A cota tem que ser uniforme em θ.</p></div>
+<h2>4.5 Continuidade</h2>
+<p>f é <b>contínua em P₀ ∈ D</b> quando lim<sub>P→P₀</sub> f(P) = f(P₀) (ou P₀ é isolado). Somas, produtos, quocientes (onde o denominador não zera) e compostas de contínuas são contínuas. Na prática, uma função dada por fórmula é contínua em todo o seu domínio natural; o trabalho está nos pontos “colados” de funções definidas por partes.</p>
+<div class="callout ex"><div class="ct">Funções por partes (Lista 3, ex. 45)</div><p>q = xy²/(x² + y²) fora da origem, q(0, 0) = 0: |q| ≤ |x| → 0 = q(0, 0). Contínua em todo o plano.</p><p>p = ln(1 + x² + y²)/(x² + y²) fora da origem: com u = x² + y², ln(1 + u)/u → 1. Se p(0, 0) = e, <b>não</b> é contínua; trocando para p(0, 0) = 1, passa a ser.</p><p>h = (x − 3y)/(x² + y²): em y = 0 fica 1/x, que explode. Nenhum valor na origem a torna contínua.</p><p>g = 3xyz/(x² + y² + z²): |g| ≤ 3|z|·|xy|/(x² + y²) ≤ (3/2)|z| → 0. Contínua com g(0) = 0.</p></div>
+<div class="callout key"><div class="ct">Teorema de Weierstrass</div><p>Se K é <b>compacto</b> (fechado e limitado) e não vazio, e f: K → R é contínua, então f atinge um <b>máximo</b> e um <b>mínimo</b> em K. É o que garante que problemas de otimização em regiões fechadas e limitadas têm resposta (cap. 10).</p></div>
+<div class="callout deep"><div class="ct">Conservação do sinal (Lista 3, ex. 49 e 50)</div><p>Se f é contínua em P₀ e f(P₀) &gt; 0, então f &gt; 0 numa bola em volta de P₀ (tome ε = f(P₀)/2). Consequência: se f é contínua num aberto, {f &lt; c} é aberto. É por isso que desigualdades estritas dão conjuntos abertos.</p></div>
+<div class="callout try"><div class="ct">Tente</div><p>Decida se existe o limite na origem: (a) x/√(x² + y²); (b) x²y²/(x² + y²); (c) (x² + xy + y²)/(x² + y²); (d) xyz/(x² + y² + z²).</p><p><i>Respostas:</i> (a) Não: em y = 0 com x &gt; 0 dá 1, com x &lt; 0 dá −1. (b) Sim, 0: |f| ≤ y² (pois x²/(x² + y²) ≤ 1). (c) Não: em polares fica 1 + cos θ sen θ, que depende de θ. (d) Sim, 0: |f| ≤ |z|·|xy|/(x² + y²) ≤ |z|/2.</p></div>
+
+</section>
+<section class="ap-cap" data-cap="parciais" hidden>
+
+<div class="chap-head"><div class="num">Capítulo 5</div><h1>Derivadas parciais</h1>
+<div class="goal">Objetivo: calcular derivadas parciais pela definição e pelas regras, interpretá-las como inclinações de cortes e taxas de variação, e trabalhar com derivadas de ordem superior (Schwarz, Hessiana, equações de Laplace, calor e onda).</div><div class="src">Base: aula “Derivadas e otimização em várias variáveis”, Lista 3 (ex. 53 a 58, 68, 70 a 73), P2 2023 (questões 4 e 8)</div></div>
+<h2>5.1 A ideia: congelar todas as variáveis menos uma</h2>
+<p>Para medir como f(x, y) varia, a ideia mais simples é andar numa direção só. Fixando y = b, a função x ↦ f(x, b) é de uma variável, e sua derivada em x = a é a <b>derivada parcial em relação a x</b>:</p>
+<div class="formula">fₓ(a, b) = ∂f/∂x (a, b) = lim<sub>h→0</sub> (f(a + h, b) − f(a, b))/h</div>
+<div class="formula">f_y(a, b) = ∂f/∂y (a, b) = lim<sub>k→0</sub> (f(a, b + k) − f(a, b))/k</div>
+  <figure><div class="fig"><img src="figs/cortes.svg" alt="fₓ(a, b) é a inclinação da curva obtida cortando o gráfico pelo plano y = b." loading="lazy" style="max-width:400px"></div><figcaption><b>Figura 5.1.</b> fₓ(a, b) é a inclinação da curva obtida cortando o gráfico pelo plano y = b.</figcaption></figure>
+  <div class="callout ex"><div class="ct">Pela definição (Lista 3, ex. 53)</div><p>f = x²y em (1, 2). fₓ(1, 2) = lim ((1 + h)²·2 − 2)/h = lim (4h + 2h²)/h = 4. f_y(1, 2) = lim (1·(2 + k) − 2)/k = 1. Interpretação: no corte y = 2 (a parábola z = 2x²) a inclinação em x = 1 é 4; no corte x = 1 (a reta z = y) a inclinação é 1.</p></div>
+<h2>5.2 Regras práticas</h2>
+<p>Na prática: derive em relação a uma variável tratando as outras como <b>constantes</b>, com todas as regras de Cálculo I.</p>
+<table class="wide">
+<tr><th>f (Lista 3, ex. 54)</th><th>fₓ</th><th>f_y</th></tr>
+<tr><td>5x⁴y² + xy³ + 4</td><td>20x³y² + y³</td><td>10x⁴y + 3xy²</td></tr>
+<tr><td>cos(xy)</td><td>−y sen(xy)</td><td>−x sen(xy)</td></tr>
+<tr><td>xy eˣʸ</td><td>y eˣʸ(1 + xy)</td><td>x eˣʸ(1 + xy)</td></tr>
+<tr><td>(x³ + y²)/(x² + y²)</td><td>(x⁴ + 3x²y² − 2xy²)/(x² + y²)²</td><td>2x²y(1 − x)/(x² + y²)²</td></tr>
+<tr><td>xʸ (x &gt; 0)</td><td>y xʸ⁻¹ (potência)</td><td>xʸ ln x (exponencial)</td></tr>
+</table>
+<div class="callout ex"><div class="ct">P2 2023, questão 4</div><p>f = xʸ − eˣʸ. fₓ = y xʸ⁻¹ − y eˣʸ e f_y = xʸ ln x − x eˣʸ. Em (1, 1): fₓ = 1 − e, f_y = 0 − e. Logo C(1, 1) = fₓ + f_y = <b>1 − 2e</b>.</p></div>
+<div class="callout warn"><div class="ct">Cuidado com xʸ</div><p>Em relação a x, xʸ é uma potência (expoente constante): y xʸ⁻¹. Em relação a y, é uma exponencial (base constante): xʸ ln x. Trocar uma pela outra é o erro mais comum.</p></div>
+<h2>5.3 Interpretação: taxas de variação</h2>
+<div class="callout ex"><div class="ct">Modelos (Lista 3, ex. 55)</div><p><b>Gás ideal</b> p = nRT/V: p_T = nR/V &gt; 0 (esquentar a volume fixo aumenta a pressão) e p_V = −nRT/V² &lt; 0 (expandir a temperatura fixa diminui a pressão).</p><p><b>Placa</b> T = 54 − ⅔x² − 4y² em (3, 1): Tₓ = −(4/3)x = −4 e T_y = −8y = −8 (graus por unidade de comprimento, nos sentidos positivos dos eixos).</p></div>
+<div class="callout ex"><div class="ct">Reta tangente a um corte (Lista 3, ex. 56)</div><p>Interseção de z = x² + y² com y = 1, no ponto (2, 1, 5). No corte, z = x² + 1 e dz/dx = fₓ = 2x = 4. Direção (1, 0, 4): reta (2 + t, 1, 5 + 4t).</p></div>
+<h2>5.4 Derivadas de ordem superior e o Teorema de Schwarz</h2>
+<p>Derivando de novo: fₓₓ = (fₓ)ₓ, fₓᵧ = (fₓ)ᵧ, fᵧₓ, fᵧᵧ. As duas mistas costumam coincidir:</p>
+<div class="callout key"><div class="ct">Teorema de Schwarz (Clairaut)</div><p>Se fₓᵧ e fᵧₓ são <b>contínuas</b> numa vizinhança de P (f de classe C²), então fₓᵧ(P) = fᵧₓ(P). A <b>matriz Hessiana</b> H<sub>f</sub> = [fₓₓ fₓᵧ; fᵧₓ fᵧᵧ] é então simétrica.</p></div>
+<div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 58a)</div><p>f = 4x³y⁴ + y³. fₓ = 12x²y⁴, f_y = 16x³y³ + 3y². fₓₓ = 24xy⁴, fᵧᵧ = 48x³y² + 6y, fₓᵧ = fᵧₓ = 48x²y³.</p></div>
+<div class="callout ex"><div class="ct">P2 2023, questão 8</div><p>z = e^(x² − y²). zₓₓ = (2 + 4x²) e^(x² − y²) e zᵧᵧ = (−2 + 4y²) e^(x² − y²). Então zₓₓ − zᵧᵧ = 4(1 + x² − y²) e^(x² − y²), que na hipérbole x² − y² = 1 vale a constante 8e. Logo a hipérbole é uma curva de nível de <b>zₓₓ − zᵧᵧ</b>.</p></div>
+<h2>5.5 Equações com derivadas parciais</h2>
+<ul>
+<li><b>Laplace</b> (funções harmônicas): fₓₓ + fᵧᵧ = 0. Exemplos: ln√(x² + y²), arctan(y/x), eˣ sen y, cos x sinh y.</li>
+<li><b>Calor</b> u_t = κ uₓₓ: u = e^(−κα²t) sen(αx) satisfaz, pois u_t = −κα²u e uₓₓ = −α²u.</li>
+<li><b>Onda</b> u_tt = c² uₓₓ: u = F(x − ct) + G(x + ct). Pela regra da cadeia, u_tt = c²F″ + c²G″ e uₓₓ = F″ + G″.</li>
+</ul>
+<div class="callout ex"><div class="ct">Exemplo: ln√(x² + y²) é harmônica</div><p>f = ½ ln(x² + y²). fₓ = x/(x² + y²), fₓₓ = (y² − x²)/(x² + y²)². Por simetria fᵧᵧ = (x² − y²)/(x² + y²)². Soma: 0. ✓</p></div>
+<h2>5.6 Parciais existirem não garante quase nada</h2>
+<div class="callout warn"><div class="ct">Exemplo (Lista 3, ex. 68)</div><p>f = xy/(x² + y²) fora da origem, f(0, 0) = 0. Nos eixos f vale 0, então fₓ(0, 0) = f_y(0, 0) = 0 pela definição. Mas f nem é contínua na origem (em y = x vale ½). As parciais só olham para dois cortes; o resto do plano fica de fora. Por isso precisamos de uma noção mais forte: a diferenciabilidade (cap. 6).</p></div>
+<div class="callout try"><div class="ct">Tente</div><p>(a) fₓ e f_y de f = x² ln(x² + y² + z²) (três variáveis: derive também f_z). (b) Verifique fₓᵧ = fᵧₓ para f = e^(x² − y²). (c) f = xyz: quais as derivadas de 2ª ordem não nulas?</p><p><i>Respostas:</i> (a) fₓ = 2x ln(x² + y² + z²) + 2x³/(x² + y² + z²), f_y = 2x²y/(x² + y² + z²), f_z = 2x²z/(x² + y² + z²). (b) As duas valem −4xy e^(x² − y²). (c) fₓᵧ = z, fₓ_z = y, fᵧ_z = x (e as simétricas); fₓₓ = fᵧᵧ = f_zz = 0.</p></div>
+
+</section>
+<section class="ap-cap" data-cap="diferenciavel" hidden>
+
+<div class="chap-head"><div class="num">Capítulo 6</div><h1>Diferenciabilidade e plano tangente</h1>
+<div class="goal">Objetivo: decidir se f é diferenciável num ponto pelo resto E(h, k), conhecer as implicações (C¹ ⇒ diferenciável ⇒ contínua) e usar o plano tangente e a diferencial para aproximar valores e estimar erros.</div><div class="src">Base: aula “Derivadas e otimização”, 2ª provinha (questões 1 e 2), Lista 3 (ex. 47 e 69), P2 2023 (questão 7)</div></div>
+<h2>6.1 A definição</h2>
+<p>Em uma variável, f é derivável em a quando o gráfico, visto de muito perto, parece uma reta. Em duas variáveis queremos que o gráfico pareça um <b>plano</b>. A candidata natural é o plano montado com as parciais; o que sobra é o <b>resto</b>:</p>
+<div class="formula">E(h, k) = f(a + h, b + k) − f(a, b) − fₓ(a, b)·h − f_y(a, b)·k</div>
+<div class="callout key"><div class="ct">Definição</div><p>f é <b>diferenciável</b> em (a, b) quando as parciais existem e</p><p class="formula">lim<sub>(h,k)→(0,0)</sub> E(h, k) / √(h² + k²) = 0</p><p>Ou seja: o erro da aproximação linear vai a zero <b>mais rápido que a distância</b> ao ponto.</p></div>
+  <figure><div class="fig"><img src="figs/plano_tg.svg" alt="Diferenciável = o gráfico tem plano tangente: de perto, os dois se confundem." loading="lazy" style="max-width:400px"></div><figcaption><b>Figura 6.1.</b> Diferenciável = o gráfico tem plano tangente: de perto, os dois se confundem.</figcaption></figure>
+
+  <h2>6.2 Roteiro para verificar num ponto</h2>
+<ol>
+<li>Calcule fₓ(a, b) e f_y(a, b), <b>pela definição</b> se f for dada por partes. Se alguma não existir, f não é diferenciável.</li>
+<li>Monte E(h, k) e simplifique.</li>
+<li>Estude g(h, k) = E/√(h² + k²) quando (h, k) → (0, 0): estimativa para provar que vai a 0, ou dois caminhos para mostrar que não vai.</li>
+</ol>
+<div class="callout ex"><div class="ct">2ª provinha, questão 1</div><p>f = x³/(x² + (y − 1)²) fora de (0, 1), f(0, 1) = 0. Pela definição: fₓ(0, 1) = lim (h³/h²)/h = 1 e f_y(0, 1) = lim (0 − 0)/k = 0.</p><p>E(h, k) = h³/(h² + k²) − h = −hk²/(h² + k²), e g = E/√(h² + k²) = −hk²/(h² + k²)^(3/2).</p><p>Em (t, 0): g = 0. Em (t, t), t &gt; 0: g = −t³/(2t²)^(3/2) = −1/(2√2). Caminhos diferentes, o limite não existe: <b>f não é diferenciável</b> em (0, 1), embora seja contínua lá e tenha as duas parciais.</p></div>
+<div class="callout ex"><div class="ct">Exemplo em que dá certo (Lista 3, ex. 47a)</div><p>f = x² + y. E = (x + h)² + (y + k) − x² − y − 2xh − k = h². E/√(h² + k²) = h·|h|/√(h² + k²), com módulo ≤ |h| → 0. Diferenciável em todo ponto.</p></div>
+<h2>6.3 O que implica o quê</h2>
+<table class="wide">
+<tr><th>afirmação</th><th>vale?</th><th>contraexemplo da recíproca</th></tr>
+<tr><td>diferenciável ⇒ contínua</td><td>sim</td><td>√(x² + y²) é contínua e não é diferenciável na origem (é um cone)</td></tr>
+<tr><td>diferenciável ⇒ parciais existem</td><td>sim</td><td>xy/(x² + y²): parciais existem, nem é contínua</td></tr>
+<tr><td>parciais contínuas perto do ponto (f de classe C¹) ⇒ diferenciável</td><td>sim</td><td>x² sen(1/x) tipo: diferenciável com parciais descontínuas</td></tr>
+<tr><td>diferenciável ⇒ toda derivada direcional existe e vale ∇f · u</td><td>sim</td><td>x³/(x² + y²): todas as direcionais existem e não batem com ∇f · u (cap. 8)</td></tr>
+</table>
+<div class="callout key"><div class="ct">Na prática</div><p>Funções dadas por fórmulas “boas” (polinômios, exponenciais, quocientes com denominador ≠ 0…) têm parciais contínuas, então são diferenciáveis em todo o domínio aberto. O roteiro da seção 6.2 é para os pontos especiais, geralmente onde a função foi definida por partes.</p></div>
+<h2>6.4 Plano tangente</h2>
+<div class="formula">z = f(a, b) + fₓ(a, b)(x − a) + f_y(a, b)(y − b)</div>
+<p>Um vetor normal a esse plano é (fₓ, f_y, −1).</p>
+<div class="callout ex"><div class="ct">P2 2023, questão 7</div><p>z = −2x² − y² no ponto (1, 1, −3): fₓ = −4x = −4, f_y = −2y = −2. Plano: z = −3 − 4(x − 1) − 2(y − 1) = <b>−4x − 2y + 3</b>.</p></div>
+<div class="callout ex"><div class="ct">2ª provinha, questão 2</div><p>f = y·g(y² − x²), com g derivável. f(2, 2) = 2g(0). Pela regra da cadeia: fₓ = −2xy g′(y² − x²) e f_y = g(y² − x²) + 2y² g′(y² − x²). Em (2, 2): fₓ = −8g′(0), f_y = g(0) + 8g′(0). Plano: z = 2g(0) − 8g′(0)(x − 2) + (g(0) + 8g′(0))(y − 2). Em x = y = 0: z = 2g(0) + 16g′(0) − 2g(0) − 16g′(0) = 0. O plano passa pela origem, qualquer que seja g.</p></div>
+<h2>6.5 Aproximação linear e diferencial</h2>
+<p>Perto de (a, b), f(x, y) ≈ L(x, y), o valor no plano tangente. Escrevendo dx = Δx e dy = Δy, a <b>diferencial</b> é</p>
+<div class="formula">df = fₓ dx + f_y dy   ≈   Δf</div>
+<div class="callout ex"><div class="ct">Aproximação</div><p>f = x²y perto de (1, 2): L = 2 + 4(x − 1) + 1·(y − 2). Em (1,1; 2,2): L = 2 + 0,4 + 0,2 = 2,6, contra o exato 2,662.</p></div>
+<div class="callout ex"><div class="ct">Estimativa de erro</div><p>Cilindro V = πr²h com r = 10 cm e h = 25 cm, cada medida com erro de até 0,1 cm. dV = 2πrh dr + πr² dh = 2π·250·0,1 + π·100·0,1 = 60π ≈ 188 cm³, para um volume de 2500π ≈ 7854 cm³ (erro relativo ≈ 2,4%).</p></div>
+<div class="callout try"><div class="ct">Tente</div><p>(a) f = √(x² + y²) é diferenciável na origem? (b) Plano tangente a z = eˣ cos y em (0, 0, 1). (c) Use a diferencial para estimar √(3,02² + 3,97²).</p><p><i>Respostas:</i> (a) Não: fₓ(0, 0) = lim |h|/h não existe. (b) fₓ = 1, f_y = 0: z = 1 + x. (c) Em (3, 4): f = 5, fₓ = 3/5, f_y = 4/5; df = 0,6·0,02 + 0,8·(−0,03) = −0,012. Aproximação 4,988 (exato 4,98812…).</p></div>
+
+</section>
+<section class="ap-cap" data-cap="cadeia" hidden>
+
+<div class="chap-head"><div class="num">Capítulo 7</div><h1>Regra da cadeia e derivação implícita</h1>
+<div class="goal">Objetivo: derivar compostas com um e dois parâmetros (árvore de dependências e matriz jacobiana), resolver taxas relacionadas e derivar funções definidas implicitamente.</div><div class="src">Base: aula “Derivadas e otimização”, Lista 3 (ex. 64 a 67), P2 2023 (questões 2 e 10)</div></div>
+<h2>7.1 Um parâmetro</h2>
+<p>Se z = f(x, y) é diferenciável e a partícula anda por x = x(t), y = y(t), então</p>
+<div class="formula">dz/dt = fₓ · dx/dt + f_y · dy/dt = ∇f(r(t)) · r′(t)</div>
+  <figure><div class="fig"><img src="figs/arvore_cadeia.svg" alt="Desenhe quem depende de quem; cada caminho de z até t vira um termo." loading="lazy" style="max-width:380px"></div><figcaption><b>Figura 7.1.</b> Desenhe quem depende de quem; cada caminho de z até t vira um termo.</figcaption></figure>
+  <div class="callout ex"><div class="ct">Exemplo: x² − y² ao longo de uma cúbica</div><p>z = x² − y², x = t, y = t³. Pela regra: dz/dt = 2x·1 + (−2y)·3t² = 2t − 6t⁵. Conferindo por substituição: z = t² − t⁶, z′ = 2t − 6t⁵. ✓</p></div>
+<div class="callout ex"><div class="ct">Taxa relacionada (P2 2023, questão 2)</div><p>Cilindro com raio e altura crescendo a taxas constantes α e β: r(t) = r₀ + α(t − t₀), h(t) = h₀ + β(t − t₀). V = πr²h, então</p><p class="formula">dV/dt = V_r r′ + V_h h′ = 2πrh·α + πr²·β</p><p>avaliado em r(t) e h(t). No instante inicial t₀, fica 2πr₀h₀α + πr₀²β. Cuidado com alternativas que escrevem r₀ + αt no lugar de r₀ + α(t − t₀): só coincidem se t₀ = 0.</p></div>
+<h2>7.2 Dois parâmetros</h2>
+<p>Se w = f(x, y) com x = x(r, s), y = y(r, s), então W(r, s) = f(x(r, s), y(r, s)) tem</p>
+<div class="formula">W_r = fₓ x_r + f_y y_r        W_s = fₓ x_s + f_y y_s</div>
+<p>Em forma de matriz: a <b>jacobiana</b> da composta é o produto das jacobianas, [W_r W_s] = [fₓ f_y]·[x_r x_s; y_r y_s].</p>
+<div class="callout ex"><div class="ct">P2 2023, questão 10</div><p>g(x, y) = x cos y + eˣ e f(u, v) = g(u − v, 2v). Com x = u − v, y = 2v: x_u = 1, x_v = −1, y_u = 0, y_v = 2; gₓ = cos y + eˣ e g_y = −x sen y.</p><p>f_u = gₓ·1 = <b>cos(2v) + e^(u−v)</b>.<br/>f_v = gₓ·(−1) + g_y·2 = <b>−cos(2v) − e^(u−v) − 2(u − v) sen(2v)</b>.</p></div>
+<div class="callout ex"><div class="ct">Coordenadas polares (Lista 3, ex. 66)</div><p>F(r, θ) = f(r cos θ, r sen θ): F_r = fₓ cos θ + f_y sen θ e F_θ = −fₓ r sen θ + f_y r cos θ. Elevando ao quadrado e somando: F_r² + F_θ²/r² = fₓ² + f_y² (o tamanho do gradiente não depende das coordenadas).</p></div>
+<div class="callout warn"><div class="ct">Onde avaliar</div><p>As derivadas de f são avaliadas no ponto (x(r, s), y(r, s)), não em (r, s). No exemplo acima, gₓ = cos y + eˣ vira cos(2v) + e^(u−v).</p></div>
+<h2>7.3 Derivação implícita</h2>
+<p>Se F(x, y) = 0 define y como função de x perto de um ponto, derivando F(x, y(x)) = 0 pela regra da cadeia: Fₓ + F_y y′ = 0, logo</p>
+<div class="formula">dy/dx = −Fₓ / F_y      (se F_y ≠ 0)</div>
+<p>Em três variáveis, F(x, y, z) = 0 com z = z(x, y): zₓ = −Fₓ/F_z e z_y = −F_y/F_z.</p>
+<div class="callout key"><div class="ct">Teorema da função implícita</div><p>Se F é C¹ perto de P, F(P) = 0 e F_y(P) ≠ 0 (ou F_z(P) ≠ 0), então perto de P a equação F = 0 define y (ou z) como função diferenciável das outras variáveis, com as derivadas acima.</p></div>
+<div class="callout ex"><div class="ct">Exemplo</div><p>x³ + y³ = 6xy no ponto (3, 3). F = x³ + y³ − 6xy: Fₓ = 3x² − 6y = 9, F_y = 3y² − 6x = 9. y′ = −1. Reta tangente: x + y = 6.</p></div>
+<div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 57)</div><p>36x² − 9y² + 4z² + 36 = 0 em P = (1, √12, 3). Implicitamente: z_y = −F_y/F_z = 18y/(8z) = 18√12/24 = (3/4)√12 = (3√3)/2. É a inclinação, no plano x = 1, da curva de interseção.</p></div>
+<h2>7.4 Funções homogêneas (Euler)</h2>
+<p>Se f(tx, ty) = tᵏ f(x, y) para todo t &gt; 0, derivando em t e pondo t = 1: <b>x fₓ + y f_y = k f</b>. Exemplo (Lista 3, ex. 67): f = (x² + y²)φ(x/y) é homogênea de grau 2, então x fₓ + y f_y = 2f.</p>
+<div class="callout try"><div class="ct">Tente</div><p>(a) z = ln(r + s), r = e⁻²ᵗ, s = t³ − t²: dz/dt. (b) w = eˣ/ʸ, x = r² − s², y = r³ + s³: w_r. (c) Ache dy/dx em x² + xy + y² = 7 no ponto (1, 2).</p><p><i>Respostas:</i> (a) (−2e⁻²ᵗ + 3t² − 2t)/(e⁻²ᵗ + t³ − t²), onde o denominador for positivo. (b) w_r = eˣ/ʸ(2r/y − 3r²x/y²), com x e y substituídos. (c) Fₓ = 2x + y = 4, F_y = x + 2y = 5: y′ = −4/5.</p></div>
+
+</section>
+<section class="ap-cap" data-cap="gradiente" hidden>
+
+<div class="chap-head"><div class="num">Capítulo 8</div><h1>Gradiente e derivada direcional</h1>
+<div class="goal">Objetivo: calcular derivadas direcionais com o gradiente, achar as direções de maior crescimento, maior decrescimento e variação nula, e usar o gradiente como vetor normal a curvas e superfícies de nível.</div><div class="src">Base: aula “Derivadas e otimização”, Lista 3 (ex. 59 a 63, 69), P2 2023 (questões 1, 3 e 6)</div></div>
+<h2>8.1 O vetor gradiente</h2>
+<div class="formula">∇f(P) = (fₓ(P), f_y(P))      ou, em R³,   (fₓ, f_y, f_z)</div>
+<p>O gradiente junta todas as parciais num vetor. Ele vive no <b>domínio</b> (no plano xy, para f(x, y)), não no gráfico.</p>
+<div class="callout ex"><div class="ct">Exemplos (Lista 3, ex. 59)</div><p>∇(x²y) = (2xy, x²). ∇e^(x² − y²) = e^(x² − y²)(2x, −2y). ∇(x/y) = (1/y, −x/y²), para y ≠ 0.</p></div>
+<h2>8.2 Derivada direcional</h2>
+<p>Para um vetor <b>unitário</b> u, a taxa de variação de f andando na direção u é</p>
+<div class="formula">D<sub>u</sub>f(P) = lim<sub>t→0</sub> (f(P + tu) − f(P))/t</div>
+<p>As parciais são os casos u = (1, 0) e u = (0, 1). Se f é <b>diferenciável</b> em P, pela regra da cadeia aplicada a t ↦ f(P + tu):</p>
+<div class="formula">D<sub>u</sub>f(P) = ∇f(P) · u</div>
+<div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 61a)</div><p>f = x² − 5xy + 3y², P = (3, −1), u = (1/√2, 1/√2). ∇f = (2x − 5y, −5x + 6y) = (11, −21). D<sub>u</sub>f = (11 − 21)/√2 = −5√2.</p></div>
+<div class="callout warn"><div class="ct">Normalize o vetor!</div><p>Se a direção vem dada por v = (2, −3), use u = v/‖v‖ = (2, −3)/√13. Esquecer de dividir pela norma é o erro número 1 desta matéria.</p></div>
+<h2>8.3 Para onde f cresce mais depressa</h2>
+<p>Por Cauchy-Schwarz, D<sub>u</sub>f = ∇f · u = ‖∇f‖ cos θ, onde θ é o ângulo entre u e ∇f:</p>
+  <figure><div class="fig"><img src="figs/direcional.svg" alt="A derivada direcional é a projeção do gradiente sobre a direção u." loading="lazy" style="max-width:420px"></div><figcaption><b>Figura 8.1.</b> A derivada direcional é a projeção do gradiente sobre a direção u.</figcaption></figure>
+  <table class="wide">
+<tr><th>direção</th><th>u</th><th>taxa</th></tr>
+<tr><td>maior crescimento</td><td>∇f/‖∇f‖</td><td>‖∇f‖</td></tr>
+<tr><td>maior decrescimento</td><td>−∇f/‖∇f‖</td><td>−‖∇f‖</td></tr>
+<tr><td>variação nula</td><td>perpendicular a ∇f</td><td>0</td></tr>
+</table>
+<div class="callout ex"><div class="ct">P2 2023, questão 3 (o pinguim)</div><p>T = 50/(1 + x² + y²) no ponto (√3, −√3), com (0, 1) = norte e (1, 0) = leste. ∇T = −100(x, y)/(1 + x² + y²)², que em (√3, −√3) é um múltiplo positivo de (−√3, √3), ou seja, de (−1, 1): noroeste. O <b>maior declínio</b> é −∇T, na direção (1, −1): <b>sudeste</b>. Faz sentido: a chapa é mais quente na origem, e ele foge dela.</p></div>
+<div class="callout ex"><div class="ct">P2 2023, questão 6</div><p>T = 1/(x² + y²) em P = (−1, 3): ∇T = −2(x, y)/(x² + y²)² = −2(−1, 3)/100 = (1, −3)/50. Maior crescimento: direção e sentido de <b>(1, −3)</b>.</p></div>
+<div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 63)</div><p>f = x² + 4y² em (1, 1): ∇f = (2, 8). Maior crescimento u = (1, 4)/√17 com taxa 2√17; maior decrescimento −u com taxa −2√17; variação nula ±(4, −1)/√17.</p></div>
+<h2>8.4 O gradiente é perpendicular aos níveis</h2>
+<p>Se r(t) anda sobre a curva de nível f = c, então f(r(t)) = c é constante; derivando, ∇f · r′(t) = 0. O gradiente é ortogonal à velocidade de qualquer curva dentro do nível: <b>∇f é normal à curva (ou superfície) de nível</b>.</p>
+  <figure><div class="fig"><img src="figs/grad_niveis.svg" alt="O gradiente atravessa os níveis em ângulo reto, apontando para os níveis mais altos." loading="lazy" style="max-width:420px"></div><figcaption><b>Figura 8.2.</b> O gradiente atravessa os níveis em ângulo reto, apontando para os níveis mais altos.</figcaption></figure>
+  <div class="callout key"><div class="ct">Reta tangente ao nível e plano tangente a superfícies implícitas</div><p>Curva f(x, y) = c no ponto P: ∇f(P) · (X − P) = 0. No exemplo acima, 2(x − 1) + 8(y − 1) = 0, ou x + 4y = 5.</p><p>Superfície F(x, y, z) = c no ponto P: <b>plano tangente</b> ∇F(P) · (X − P) = 0 e <b>reta normal</b> P + λ∇F(P).</p></div>
+<div class="callout ex"><div class="ct">Exemplo: esfera</div><p>x² + y² + z² = 9 em (1, 2, 2): ∇F = (2, 4, 4). Plano: 2(x − 1) + 4(y − 2) + 4(z − 2) = 0, ou x + 2y + 2z = 9. A reta normal passa pelo centro, como esperado.</p></div>
+<div class="callout ex"><div class="ct">P2 2023, questão 1</div><p>Ponto do plano x + y + 2z = 5 mais próximo de P = (5, 0, 1). O caminho mais curto até um plano segue a normal n = (1, 1, 2). Ande Q = P − t n até cair no plano: (5 − t) + (−t) + 2(1 − 2t) = 5 ⇒ 7 − 6t = 5 ⇒ t = ⅓. <b>Q = (14/3, −1/3, 1/3)</b>.</p></div>
+<h2>8.5 Direcionais sem diferenciabilidade</h2>
+<div class="callout warn"><div class="ct">Exemplo (Lista 3, ex. 69)</div><p>g = x³/(x² + y²), g(0, 0) = 0. Para u = (a, b) unitário, g(ta, tb)/t = a³, então D<sub>u</sub>g(0, 0) = a³ existe em toda direção. Mas ∇g(0, 0) = (1, 0) daria ∇g · u = a. Como a³ ≠ a (por exemplo, a = b = 1/√2), a fórmula falha: g <b>não</b> é diferenciável. A fórmula D<sub>u</sub>f = ∇f · u exige diferenciabilidade.</p></div>
+<div class="callout try"><div class="ct">Tente</div><p>(a) f = x² + 3yz + 4xy, P = (1, 0, −5), v = (2, −3, 1): D<sub>u</sub>f(P). (b) f = ln(x² + y² + z²) em P = (1, 2, −1): derivada na direção de P para a origem. (c) Plano tangente a x² + 2y² + 3z² = 6 em (1, 1, 1).</p><p><i>Respostas:</i> (a) ∇f = (2x + 4y, 3z + 4x, 3y) = (2, −11, 0); u = v/√14; D = (4 + 33)/√14 = 37/√14. (b) ∇f = 2P/‖P‖² = (1, 2, −1)/3; u = −P/√6; D = −(1/3)·6/√6 = −2/√6 ≈ −0,82. (c) ∇F = (2, 4, 6): x + 2y + 3z = 6.</p></div>
+
+</section>
+<section class="ap-cap" data-cap="taylor" hidden>
+
+<div class="chap-head"><div class="num">Capítulo 9</div><h1>Polinômio de Taylor e Hessiana</h1>
+<div class="goal">Objetivo: montar os polinômios de Taylor de 1ª e 2ª ordem de f(x, y) em torno de um ponto e usá-los para aproximar valores e entender o comportamento local.</div><div class="src">Base: aula “Derivadas e otimização”, P2 2023 (questão 5)</div></div>
+<h2>9.1 Das aproximações de uma variável para duas</h2>
+<p>Em uma variável, f(a + h) ≈ f(a) + f′(a)h + ½f″(a)h². Em duas variáveis, com h = x − a e k = y − b:</p>
+<div class="formula">P₁ = f + fₓh + f_yk</div>
+<div class="formula">P₂ = f + fₓh + f_yk + ½(fₓₓh² + 2fₓᵧhk + fᵧᵧk²)</div>
+<p>com todas as derivadas avaliadas em (a, b). P₁ é o plano tangente. O termo quadrático é ½·(h, k) H<sub>f</sub> (h, k)ᵀ, a forma quadrática da Hessiana.</p>
+  <figure><div class="fig"><img src="figs/taylor.svg" alt="Ao longo de uma reta pelo centro, P₁ é a reta tangente e P₂ é a parábola que acompanha a curvatura." loading="lazy" style="max-width:420px"></div><figcaption><b>Figura 9.1.</b> Ao longo de uma reta pelo centro, P₁ é a reta tangente e P₂ é a parábola que acompanha a curvatura.</figcaption></figure>
+  <div class="callout key"><div class="ct">De onde vem</div><p>Aplique Taylor de uma variável a φ(t) = f(a + th, b + tk) em t = 0. Pela regra da cadeia, φ′(0) = fₓh + f_yk e φ″(0) = fₓₓh² + 2fₓᵧhk + fᵧᵧk². Por isso o 2 no termo misto.</p></div>
+<h2>9.2 Exemplos</h2>
+<div class="callout ex"><div class="ct">P2 2023, questão 5</div><p>f = e^(y − x²) em (1, 0). f(1, 0) = e⁻¹; fₓ = −2x e^(y − x²) → −2/e; f_y = e^(y − x²) → 1/e. P₁ = (1/e)(1 − 2(x − 1) + y) = <b>(1/e)(3 − 2x + y)</b>.</p></div>
+<div class="callout ex"><div class="ct">eˣ sen y na origem</div><p>f = 0, fₓ = 0, f_y = 1, fₓₓ = 0, fₓᵧ = 1, fᵧᵧ = 0. P₂ = y + xy. Em (0,1; 0,2): P₂ = 0,22, contra o exato 0,2196.</p></div>
+<div class="callout ex"><div class="ct">x²y em torno de (1, 2)</div><p>Valores em (1, 2): f = 2, fₓ = 2xy = 4, f_y = x² = 1, fₓₓ = 2y = 4, fₓᵧ = 2x = 2, fᵧᵧ = 0. P₂ = 2 + 4h + k + 2h² + 2hk. A conta exata dá f = 2 + 4h + k + 2h² + 2hk + h²k: o que sobra é de 3ª ordem, como esperado.</p></div>
+<div class="callout ex"><div class="ct">√(1 + x² + y²) na origem</div><p>fₓ = f_y = 0, fₓₓ = fᵧᵧ = 1, fₓᵧ = 0. P₁ ≡ 1 (o plano tangente é horizontal) e P₂ = 1 + ½(x² + y²). Em (0,3; 0,4): exato 1,1180, P₂ = 1,125. O erro cresce rápido longe do centro: Taylor é local.</p></div>
+<h2>9.3 Qualidade da aproximação</h2>
+<p>Se f é C², o erro de P₁ é da ordem de ‖(h, k)‖²; se f é C³, o erro de P₂ é da ordem de ‖(h, k)‖³. Dividir o passo por 10 divide o erro de P₁ por ~100 e o de P₂ por ~1000.</p>
+<div class="callout ex"><div class="ct">Aplicação</div><p>f = √(4 + x − y) em (0,1; −0,1). Linear: 2 + (x − y)/4 = 2,05. Quadrática: 2 + (x − y)/4 − (x − y)²/64 = 2,049375. Exato √4,2 = 2,049390. O erro cai de 6,1·10⁻⁴ para 1,5·10⁻⁵.</p></div>
+<div class="callout key"><div class="ct">Ponte para o próximo capítulo</div><p>Num ponto crítico (∇f = 0), P₁ é constante e quem decide o formato do gráfico é o termo quadrático ½(fₓₓh² + 2fₓᵧhk + fᵧᵧk²). Se ele é sempre positivo, é mínimo; sempre negativo, máximo; muda de sinal, sela. É o teste da Hessiana.</p></div>
+<div class="callout try"><div class="ct">Tente</div><p>(a) P₂ de cos(x + y) na origem. (b) P₁ de ln(x + 2y) em (1, 0) e estimativa de ln(1,1 + 0,1).</p><p><i>Respostas:</i> (a) 1 − (x + y)²/2. (b) f = 0, fₓ = 1, f_y = 2: P₁ = (x − 1) + 2y; em (1,1; 0,05): 0,1 + 0,1 = 0,2 (exato ln 1,2 ≈ 0,182).</p></div>
+
+</section>
+<section class="ap-cap" data-cap="extremos" hidden>
+
+<div class="chap-head"><div class="num">Capítulo 10</div><h1>Máximos, mínimos e multiplicadores de Lagrange</h1>
+<div class="goal">Objetivo: achar e classificar pontos críticos com o teste da Hessiana, encontrar extremos globais em regiões fechadas e limitadas, otimizar com vínculo por Lagrange e entender a descida do gradiente usada em redes neurais.</div><div class="src">Base: aula “Derivadas e otimização”, aula “Redes neurais e funções de várias variáveis”, P2 2023 (questão 9)</div></div>
+<h2>10.1 Extremos locais e pontos críticos</h2>
+<p>P é <b>máximo local</b> se f(P) ≥ f(Q) para todo Q do domínio numa bola em volta de P (mínimo local: ≤). P interior é <b>ponto crítico</b> se ∇f(P) = 0 ou se f não é diferenciável em P.</p>
+<div class="callout key"><div class="ct">Todo extremo local interior é ponto crítico</div><p>Se f é diferenciável em P e P é extremo local, cada corte t ↦ f(P + t eᵢ) tem extremo em t = 0, então cada parcial é zero. A recíproca é falsa: x² − y² tem ∇f(0, 0) = 0 e a origem é uma <b>sela</b>.</p></div>
+  <figure><div class="fig"><img src="figs/tres.svg" alt="Os três comportamentos possíveis num ponto crítico não degenerado." loading="lazy" style="max-width:540px"></div><figcaption><b>Figura 10.1.</b> Os três comportamentos possíveis num ponto crítico não degenerado.</figcaption></figure>
+
+  <h2>10.2 Teste da segunda derivada (Hessiana)</h2>
+<p>Num ponto crítico P de uma f de classe C², calcule</p>
+<div class="formula">D = fₓₓ fᵧᵧ − (fₓᵧ)² = det H<sub>f</sub>(P)</div>
+<table class="wide">
+<tr><th>D(P)</th><th>fₓₓ(P)</th><th>conclusão</th></tr>
+<tr><td>&gt; 0</td><td>&gt; 0</td><td>mínimo local</td></tr>
+<tr><td>&gt; 0</td><td>&lt; 0</td><td>máximo local</td></tr>
+<tr><td>&lt; 0</td><td>qualquer</td><td>ponto de sela</td></tr>
+<tr><td>= 0</td><td></td><td>inconclusivo: estude f − f(P) diretamente</td></tr>
+</table>
+<p>Roteiro: (1) resolva fₓ = 0 e f_y = 0 (fatore! produtos nulos geram casos); (2) calcule fₓₓ, fₓᵧ, fᵧᵧ e D em função de (x, y); (3) substitua cada ponto.</p>
+<div class="callout ex"><div class="ct">P2 2023, questão 9</div><p>f = 3xy − x³ + y³. fₓ = 3y − 3x² = 0 dá y = x²; f_y = 3x + 3y² = 0 dá x = −y² = −x⁴, ou seja, x(1 + x³) = 0: x = 0 ou x = −1. Pontos críticos: (0, 0) e (−1, 1).</p><p>fₓₓ = −6x, fᵧᵧ = 6y, fₓᵧ = 3, D = −36xy − 9. Em (0, 0): D = −9 &lt; 0, <b>sela</b>. Em (−1, 1): D = 36 − 9 = 27 &gt; 0 e fₓₓ = 6 &gt; 0, <b>mínimo local</b>.</p></div>
+<div class="callout ex"><div class="ct">x³ + y³ − 3xy</div><p>fₓ = 3x² − 3y, f_y = 3y² − 3x: y = x² e x⁴ = x, então (0, 0) e (1, 1). D = 36xy − 9: sela em (0, 0) e mínimo local em (1, 1), com f = −1. Não é mínimo global: f(x, 0) = x³ → −∞.</p></div>
+<div class="callout ex"><div class="ct">Nove pontos críticos</div><p>f = x⁴ + y⁴ − 2x² − 2y². fₓ = 4x(x² − 1), f_y = 4y(y² − 1): x e y em {−1, 0, 1}. D = 16(3x² − 1)(3y² − 1). Origem: D = 16 &gt; 0, fₓₓ = −4: máximo local. (0, ±1) e (±1, 0): D = −32, selas. (±1, ±1): D = 64, fₓₓ = 8: mínimos (globais, f = −2).</p></div>
+<div class="callout warn"><div class="ct">D = 0 não diz nada</div><p>Na origem, x⁴ + y⁴ (mínimo), −x⁴ − y⁴ (máximo) e x⁴ − y⁴ (sela) têm todas D = 0. Nesse caso, analise o sinal de f(Q) − f(P) diretamente.</p></div>
+<h2>10.3 Extremos globais em regiões fechadas e limitadas</h2>
+<p>Pelo Teorema de Weierstrass, f contínua num compacto atinge máximo e mínimo. Para achá-los:</p>
+<ol>
+<li>Pontos críticos no <b>interior</b> (só os valores, não precisa classificar).</li>
+<li>Extremos na <b>fronteira</b>: parametrize cada pedaço e caia num problema de uma variável (ou use Lagrange).</li>
+<li><b>Compare</b> todos os valores candidatos: o maior é o máximo global, o menor é o mínimo.</li>
+</ol>
+<div class="callout ex"><div class="ct">Retângulo</div><p>f = x² + 2y² − 2x em [0, 2] × [−1, 1]. Interior: ∇f = (2x − 2, 4y) = 0 em (1, 0), f = −1. Arestas: x = 0 dá 2y² ∈ [0, 2]; x = 2 dá 2y² ∈ [0, 2]; y = ±1 dá (x − 1)² + 1 ∈ [1, 2]. Mínimo global −1 em (1, 0); máximo global 2 nos quatro vértices.</p></div>
+<div class="callout ex"><div class="ct">Disco</div><p>f = x² + y² − x em x² + y² ≤ 1. Interior: (½, 0), f = −¼. Fronteira: x² + y² = 1 dá f = 1 − x, com x ∈ [−1, 1]: de 0 a 2. Mínimo −¼ em (½, 0); máximo 2 em (−1, 0).</p></div>
+<h2>10.4 Multiplicadores de Lagrange</h2>
+<p>Para extremar f(x, y) sujeito a um <b>vínculo</b> g(x, y) = c: num extremo regular (∇g ≠ 0), o nível de f é tangente à curva g = c, então os gradientes são paralelos:</p>
+<div class="formula">∇f = λ ∇g,    g = c</div>
+  <figure><div class="fig"><img src="figs/lagrange.svg" alt="f = xy no círculo x² + y² = 1: no máximo, a hipérbole xy = ½ só encosta no círculo." loading="lazy" style="max-width:360px"></div><figcaption><b>Figura 10.2.</b> f = xy no círculo x² + y² = 1: no máximo, a hipérbole xy = ½ só encosta no círculo.</figcaption></figure>
+  <div class="callout ex"><div class="ct">xy no círculo</div><p>(y, x) = λ(2x, 2y) e x² + y² = 1. Então y = 2λx e x = 2λy, logo y = 4λ²y; como y = 0 forçaria x = 0 (fora do círculo), λ = ±½. λ = ½: y = x, f = ½ (máximo, em ±(1/√2, 1/√2)). λ = −½: y = −x, f = −½ (mínimo).</p></div>
+<div class="callout ex"><div class="ct">Produto máximo na reta x + 2y = 1</div><p>(y, x) = λ(1, 2): y = λ, x = 2λ, e 4λ = 1. P = (½, ¼), f = ⅛. É máximo global: com x = 1 − 2y, f − ⅛ = −2(y − ¼)² ≤ 0.</p></div>
+<div class="callout ex"><div class="ct">Ponto da hipérbole xy = 1 (x &gt; 0) mais perto da origem</div><p>Minimize x² + y²: (2x, 2y) = λ(y, x). Multiplicando, 4xy = λ²xy, λ = ±2; λ = 2 dá x = y = 1. Distância √2.</p></div>
+<div class="callout warn"><div class="ct">Lagrange dá candidatos, não respostas</div><p>Verifique também os pontos do vínculo onde ∇g = 0 ou f não é diferenciável, e garanta que o extremo existe (vínculo compacto, ou argumento direto). Em problemas com região, Lagrange cuida só da fronteira; o interior se trata com ∇f = 0.</p></div>
+<h2>10.5 Aplicação: descida do gradiente e redes neurais</h2>
+<p>Um <b>neurônio</b> calcula ŷ = σ(w₁x₁ + w₂x₂ + b): uma função de várias variáveis das entradas e dos parâmetros. Uma <b>rede</b> é a composição de muitas camadas assim. Treinar é escolher os parâmetros que minimizam uma <b>perda</b>, por exemplo L(w, b) = Σ (ŷᵢ − tᵢ)² sobre os dados.</p>
+  <figure><div class="fig"><img src="figs/neuronio.svg" alt="Um neurônio: combinação afim das entradas seguida de uma ativação σ." loading="lazy" style="max-width:460px"></div><figcaption><b>Figura 10.3.</b> Um neurônio: combinação afim das entradas seguida de uma ativação σ.</figcaption></figure>
+  <p>Com milhões de parâmetros, resolver ∇L = 0 é impossível. Em vez disso, damos passos na direção de <b>maior decrescimento</b>, que é −∇L (cap. 8):</p>
+<div class="formula">wₖ₊₁ = wₖ − η ∇L(wₖ)      (η = taxa de aprendizado)</div>
+  <figure><div class="fig"><img src="figs/descida.svg" alt="Descida do gradiente num vale alongado: passos perpendiculares aos níveis, em zigue-zague." loading="lazy" style="max-width:440px"></div><figcaption><b>Figura 10.4.</b> Descida do gradiente num vale alongado: passos perpendiculares aos níveis, em zigue-zague.</figcaption></figure>
+  <div class="callout key"><div class="ct">O que o Cálculo II garante</div><p>Para η pequeno, L(w − η∇L) ≈ L(w) − η‖∇L‖² &lt; L(w) (aproximação linear): cada passo reduz a perda, enquanto ∇L ≠ 0. O cálculo de ∇L numa rede é a regra da cadeia aplicada camada por camada (é o que se chama retropropagação). Um η grande demais faz o zigue-zague divergir.</p></div>
+<div class="callout deep"><div class="ct">Por que camadas ocultas (XOR)</div><p>Um único neurônio com limiar separa o plano por uma reta. O XOR (1 em (0,1) e (1,0), 0 em (0,0) e (1,1)) não é separável por uma reta: duas desigualdades somadas contradizem as outras duas. Com uma camada oculta de dois neurônios, a composição consegue.</p></div>
+<div class="callout try"><div class="ct">Tente</div><p>(a) Classifique os críticos de f = x² + 2y² − 4x + 4y + 1. (b) Extremos de x + y no disco x² + y² ≤ 1. (c) Caixa sem tampa de volume 32 com área mínima: dimensões?</p><p><i>Respostas:</i> (a) (2, −1), D = 8 &gt; 0, fₓₓ = 2: mínimo (global, f = −5, pois f = (x − 2)² + 2(y + 1)² − 5). (b) Sem crítico interior; na fronteira (Lagrange ou Cauchy-Schwarz): máximo √2 em (1/√2, 1/√2), mínimo −√2 no oposto. (c) Área = xy + 2xz + 2yz com xyz = 32: x = y = 4, z = 2.</p></div>
+
+</section>
+<section class="ap-cap" data-cap="revisao" hidden>
+
+<div class="chap-head"><div class="num">Capítulo 11</div><h1>Revisão, armadilhas e exercícios com gabarito</h1>
+<div class="goal">Objetivo: juntar tudo num roteiro de prova. Um mapa para reconhecer cada tipo de questão, as armadilhas mais comuns, exercícios no estilo da P2 com resolução e uma folha de consulta.</div><div class="src">Base: P2 2023, 2ª provinha resolvida, Lista 3 e as quatro aulas</div></div>
+<h2>11.1 Mapa da matéria</h2>
+<table class="wide">
+<tr><th>se a questão pede…</th><th>faça…</th><th>cap.</th></tr>
+<tr><td>interior, fronteira, aberto, fechado</td><td>bolas em volta dos pontos; estrito ⇒ aberto, ≤ ou = ⇒ fechado</td><td>1</td></tr>
+<tr><td>traço e sentido de r(t)</td><td>elimine o parâmetro, anote restrições, teste t crescendo</td><td>2</td></tr>
+<tr><td>reta tangente a uma curva</td><td>r(t₀) + λ r′(t₀); se deram o ponto, ache t₀ primeiro</td><td>2</td></tr>
+<tr><td>comprimento</td><td>∫ ‖r′(t)‖ dt (procure um quadrado perfeito sob a raiz)</td><td>2</td></tr>
+<tr><td>domínio natural, curvas de nível</td><td>condições de existência; f = c</td><td>3</td></tr>
+<tr><td>limite na origem</td><td>não existe: dois caminhos. Existe: estimativa ou polares uniformes</td><td>4</td></tr>
+<tr><td>continuidade de f por partes</td><td>limite no ponto especial = valor definido?</td><td>4</td></tr>
+<tr><td>derivada parcial num ponto especial</td><td>pela definição (limite do quociente)</td><td>5</td></tr>
+<tr><td>“é diferenciável?”</td><td>E(h, k)/√(h² + k²) → 0? (fora dos pontos especiais: parciais contínuas ⇒ sim)</td><td>6</td></tr>
+<tr><td>plano tangente ao gráfico</td><td>z = f + fₓ(x − a) + f_y(y − b)</td><td>6</td></tr>
+<tr><td>derivada de uma composta</td><td>árvore de dependências, um termo por caminho</td><td>7</td></tr>
+<tr><td>maior crescimento / declínio</td><td>±∇f; taxa ±‖∇f‖</td><td>8</td></tr>
+<tr><td>derivada direcional</td><td>∇f · u com u <b>unitário</b></td><td>8</td></tr>
+<tr><td>plano tangente a F(x, y, z) = c</td><td>∇F(P) · (X − P) = 0</td><td>8</td></tr>
+<tr><td>polinômio de Taylor</td><td>tabela de f, fₓ, f_y, fₓₓ, fₓᵧ, fᵧᵧ no centro</td><td>9</td></tr>
+<tr><td>classificar pontos críticos</td><td>∇f = 0, depois D = fₓₓfᵧᵧ − fₓᵧ²</td><td>10</td></tr>
+<tr><td>extremos numa região fechada</td><td>interior + fronteira + comparar valores</td><td>10</td></tr>
+<tr><td>extremos com vínculo</td><td>∇f = λ∇g e g = c</td><td>10</td></tr>
+</table>
+<h2>11.2 Armadilhas que mais derrubam</h2>
+<ol>
+<li><b>Retas não provam limite.</b> Todas as retas dando 0 ainda deixa a parábola x = y² de fora.</li>
+<li><b>Polares com θ fixo</b> é o mesmo que testar retas. A cota tem que valer para todo θ ao mesmo tempo.</li>
+<li><b>Parciais existirem ≠ diferenciável</b> (nem contínua!).</li>
+<li><b>Direcional sem normalizar</b> o vetor.</li>
+<li><b>xʸ</b>: potência em x, exponencial em y.</li>
+<li><b>Avaliar no ponto errado</b> na regra da cadeia: as derivadas de f vão no ponto (x(t), y(t)).</li>
+<li><b>Esquecer o 2 do termo misto</b> em Taylor: ½(fₓₓh² + <b>2</b>fₓᵧhk + fᵧᵧk²).</li>
+<li><b>D = 0</b> não é sela nem extremo: é “não sei”.</li>
+<li><b>Extremo global só com ∇f = 0</b>: falta a fronteira.</li>
+<li><b>Eliminar o parâmetro e esquecer restrições</b>: (t², t⁴) é só meia parábola.</li>
+<li><b>Gradiente no lugar errado</b>: ∇f(x, y) é um vetor do plano xy, perpendicular às curvas de nível, não ao gráfico.</li>
+<li><b>Sinal do sentido</b>: maior declínio é −∇f. Confira com a intuição (fugir do ponto mais quente).</li>
+</ol>
+<h2>11.3 Exercícios</h2>
+<p>Tente cada um no papel antes de abrir a resolução na seção 11.4.</p>
+<ol>
+<li>Domínio de f = ln(x − y)/√(4 − x² − y²). É aberto? Limitado?</li>
+<li>Existe lim<sub>(0,0)</sub> (x² − y²)/(x² + y²)? E lim<sub>(0,0)</sub> 3x²y/(x² + y²)?</li>
+<li>Reta tangente a r(t) = (t², t³, t) no ponto (1, 1, 1).</li>
+<li>Comprimento de r(t) = (2t, t², ln t), 1 ≤ t ≤ e.</li>
+<li>Para f = x eˣʸ, calcule fₓ, f_y e confira que fₓᵧ = fᵧₓ.</li>
+<li>f = xy²/(x² + y²) fora da origem e f(0, 0) = 0. É contínua? É diferenciável na origem?</li>
+<li>Plano tangente ao gráfico de z = x² + xy no ponto (1, 2, 3).</li>
+<li>z = x²y com x = cos t, y = sen t. Calcule dz/dt em t = π/4.</li>
+<li>f = xy² em (2, 1): derivada na direção de (3, 4); direção e taxa de maior crescimento.</li>
+<li>Plano tangente à superfície xyz = 6 em (1, 2, 3).</li>
+<li>Polinômio de Taylor de 2ª ordem de eˣ cos y na origem.</li>
+<li>Classifique os pontos críticos de f = x³ − 3x + y².</li>
+<li>Extremos de f = x + 2y sobre x² + y² = 5.</li>
+<li>Extremos globais de f = x² + y² − 2x no disco x² + y² ≤ 4.</li>
+<li>Resolva cosh x = 5/4.</li>
+</ol>
+<h2>11.4 Resoluções</h2>
+<div class="callout ex"><div class="ct">1</div><p>x − y &gt; 0 e 4 − x² − y² &gt; 0: a parte do disco aberto de raio 2 abaixo da reta y = x. Só desigualdades estritas: <b>aberto</b>; dentro do disco: <b>limitado</b>.</p></div>
+<div class="callout ex"><div class="ct">2</div><p>Primeiro: em y = 0 vale 1, em x = 0 vale −1: <b>não existe</b>. Segundo: |3x²y/(x² + y²)| ≤ 3|y| → 0: <b>vale 0</b>.</p></div>
+<div class="callout ex"><div class="ct">3</div><p>Pela 3ª coordenada, t = 1. r′(t) = (2t, 3t², 1) = (2, 3, 1). Reta: (1 + 2λ, 1 + 3λ, 1 + λ).</p></div>
+<div class="callout ex"><div class="ct">4</div><p>r′ = (2, 2t, 1/t). ‖r′‖² = 4 + 4t² + 1/t² = (2t + 1/t)². L = ∫₁ᵉ (2t + 1/t) dt = [t² + ln t]₁ᵉ = <b>e²</b>.</p></div>
+<div class="callout ex"><div class="ct">5</div><p>fₓ = eˣʸ(1 + xy), f_y = x²eˣʸ. fₓᵧ = x eˣʸ(1 + xy) + x eˣʸ = x eˣʸ(2 + xy); fᵧₓ = 2x eˣʸ + x²y eˣʸ = x eˣʸ(2 + xy). ✓</p></div>
+<div class="callout ex"><div class="ct">6</div><p>Contínua: |f| ≤ |x| → 0. Parciais na origem: f é 0 nos eixos, então fₓ = f_y = 0 e E = f. E/√(h² + k²) = hk²/(h² + k²)^(3/2); em h = k = t &gt; 0 vale 1/(2√2), em k = 0 vale 0. <b>Não é diferenciável</b>.</p></div>
+<div class="callout ex"><div class="ct">7</div><p>fₓ = 2x + y = 4, f_y = x = 1. z = 3 + 4(x − 1) + (y − 2) = <b>4x + y − 3</b>.</p></div>
+<div class="callout ex"><div class="ct">8</div><p>dz/dt = 2xy·(−sen t) + x²·cos t = −2 cos t sen²t + cos³t. Em π/4: −2(√2/2)(½) + (√2/2)³ = −√2/2 + √2/4 = <b>−√2/4</b>. (Por substituição: z = cos²t sen t.)</p></div>
+<div class="callout ex"><div class="ct">9</div><p>∇f = (y², 2xy) = (1, 4). u = (3, 4)/5: D<sub>u</sub>f = (3 + 16)/5 = <b>19/5</b>. Maior crescimento na direção (1, 4)/√17, com taxa <b>√17</b>.</p></div>
+<div class="callout ex"><div class="ct">10</div><p>∇F = (yz, xz, xy) = (6, 3, 2). 6(x − 1) + 3(y − 2) + 2(z − 3) = 0, ou <b>6x + 3y + 2z = 18</b>.</p></div>
+<div class="callout ex"><div class="ct">11</div><p>Na origem: f = 1, fₓ = 1, f_y = 0, fₓₓ = 1, fₓᵧ = 0, fᵧᵧ = −1. <b>P₂ = 1 + x + (x² − y²)/2</b>.</p></div>
+<div class="callout ex"><div class="ct">12</div><p>fₓ = 3x² − 3 = 0 ⇒ x = ±1; f_y = 2y = 0. D = 6x·2 − 0 = 12x. Em (1, 0): D = 12 &gt; 0 e fₓₓ = 6 &gt; 0, <b>mínimo local</b>. Em (−1, 0): D = −12, <b>sela</b>.</p></div>
+<div class="callout ex"><div class="ct">13</div><p>(1, 2) = λ(2x, 2y): x = 1/(2λ), y = 1/λ. No vínculo: 5/(4λ²) = 5, λ = ±½. Máximo 5 em (1, 2); mínimo −5 em (−1, −2). (Cauchy-Schwarz confirma: |x + 2y| ≤ √5·√5.)</p></div>
+<div class="callout ex"><div class="ct">14</div><p>Interior: (1, 0), f = −1. Fronteira: x² + y² = 4 dá f = 4 − 2x, x ∈ [−2, 2], de 0 a 8. Mínimo <b>−1 em (1, 0)</b>; máximo <b>8 em (−2, 0)</b>.</p></div>
+<div class="callout ex"><div class="ct">15</div><p>eˣ + e⁻ˣ = 5/2. Com u = eˣ: u² − (5/2)u + 1 = 0, u = 2 ou ½. Logo <b>x = ±ln 2</b>.</p></div>
+<h2>11.5 Folha de consulta</h2>
+<table class="wide">
+<tr><th>tema</th><th>fórmula</th></tr>
+<tr><td>norma, distância, ângulo</td><td>‖P‖ = √(Σxᵢ²); d = ‖Q − P‖; u · v = ‖u‖‖v‖cos θ</td></tr>
+<tr><td>produto vetorial</td><td>(u₂v₃ − u₃v₂, u₃v₁ − u₁v₃, u₁v₂ − u₂v₁)</td></tr>
+<tr><td>curva</td><td>tangente r(t₀) + λr′(t₀); L = ∫‖r′‖dt</td></tr>
+<tr><td>projétil</td><td>H = v₀²sen²θ/(2g); T = 2v₀ sen θ/g; R = v₀² sen 2θ/g</td></tr>
+<tr><td>hiperbólicas</td><td>cosh = (eᵗ + e⁻ᵗ)/2, sinh = (eᵗ − e⁻ᵗ)/2, cosh² − sinh² = 1</td></tr>
+<tr><td>diferenciável</td><td>E/√(h² + k²) → 0, E = f(a + h, b + k) − f − fₓh − f_yk</td></tr>
+<tr><td>plano tangente (gráfico)</td><td>z = f + fₓ(x − a) + f_y(y − b)</td></tr>
+<tr><td>cadeia</td><td>dz/dt = fₓx′ + f_yy′;  W_r = fₓx_r + f_yy_r</td></tr>
+<tr><td>implícita</td><td>y′ = −Fₓ/F_y;  zₓ = −Fₓ/F_z</td></tr>
+<tr><td>direcional</td><td>D<sub>u</sub>f = ∇f · u, ‖u‖ = 1; máx ‖∇f‖ na direção de ∇f</td></tr>
+<tr><td>superfície F = c</td><td>plano ∇F(P)·(X − P) = 0; reta normal P + λ∇F(P)</td></tr>
+<tr><td>Taylor 2</td><td>f + fₓh + f_yk + ½(fₓₓh² + 2fₓᵧhk + fᵧᵧk²)</td></tr>
+<tr><td>teste da Hessiana</td><td>D = fₓₓfᵧᵧ − fₓᵧ²: D &gt; 0 mín (fₓₓ &gt; 0) / máx (fₓₓ &lt; 0); D &lt; 0 sela; D = 0 ?</td></tr>
+<tr><td>Lagrange</td><td>∇f = λ∇g, g = c</td></tr>
+<tr><td>descida do gradiente</td><td>wₖ₊₁ = wₖ − η∇L(wₖ)</td></tr>
+</table>
+<div class="callout key"><div class="ct">Estratégia de prova</div><p>Na P2 de 2023 as questões eram de múltipla escolha e quase todas de conta direta: parciais em um ponto, gradiente, plano tangente, Taylor, críticos. Faça a conta com calma, confira um valor numérico simples e, nas alternativas, desconfie das que diferem só por um sinal ou por r₀ + αt no lugar de r₀ + α(t − t₀). Nas questões abertas (como na provinha), escreva o roteiro: definição, conta, conclusão.</p></div>
+
+</section>
+  </article></div>
+  <div class="divider" id="divider" role="separator" aria-orientation="vertical" aria-label="Arraste para redimensionar" tabindex="0"></div>
+  <div class="pane pane-pr" id="pr"><div class="pr-inner">
+<section class="pr-cap" id="v-rn" data-cap="rn" hidden>
+<div class="lab" data-ref="1.2"><div class="lab-h"><h2><span class="tag">Lab</span>Calculadora de vetores em R³</h2></div>
+ <div class="lab-b">
+  <div class="row"><label class="ctl" for="ve-p">P</label><input type="text" id="ve-p" value="1, -2, 2" style="width:130px"><label class="ctl" for="ve-q">Q</label><input type="text" id="ve-q" value="3, 1, -2" style="width:130px"><button class="btn primary" id="ve-go">Calcular</button></div>
+  <div class="tscroll" id="ve-out"></div>
+ </div></div>
+<div class="lab" data-ref="1.4"><div class="lab-h"><h2><span class="tag">Lab</span>Interior, fronteira ou exterior?</h2></div>
+ <div class="lab-b">
+  <div class="row"><label class="ctl" for="tp-set">Conjunto</label><select id="tp-set" style="flex:1;min-width:200px"></select></div>
+  <div class="row"><label class="ctl" for="tp-r">raio da bola</label><input type="range" id="tp-r" min="0.02" max="0.8" step="0.02" value="0.3"><span class="mono" id="tp-rv"></span></div>
+  <p class="hint">Clique num ponto do plano. A bola em volta dele mostra se cabe dentro do conjunto (interior), fora (exterior) ou se pega os dois lados (fronteira). Diminua o raio para ter certeza.</p>
+  <canvas id="tp-cv" width="420" height="420" class="plot"></canvas>
+  <div class="status" id="tp-st"></div>
+ </div></div>
+</section>
+
+<section class="pr-cap" id="v-curvas" data-cap="curvas" hidden>
+<div class="lab" data-ref="2.4"><div class="lab-h"><h2><span class="tag">Lab</span>Traçador de curvas: posição, velocidade e aceleração</h2></div>
+ <div class="lab-b">
+  <div class="row"><label class="ctl" for="cu-pre">Exemplo</label><select id="cu-pre" style="flex:1;min-width:200px"></select></div>
+  <div class="row"><label class="ctl" for="cu-x">x(t) =</label><input type="text" id="cu-x" style="width:150px"><label class="ctl" for="cu-y">y(t) =</label><input type="text" id="cu-y" style="width:150px"></div>
+  <div class="row"><label class="ctl" for="cu-a">t de</label><input type="text" id="cu-a" style="width:70px"><label class="ctl" for="cu-b">até</label><input type="text" id="cu-b" style="width:70px"><button class="btn primary" id="cu-go">Desenhar</button></div>
+  <div class="row"><label class="ctl" for="cu-t">t</label><input type="range" id="cu-t" min="0" max="1000" value="300" style="flex:1"><span class="mono" id="cu-tv"></span><button class="btn small" id="cu-play">▶ animar</button></div>
+  <canvas id="cu-cv" width="460" height="380" class="plot"></canvas>
+  <div class="status" id="cu-st"></div>
+ </div></div>
+<div class="lab" data-ref="2.6"><div class="lab-h"><h2><span class="tag">Lab</span>Projétil</h2></div>
+ <div class="lab-b">
+  <div class="row"><label class="ctl" for="pj-v">v₀ (m/s)</label><input type="range" id="pj-v" min="5" max="40" value="20"><span class="mono" id="pj-vv"></span><label class="ctl" for="pj-th">θ (graus)</label><input type="range" id="pj-th" min="5" max="85" value="30"><span class="mono" id="pj-thv"></span></div>
+  <canvas id="pj-cv" width="460" height="260" class="plot"></canvas>
+  <div class="status" id="pj-st"></div>
+ </div></div>
+<div class="lab" data-ref="2.7"><div class="lab-h"><h2><span class="tag">Lab</span>cosh e sinh na hipérbole</h2></div>
+ <div class="lab-b">
+  <div class="row"><label class="ctl" for="hy-t">t</label><input type="range" id="hy-t" min="-2" max="2" step="0.01" value="1" style="flex:1"><span class="mono" id="hy-tv"></span></div>
+  <canvas id="hy-cv" width="420" height="320" class="plot"></canvas>
+  <div class="status" id="hy-st"></div>
+ </div></div>
+</section>
+
+<section class="pr-cap" id="v-funcoes" data-cap="funcoes" hidden>
+<div class="lab" data-ref="3.2"><div class="lab-h"><h2><span class="tag">Lab</span>Mapa de nível e gráfico 3D</h2></div>
+ <div class="lab-b">
+  <div class="row"><label class="ctl" for="nv-pre">Exemplo</label><select id="nv-pre" style="flex:1;min-width:160px"></select></div>
+  <div class="row"><label class="ctl" for="nv-f">f(x, y) =</label><input type="text" id="nv-f" style="flex:1;min-width:180px"><button class="btn primary" id="nv-go">Desenhar</button></div>
+  <div class="row"><label class="ctl" for="nv-c">destacar nível c =</label><input type="range" id="nv-c" min="0" max="1000" value="500" style="flex:1"><span class="mono" id="nv-cv"></span></div>
+  <div class="cols"><canvas id="nv-cv2" width="300" height="300" class="plot"></canvas><canvas id="nv-3d" width="320" height="300" class="plot" style="cursor:grab"></canvas></div>
+  <p class="hint">Arraste o gráfico 3D para girar. O nível destacado aparece em vermelho nos dois desenhos.</p>
+  <div class="status" id="nv-st"></div>
+ </div></div>
+</section>
+
+<section class="pr-cap" id="v-limites" data-cap="limites" hidden>
+<div class="lab" data-ref="4.3"><div class="lab-h"><h2><span class="tag">Lab</span>Caminhos até a origem</h2></div>
+ <div class="lab-b">
+  <div class="row"><label class="ctl" for="lm-pre">f(x, y)</label><select id="lm-pre" style="flex:1;min-width:200px"></select></div>
+  <div class="row"><label class="ctl" for="lm-f">ou digite</label><input type="text" id="lm-f" style="flex:1;min-width:180px"></div>
+  <div class="row"><label class="ctl" for="lm-cam">caminho</label><select id="lm-cam"><option value="reta">reta y = m·x</option><option value="par">parábola y = m·x²</option><option value="par2">parábola x = m·y²</option><option value="cub">cúbica y = m·x³</option></select><label class="ctl" for="lm-m">m</label><input type="range" id="lm-m" min="-3" max="3" step="0.1" value="1"><span class="mono" id="lm-mv"></span></div>
+  <div class="cols"><div class="tscroll" id="lm-tab"></div><canvas id="lm-cv" width="300" height="220" class="plot"></canvas></div>
+  <div class="status" id="lm-st"></div>
+ </div></div>
+<div class="lab" data-ref="4.4"><div class="lab-h"><h2><span class="tag">Lab</span>Teste das polares: f(r cos θ, r sen θ)</h2></div>
+ <div class="lab-b">
+  <p class="hint">Usa a mesma função do lab acima. Cada curva mostra f num círculo de raio r em volta da origem. Se as curvas se achatam numa constante L quando r diminui, o limite é L; se continuam onduladas, não existe.</p>
+  <canvas id="po-cv" width="460" height="240" class="plot"></canvas>
+  <div class="status" id="po-st"></div>
+ </div></div>
+</section>
+
+<section class="pr-cap" id="v-parciais" data-cap="parciais" hidden>
+<div class="lab" data-ref="5.1"><div class="lab-h"><h2><span class="tag">Lab</span>Derivada parcial pela definição</h2></div>
+ <div class="lab-b">
+  <div class="row"><label class="ctl" for="pd-f">f(x, y) =</label><input type="text" id="pd-f" value="x^2*y" style="flex:1;min-width:160px"><label class="ctl" for="pd-a">a</label><input type="text" id="pd-a" value="1" style="width:60px"><label class="ctl" for="pd-b">b</label><input type="text" id="pd-b" value="2" style="width:60px"><button class="btn primary" id="pd-go">Calcular</button></div>
+  <div class="cols"><div class="tscroll" id="pd-tab"></div><div><canvas id="pd-cx" width="260" height="170" class="plot"></canvas><canvas id="pd-cy" width="260" height="170" class="plot"></canvas></div></div>
+  <div class="status" id="pd-st"></div>
+ </div></div>
+</section>
+
+<section class="pr-cap" id="v-diferenciavel" data-cap="diferenciavel" hidden>
+<div class="lab" data-ref="6.2"><div class="lab-h"><h2><span class="tag">Lab</span>O resto E/‖(h, k)‖ vai a zero?</h2></div>
+ <div class="lab-b">
+  <div class="row"><label class="ctl" for="df-pre">f e ponto</label><select id="df-pre" style="flex:1;min-width:220px"></select></div>
+  <canvas id="df-cv" width="460" height="240" class="plot"></canvas>
+  <div class="status" id="df-st"></div>
+ </div></div>
+<div class="lab" data-ref="6.4"><div class="lab-h"><h2><span class="tag">Lab</span>Plano tangente e aproximação linear</h2></div>
+ <div class="lab-b">
+  <div class="row"><label class="ctl" for="pt-f">f(x, y) =</label><input type="text" id="pt-f" value="-2*x^2 - y^2" style="flex:1;min-width:160px"><label class="ctl" for="pt-a">a</label><input type="text" id="pt-a" value="1" style="width:60px"><label class="ctl" for="pt-b">b</label><input type="text" id="pt-b" value="1" style="width:60px"><button class="btn primary" id="pt-go">Calcular</button></div>
+  <div class="status" id="pt-eq"></div>
+  <div class="tscroll" id="pt-tab"></div>
+ </div></div>
+</section>
+
+<section class="pr-cap" id="v-cadeia" data-cap="cadeia" hidden>
+<div class="lab" data-ref="7.1"><div class="lab-h"><h2><span class="tag">Lab</span>Regra da cadeia, termo a termo</h2></div>
+ <div class="lab-b">
+  <div class="row"><label class="ctl" for="ch-pre">Exemplo</label><select id="ch-pre" style="flex:1;min-width:200px"></select></div>
+  <div class="row"><label class="ctl" for="ch-f">z = f(x, y) =</label><input type="text" id="ch-f" style="flex:1;min-width:140px"></div>
+  <div class="row"><label class="ctl" for="ch-x">x(t) =</label><input type="text" id="ch-x" style="width:150px"><label class="ctl" for="ch-y">y(t) =</label><input type="text" id="ch-y" style="width:150px"><label class="ctl" for="ch-t">t₀</label><input type="text" id="ch-t" style="width:70px"><button class="btn primary" id="ch-go">Calcular</button></div>
+  <div class="tscroll" id="ch-tab"></div>
+  <div class="status" id="ch-st"></div>
+ </div></div>
+</section>
+
+<section class="pr-cap" id="v-gradiente" data-cap="gradiente" hidden>
+<div class="lab" data-ref="8.3"><div class="lab-h"><h2><span class="tag">Lab</span>Bússola do gradiente</h2></div>
+ <div class="lab-b">
+  <div class="row"><label class="ctl" for="gd-pre">Exemplo</label><select id="gd-pre" style="flex:1;min-width:200px"></select></div>
+  <div class="row"><label class="ctl" for="gd-f">f(x, y) =</label><input type="text" id="gd-f" style="flex:1;min-width:160px"><button class="btn primary" id="gd-go">Desenhar</button></div>
+  <div class="row"><label class="ctl" for="gd-th">direção u: ângulo</label><input type="range" id="gd-th" min="0" max="359" value="45" style="flex:1"><span class="mono" id="gd-thv"></span></div>
+  <p class="hint">Clique no mapa para escolher o ponto P. Vermelho: ∇f(P). Azul: a direção u.</p>
+  <div class="cols"><canvas id="gd-cv" width="340" height="340" class="plot" style="cursor:crosshair"></canvas><canvas id="gd-pl" width="260" height="200" class="plot"></canvas></div>
+  <div class="status" id="gd-st"></div>
+ </div></div>
+</section>
+
+<section class="pr-cap" id="v-taylor" data-cap="taylor" hidden>
+<div class="lab" data-ref="9.1"><div class="lab-h"><h2><span class="tag">Lab</span>Taylor de 1ª e 2ª ordem</h2></div>
+ <div class="lab-b">
+  <div class="row"><label class="ctl" for="ty-pre">Exemplo</label><select id="ty-pre" style="flex:1;min-width:200px"></select></div>
+  <div class="row"><label class="ctl" for="ty-f">f(x, y) =</label><input type="text" id="ty-f" style="flex:1;min-width:150px"><label class="ctl" for="ty-a">a</label><input type="text" id="ty-a" style="width:60px"><label class="ctl" for="ty-b">b</label><input type="text" id="ty-b" style="width:60px"><button class="btn primary" id="ty-go">Calcular</button></div>
+  <div class="status" id="ty-eq"></div>
+  <div class="row"><label class="ctl" for="ty-th">corte na direção (graus)</label><input type="range" id="ty-th" min="0" max="179" value="30" style="flex:1"><span class="mono" id="ty-thv"></span></div>
+  <div class="cols"><canvas id="ty-cv" width="320" height="230" class="plot"></canvas><div class="tscroll" id="ty-tab"></div></div>
+ </div></div>
+</section>
+
+<section class="pr-cap" id="v-extremos" data-cap="extremos" hidden>
+<div class="lab" data-ref="10.2"><div class="lab-h"><h2><span class="tag">Lab</span>Caçador de pontos críticos</h2></div>
+ <div class="lab-b">
+  <div class="row"><label class="ctl" for="ex-pre">Exemplo</label><select id="ex-pre" style="flex:1;min-width:200px"></select></div>
+  <div class="row"><label class="ctl" for="ex-f">f(x, y) =</label><input type="text" id="ex-f" style="flex:1;min-width:160px"><label class="ctl" for="ex-r">janela ±</label><input type="text" id="ex-r" value="2" style="width:50px"><button class="btn primary" id="ex-go">Procurar</button></div>
+  <div class="cols"><canvas id="ex-cv" width="320" height="320" class="plot"></canvas><div class="tscroll" id="ex-tab"></div></div>
+  <div class="status" id="ex-st"></div>
+ </div></div>
+<div class="lab" data-ref="10.4"><div class="lab-h"><h2><span class="tag">Lab</span>Lagrange no círculo</h2></div>
+ <div class="lab-b">
+  <div class="row"><label class="ctl" for="lg-f">f(x, y) =</label><input type="text" id="lg-f" value="x*y" style="flex:1;min-width:140px"><label class="ctl" for="lg-r">raio R</label><input type="text" id="lg-r" value="1" style="width:60px"><button class="btn primary" id="lg-go">Desenhar</button></div>
+  <div class="row"><label class="ctl" for="lg-th">ponto no vínculo: ângulo</label><input type="range" id="lg-th" min="0" max="359" value="20" style="flex:1"><span class="mono" id="lg-thv"></span></div>
+  <div class="cols"><canvas id="lg-cv" width="320" height="320" class="plot"></canvas><canvas id="lg-pl" width="280" height="200" class="plot"></canvas></div>
+  <div class="status" id="lg-st"></div>
+ </div></div>
+<div class="lab" data-ref="10.5"><div class="lab-h"><h2><span class="tag">Lab</span>Descida do gradiente</h2></div>
+ <div class="lab-b">
+  <div class="row"><label class="ctl" for="gdz-pre">Função</label><select id="gdz-pre" style="flex:1;min-width:200px"></select></div>
+  <div class="row"><label class="ctl" for="gdz-eta">η</label><input type="range" id="gdz-eta" min="0.01" max="0.6" step="0.01" value="0.1" style="flex:1"><span class="mono" id="gdz-etav"></span><label class="ctl" for="gdz-n">passos</label><input type="number" id="gdz-n" value="25" min="1" max="200" style="width:64px"></div>
+  <p class="hint">Clique no mapa para escolher o ponto de partida.</p>
+  <canvas id="gdz-cv" width="440" height="300" class="plot" style="cursor:crosshair"></canvas>
+  <div class="status" id="gdz-st"></div>
+ </div></div>
+</section>
+
+<section class="pr-cap" id="v-revisao" data-cap="revisao" hidden>
+</section>
+
+  </div></div>
+</main>
+<script src="../../assets/engine.js"></script>
+<script src="curso.js"></script>
+<script src="labs.js"></script>
+<script>Estudos.iniciarMateria(CURSO);</script>
+</body>
+</html>

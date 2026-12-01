@@ -1,0 +1,127 @@
+<!-- ===================================================== CAP 5 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 5</div><h1>Derivadas parciais</h1>
+  <div class="goal">Objetivo: calcular derivadas parciais pela definição e pelas regras, interpretá-las como inclinações de cortes e taxas de variação, e trabalhar com derivadas de ordem superior (Schwarz, Hessiana, equações de Laplace, calor e onda).</div><div class="src">Base: aula “Derivadas e otimização em várias variáveis”, Lista 3 (ex. 53 a 58, 68, 70 a 73), P2 2023 (questões 4 e 8)</div></div>
+
+  <h2>5.1 A ideia: congelar todas as variáveis menos uma</h2>
+  <p>Para medir como f(x, y) varia, a ideia mais simples é andar numa direção só. Fixando y = b, a função x ↦ f(x, b) é de uma variável, e sua derivada em x = a é a <b>derivada parcial em relação a x</b>:</p>
+  <div class="formula">fₓ(a, b) = ∂f/∂x (a, b) = lim<sub>h→0</sub> (f(a + h, b) − f(a, b))/h</div>
+  <div class="formula">f_y(a, b) = ∂f/∂y (a, b) = lim<sub>k→0</sub> (f(a, b + k) − f(a, b))/k</div>
+  {{fig:cortes|fₓ(a, b) é a inclinação da curva obtida cortando o gráfico pelo plano y = b.|400px}}
+  <div class="callout ex"><div class="ct">Pela definição (Lista 3, ex. 53)</div><p>f = x²y em (1, 2). fₓ(1, 2) = lim ((1 + h)²·2 − 2)/h = lim (4h + 2h²)/h = 4. f_y(1, 2) = lim (1·(2 + k) − 2)/k = 1. Interpretação: no corte y = 2 (a parábola z = 2x²) a inclinação em x = 1 é 4; no corte x = 1 (a reta z = y) a inclinação é 1.</p></div>
+
+  <h2>5.2 Regras práticas</h2>
+  <p>Na prática: derive em relação a uma variável tratando as outras como <b>constantes</b>, com todas as regras de Cálculo I.</p>
+  <table class="wide">
+    <tr><th>f (Lista 3, ex. 54)</th><th>fₓ</th><th>f_y</th></tr>
+    <tr><td>5x⁴y² + xy³ + 4</td><td>20x³y² + y³</td><td>10x⁴y + 3xy²</td></tr>
+    <tr><td>cos(xy)</td><td>−y sen(xy)</td><td>−x sen(xy)</td></tr>
+    <tr><td>xy eˣʸ</td><td>y eˣʸ(1 + xy)</td><td>x eˣʸ(1 + xy)</td></tr>
+    <tr><td>(x³ + y²)/(x² + y²)</td><td>(x⁴ + 3x²y² − 2xy²)/(x² + y²)²</td><td>2x²y(1 − x)/(x² + y²)²</td></tr>
+    <tr><td>xʸ (x &gt; 0)</td><td>y xʸ⁻¹ (potência)</td><td>xʸ ln x (exponencial)</td></tr>
+  </table>
+  <div class="callout ex"><div class="ct">P2 2023, questão 4</div><p>f = xʸ − eˣʸ. fₓ = y xʸ⁻¹ − y eˣʸ e f_y = xʸ ln x − x eˣʸ. Em (1, 1): fₓ = 1 − e, f_y = 0 − e. Logo C(1, 1) = fₓ + f_y = <b>1 − 2e</b>.</p></div>
+  <div class="callout warn"><div class="ct">Cuidado com xʸ</div><p>Em relação a x, xʸ é uma potência (expoente constante): y xʸ⁻¹. Em relação a y, é uma exponencial (base constante): xʸ ln x. Trocar uma pela outra é o erro mais comum.</p></div>
+
+  <h2>5.3 Interpretação: taxas de variação</h2>
+  <div class="callout ex"><div class="ct">Modelos (Lista 3, ex. 55)</div><p><b>Gás ideal</b> p = nRT/V: p_T = nR/V &gt; 0 (esquentar a volume fixo aumenta a pressão) e p_V = −nRT/V² &lt; 0 (expandir a temperatura fixa diminui a pressão).</p><p><b>Placa</b> T = 54 − ⅔x² − 4y² em (3, 1): Tₓ = −(4/3)x = −4 e T_y = −8y = −8 (graus por unidade de comprimento, nos sentidos positivos dos eixos).</p></div>
+  <div class="callout ex"><div class="ct">Reta tangente a um corte (Lista 3, ex. 56)</div><p>Interseção de z = x² + y² com y = 1, no ponto (2, 1, 5). No corte, z = x² + 1 e dz/dx = fₓ = 2x = 4. Direção (1, 0, 4): reta (2 + t, 1, 5 + 4t).</p></div>
+
+  <h2>5.4 Derivadas de ordem superior e o Teorema de Schwarz</h2>
+  <p>Derivando de novo: fₓₓ = (fₓ)ₓ, fₓᵧ = (fₓ)ᵧ, fᵧₓ, fᵧᵧ. As duas mistas costumam coincidir:</p>
+  <div class="callout key"><div class="ct">Teorema de Schwarz (Clairaut)</div><p>Se fₓᵧ e fᵧₓ são <b>contínuas</b> numa vizinhança de P (f de classe C²), então fₓᵧ(P) = fᵧₓ(P). A <b>matriz Hessiana</b> H<sub>f</sub> = [fₓₓ fₓᵧ; fᵧₓ fᵧᵧ] é então simétrica.</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 58a)</div><p>f = 4x³y⁴ + y³. fₓ = 12x²y⁴, f_y = 16x³y³ + 3y². fₓₓ = 24xy⁴, fᵧᵧ = 48x³y² + 6y, fₓᵧ = fᵧₓ = 48x²y³.</p></div>
+  <div class="callout ex"><div class="ct">P2 2023, questão 8</div><p>z = e^(x² − y²). zₓₓ = (2 + 4x²) e^(x² − y²) e zᵧᵧ = (−2 + 4y²) e^(x² − y²). Então zₓₓ − zᵧᵧ = 4(1 + x² − y²) e^(x² − y²), que na hipérbole x² − y² = 1 vale a constante 8e. Logo a hipérbole é uma curva de nível de <b>zₓₓ − zᵧᵧ</b>.</p></div>
+
+  <h2>5.5 Equações com derivadas parciais</h2>
+  <ul>
+    <li><b>Laplace</b> (funções harmônicas): fₓₓ + fᵧᵧ = 0. Exemplos: ln√(x² + y²), arctan(y/x), eˣ sen y, cos x sinh y.</li>
+    <li><b>Calor</b> u_t = κ uₓₓ: u = e^(−κα²t) sen(αx) satisfaz, pois u_t = −κα²u e uₓₓ = −α²u.</li>
+    <li><b>Onda</b> u_tt = c² uₓₓ: u = F(x − ct) + G(x + ct). Pela regra da cadeia, u_tt = c²F″ + c²G″ e uₓₓ = F″ + G″.</li>
+  </ul>
+  <div class="callout ex"><div class="ct">Exemplo: ln√(x² + y²) é harmônica</div><p>f = ½ ln(x² + y²). fₓ = x/(x² + y²), fₓₓ = (y² − x²)/(x² + y²)². Por simetria fᵧᵧ = (x² − y²)/(x² + y²)². Soma: 0. ✓</p></div>
+
+  <h2>5.6 Parciais existirem não garante quase nada</h2>
+  <div class="callout warn"><div class="ct">Exemplo (Lista 3, ex. 68)</div><p>f = xy/(x² + y²) fora da origem, f(0, 0) = 0. Nos eixos f vale 0, então fₓ(0, 0) = f_y(0, 0) = 0 pela definição. Mas f nem é contínua na origem (em y = x vale ½). As parciais só olham para dois cortes; o resto do plano fica de fora. Por isso precisamos de uma noção mais forte: a diferenciabilidade (cap. 6).</p></div>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) fₓ e f_y de f = x² ln(x² + y² + z²) (três variáveis: derive também f_z). (b) Verifique fₓᵧ = fᵧₓ para f = e^(x² − y²). (c) f = xyz: quais as derivadas de 2ª ordem não nulas?</p><p><i>Respostas:</i> (a) fₓ = 2x ln(x² + y² + z²) + 2x³/(x² + y² + z²), f_y = 2x²y/(x² + y² + z²), f_z = 2x²z/(x² + y² + z²). (b) As duas valem −4xy e^(x² − y²). (c) fₓᵧ = z, fₓ_z = y, fᵧ_z = x (e as simétricas); fₓₓ = fᵧᵧ = f_zz = 0.</p></div>
+</section>
+
+<!-- ===================================================== CAP 6 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 6</div><h1>Diferenciabilidade e plano tangente</h1>
+  <div class="goal">Objetivo: decidir se f é diferenciável num ponto pelo resto E(h, k), conhecer as implicações (C¹ ⇒ diferenciável ⇒ contínua) e usar o plano tangente e a diferencial para aproximar valores e estimar erros.</div><div class="src">Base: aula “Derivadas e otimização”, 2ª provinha (questões 1 e 2), Lista 3 (ex. 47 e 69), P2 2023 (questão 7)</div></div>
+
+  <h2>6.1 A definição</h2>
+  <p>Em uma variável, f é derivável em a quando o gráfico, visto de muito perto, parece uma reta. Em duas variáveis queremos que o gráfico pareça um <b>plano</b>. A candidata natural é o plano montado com as parciais; o que sobra é o <b>resto</b>:</p>
+  <div class="formula">E(h, k) = f(a + h, b + k) − f(a, b) − fₓ(a, b)·h − f_y(a, b)·k</div>
+  <div class="callout key"><div class="ct">Definição</div><p>f é <b>diferenciável</b> em (a, b) quando as parciais existem e</p><p class="formula">lim<sub>(h,k)→(0,0)</sub> E(h, k) / √(h² + k²) = 0</p><p>Ou seja: o erro da aproximação linear vai a zero <b>mais rápido que a distância</b> ao ponto.</p></div>
+  {{fig:plano_tg|Diferenciável = o gráfico tem plano tangente: de perto, os dois se confundem.|400px}}
+
+  <h2>6.2 Roteiro para verificar num ponto</h2>
+  <ol>
+    <li>Calcule fₓ(a, b) e f_y(a, b), <b>pela definição</b> se f for dada por partes. Se alguma não existir, f não é diferenciável.</li>
+    <li>Monte E(h, k) e simplifique.</li>
+    <li>Estude g(h, k) = E/√(h² + k²) quando (h, k) → (0, 0): estimativa para provar que vai a 0, ou dois caminhos para mostrar que não vai.</li>
+  </ol>
+  <div class="callout ex"><div class="ct">2ª provinha, questão 1</div><p>f = x³/(x² + (y − 1)²) fora de (0, 1), f(0, 1) = 0. Pela definição: fₓ(0, 1) = lim (h³/h²)/h = 1 e f_y(0, 1) = lim (0 − 0)/k = 0.</p><p>E(h, k) = h³/(h² + k²) − h = −hk²/(h² + k²), e g = E/√(h² + k²) = −hk²/(h² + k²)^(3/2).</p><p>Em (t, 0): g = 0. Em (t, t), t &gt; 0: g = −t³/(2t²)^(3/2) = −1/(2√2). Caminhos diferentes, o limite não existe: <b>f não é diferenciável</b> em (0, 1), embora seja contínua lá e tenha as duas parciais.</p></div>
+  <div class="callout ex"><div class="ct">Exemplo em que dá certo (Lista 3, ex. 47a)</div><p>f = x² + y. E = (x + h)² + (y + k) − x² − y − 2xh − k = h². E/√(h² + k²) = h·|h|/√(h² + k²), com módulo ≤ |h| → 0. Diferenciável em todo ponto.</p></div>
+
+  <h2>6.3 O que implica o quê</h2>
+  <table class="wide">
+    <tr><th>afirmação</th><th>vale?</th><th>contraexemplo da recíproca</th></tr>
+    <tr><td>diferenciável ⇒ contínua</td><td>sim</td><td>√(x² + y²) é contínua e não é diferenciável na origem (é um cone)</td></tr>
+    <tr><td>diferenciável ⇒ parciais existem</td><td>sim</td><td>xy/(x² + y²): parciais existem, nem é contínua</td></tr>
+    <tr><td>parciais contínuas perto do ponto (f de classe C¹) ⇒ diferenciável</td><td>sim</td><td>x² sen(1/x) tipo: diferenciável com parciais descontínuas</td></tr>
+    <tr><td>diferenciável ⇒ toda derivada direcional existe e vale ∇f · u</td><td>sim</td><td>x³/(x² + y²): todas as direcionais existem e não batem com ∇f · u (cap. 8)</td></tr>
+  </table>
+  <div class="callout key"><div class="ct">Na prática</div><p>Funções dadas por fórmulas “boas” (polinômios, exponenciais, quocientes com denominador ≠ 0…) têm parciais contínuas, então são diferenciáveis em todo o domínio aberto. O roteiro da seção 6.2 é para os pontos especiais, geralmente onde a função foi definida por partes.</p></div>
+
+  <h2>6.4 Plano tangente</h2>
+  <div class="formula">z = f(a, b) + fₓ(a, b)(x − a) + f_y(a, b)(y − b)</div>
+  <p>Um vetor normal a esse plano é (fₓ, f_y, −1).</p>
+  <div class="callout ex"><div class="ct">P2 2023, questão 7</div><p>z = −2x² − y² no ponto (1, 1, −3): fₓ = −4x = −4, f_y = −2y = −2. Plano: z = −3 − 4(x − 1) − 2(y − 1) = <b>−4x − 2y + 3</b>.</p></div>
+  <div class="callout ex"><div class="ct">2ª provinha, questão 2</div><p>f = y·g(y² − x²), com g derivável. f(2, 2) = 2g(0). Pela regra da cadeia: fₓ = −2xy g′(y² − x²) e f_y = g(y² − x²) + 2y² g′(y² − x²). Em (2, 2): fₓ = −8g′(0), f_y = g(0) + 8g′(0). Plano: z = 2g(0) − 8g′(0)(x − 2) + (g(0) + 8g′(0))(y − 2). Em x = y = 0: z = 2g(0) + 16g′(0) − 2g(0) − 16g′(0) = 0. O plano passa pela origem, qualquer que seja g.</p></div>
+
+  <h2>6.5 Aproximação linear e diferencial</h2>
+  <p>Perto de (a, b), f(x, y) ≈ L(x, y), o valor no plano tangente. Escrevendo dx = Δx e dy = Δy, a <b>diferencial</b> é</p>
+  <div class="formula">df = fₓ dx + f_y dy   ≈   Δf</div>
+  <div class="callout ex"><div class="ct">Aproximação</div><p>f = x²y perto de (1, 2): L = 2 + 4(x − 1) + 1·(y − 2). Em (1,1; 2,2): L = 2 + 0,4 + 0,2 = 2,6, contra o exato 2,662.</p></div>
+  <div class="callout ex"><div class="ct">Estimativa de erro</div><p>Cilindro V = πr²h com r = 10 cm e h = 25 cm, cada medida com erro de até 0,1 cm. dV = 2πrh dr + πr² dh = 2π·250·0,1 + π·100·0,1 = 60π ≈ 188 cm³, para um volume de 2500π ≈ 7854 cm³ (erro relativo ≈ 2,4%).</p></div>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) f = √(x² + y²) é diferenciável na origem? (b) Plano tangente a z = eˣ cos y em (0, 0, 1). (c) Use a diferencial para estimar √(3,02² + 3,97²).</p><p><i>Respostas:</i> (a) Não: fₓ(0, 0) = lim |h|/h não existe. (b) fₓ = 1, f_y = 0: z = 1 + x. (c) Em (3, 4): f = 5, fₓ = 3/5, f_y = 4/5; df = 0,6·0,02 + 0,8·(−0,03) = −0,012. Aproximação 4,988 (exato 4,98812…).</p></div>
+</section>
+
+<!-- ===================================================== CAP 7 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 7</div><h1>Regra da cadeia e derivação implícita</h1>
+  <div class="goal">Objetivo: derivar compostas com um e dois parâmetros (árvore de dependências e matriz jacobiana), resolver taxas relacionadas e derivar funções definidas implicitamente.</div><div class="src">Base: aula “Derivadas e otimização”, Lista 3 (ex. 64 a 67), P2 2023 (questões 2 e 10)</div></div>
+
+  <h2>7.1 Um parâmetro</h2>
+  <p>Se z = f(x, y) é diferenciável e a partícula anda por x = x(t), y = y(t), então</p>
+  <div class="formula">dz/dt = fₓ · dx/dt + f_y · dy/dt = ∇f(r(t)) · r′(t)</div>
+  {{fig:arvore_cadeia|Desenhe quem depende de quem; cada caminho de z até t vira um termo.|380px}}
+  <div class="callout ex"><div class="ct">Exemplo: x² − y² ao longo de uma cúbica</div><p>z = x² − y², x = t, y = t³. Pela regra: dz/dt = 2x·1 + (−2y)·3t² = 2t − 6t⁵. Conferindo por substituição: z = t² − t⁶, z′ = 2t − 6t⁵. ✓</p></div>
+  <div class="callout ex"><div class="ct">Taxa relacionada (P2 2023, questão 2)</div><p>Cilindro com raio e altura crescendo a taxas constantes α e β: r(t) = r₀ + α(t − t₀), h(t) = h₀ + β(t − t₀). V = πr²h, então</p><p class="formula">dV/dt = V_r r′ + V_h h′ = 2πrh·α + πr²·β</p><p>avaliado em r(t) e h(t). No instante inicial t₀, fica 2πr₀h₀α + πr₀²β. Cuidado com alternativas que escrevem r₀ + αt no lugar de r₀ + α(t − t₀): só coincidem se t₀ = 0.</p></div>
+
+  <h2>7.2 Dois parâmetros</h2>
+  <p>Se w = f(x, y) com x = x(r, s), y = y(r, s), então W(r, s) = f(x(r, s), y(r, s)) tem</p>
+  <div class="formula">W_r = fₓ x_r + f_y y_r        W_s = fₓ x_s + f_y y_s</div>
+  <p>Em forma de matriz: a <b>jacobiana</b> da composta é o produto das jacobianas, [W_r W_s] = [fₓ f_y]·[x_r x_s; y_r y_s].</p>
+  <div class="callout ex"><div class="ct">P2 2023, questão 10</div><p>g(x, y) = x cos y + eˣ e f(u, v) = g(u − v, 2v). Com x = u − v, y = 2v: x_u = 1, x_v = −1, y_u = 0, y_v = 2; gₓ = cos y + eˣ e g_y = −x sen y.</p><p>f_u = gₓ·1 = <b>cos(2v) + e^(u−v)</b>.<br>f_v = gₓ·(−1) + g_y·2 = <b>−cos(2v) − e^(u−v) − 2(u − v) sen(2v)</b>.</p></div>
+  <div class="callout ex"><div class="ct">Coordenadas polares (Lista 3, ex. 66)</div><p>F(r, θ) = f(r cos θ, r sen θ): F_r = fₓ cos θ + f_y sen θ e F_θ = −fₓ r sen θ + f_y r cos θ. Elevando ao quadrado e somando: F_r² + F_θ²/r² = fₓ² + f_y² (o tamanho do gradiente não depende das coordenadas).</p></div>
+  <div class="callout warn"><div class="ct">Onde avaliar</div><p>As derivadas de f são avaliadas no ponto (x(r, s), y(r, s)), não em (r, s). No exemplo acima, gₓ = cos y + eˣ vira cos(2v) + e^(u−v).</p></div>
+
+  <h2>7.3 Derivação implícita</h2>
+  <p>Se F(x, y) = 0 define y como função de x perto de um ponto, derivando F(x, y(x)) = 0 pela regra da cadeia: Fₓ + F_y y′ = 0, logo</p>
+  <div class="formula">dy/dx = −Fₓ / F_y      (se F_y ≠ 0)</div>
+  <p>Em três variáveis, F(x, y, z) = 0 com z = z(x, y): zₓ = −Fₓ/F_z e z_y = −F_y/F_z.</p>
+  <div class="callout key"><div class="ct">Teorema da função implícita</div><p>Se F é C¹ perto de P, F(P) = 0 e F_y(P) ≠ 0 (ou F_z(P) ≠ 0), então perto de P a equação F = 0 define y (ou z) como função diferenciável das outras variáveis, com as derivadas acima.</p></div>
+  <div class="callout ex"><div class="ct">Exemplo</div><p>x³ + y³ = 6xy no ponto (3, 3). F = x³ + y³ − 6xy: Fₓ = 3x² − 6y = 9, F_y = 3y² − 6x = 9. y′ = −1. Reta tangente: x + y = 6.</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 57)</div><p>36x² − 9y² + 4z² + 36 = 0 em P = (1, √12, 3). Implicitamente: z_y = −F_y/F_z = 18y/(8z) = 18√12/24 = (3/4)√12 = (3√3)/2. É a inclinação, no plano x = 1, da curva de interseção.</p></div>
+
+  <h2>7.4 Funções homogêneas (Euler)</h2>
+  <p>Se f(tx, ty) = tᵏ f(x, y) para todo t &gt; 0, derivando em t e pondo t = 1: <b>x fₓ + y f_y = k f</b>. Exemplo (Lista 3, ex. 67): f = (x² + y²)φ(x/y) é homogênea de grau 2, então x fₓ + y f_y = 2f.</p>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) z = ln(r + s), r = e⁻²ᵗ, s = t³ − t²: dz/dt. (b) w = eˣ/ʸ, x = r² − s², y = r³ + s³: w_r. (c) Ache dy/dx em x² + xy + y² = 7 no ponto (1, 2).</p><p><i>Respostas:</i> (a) (−2e⁻²ᵗ + 3t² − 2t)/(e⁻²ᵗ + t³ − t²), onde o denominador for positivo. (b) w_r = eˣ/ʸ(2r/y − 3r²x/y²), com x e y substituídos. (c) Fₓ = 2x + y = 4, F_y = x + 2y = 5: y′ = −4/5.</p></div>
+</section>

@@ -27,7 +27,7 @@ Estilo neo-brutalista: fundo creme, bordas pretas grossas (`--bw`), sombras dura
 “afundam” ao clicar, títulos em Archivo Black. Cada matéria tem uma cor principal (`cor` no catálogo e em
 `CURSO.cor`), que vira `--mat` e pinta a barra do topo, o cabeçalho dos capítulos, tabelas e destaques.
 Escolha uma cor clara e saturada (texto preto por cima) e diferente das já usadas:
-SSC118 `#ff7a1a` (laranja), AED `#3ddc97` (verde), Discreta `#ff8fb1` (rosa). Sugestões livres: `#ffd23f`, `#7cc6fe`, `#b69cff`.
+SSC118 `#ff7a1a` (laranja), AED `#3ddc97` (verde), Discreta `#ff8fb1` (rosa), Cálculo II `#7cc6fe` (azul). Sugestões livres: `#ffd23f`, `#b69cff`, `#9be15d`.
 
 ## Como a página de matéria funciona
 
@@ -49,6 +49,10 @@ SSC118 `#ff7a1a` (laranja), AED `#3ddc97` (verde), Discreta `#ff8fb1` (rosa). Su
 - `discreta` · SMA0180 Matemática Discreta (contagem, relações, modular/RSA, lógica, indução, recorrências,
   Teorema Mestre). Figuras com `_fonte/figkit.py` + `fig_defs.py`; o `gerar.py` lê todos os `c*.html` em ordem e
   aceita `{{C:n|k}}` (binomial) e `{{F:a|b}}` (fração), com CSS `.binom`/`.frac` no `engine.css`.
+- `calc2` · SMA0354 Cálculo II (Rⁿ, curvas, várias variáveis, limites, parciais, diferenciabilidade, cadeia,
+  gradiente, Taylor, extremos e Lagrange). Mesmo gerador da `discreta`; figuras com `figkit.py` + `fig_defs.py`
+  (inclui projeção 3D em `Cena3D`). Os labs têm um leitor de expressões (`Expr.xy`/`Expr.t`), mapa de nível
+  em canvas (`Mapa`) e gráfico de linhas (`Linhas`); canvas usa a classe `.plot` do `engine.css`.
 
 ## Editar uma matéria (ex.: SSC118)
 

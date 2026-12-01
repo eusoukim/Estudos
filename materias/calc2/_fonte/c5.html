@@ -1,0 +1,102 @@
+<!-- ===================================================== CAP 11 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 11</div><h1>Revisão, armadilhas e exercícios com gabarito</h1>
+  <div class="goal">Objetivo: juntar tudo num roteiro de prova. Um mapa para reconhecer cada tipo de questão, as armadilhas mais comuns, exercícios no estilo da P2 com resolução e uma folha de consulta.</div><div class="src">Base: P2 2023, 2ª provinha resolvida, Lista 3 e as quatro aulas</div></div>
+
+  <h2>11.1 Mapa da matéria</h2>
+  <table class="wide">
+    <tr><th>se a questão pede…</th><th>faça…</th><th>cap.</th></tr>
+    <tr><td>interior, fronteira, aberto, fechado</td><td>bolas em volta dos pontos; estrito ⇒ aberto, ≤ ou = ⇒ fechado</td><td>1</td></tr>
+    <tr><td>traço e sentido de r(t)</td><td>elimine o parâmetro, anote restrições, teste t crescendo</td><td>2</td></tr>
+    <tr><td>reta tangente a uma curva</td><td>r(t₀) + λ r′(t₀); se deram o ponto, ache t₀ primeiro</td><td>2</td></tr>
+    <tr><td>comprimento</td><td>∫ ‖r′(t)‖ dt (procure um quadrado perfeito sob a raiz)</td><td>2</td></tr>
+    <tr><td>domínio natural, curvas de nível</td><td>condições de existência; f = c</td><td>3</td></tr>
+    <tr><td>limite na origem</td><td>não existe: dois caminhos. Existe: estimativa ou polares uniformes</td><td>4</td></tr>
+    <tr><td>continuidade de f por partes</td><td>limite no ponto especial = valor definido?</td><td>4</td></tr>
+    <tr><td>derivada parcial num ponto especial</td><td>pela definição (limite do quociente)</td><td>5</td></tr>
+    <tr><td>“é diferenciável?”</td><td>E(h, k)/√(h² + k²) → 0? (fora dos pontos especiais: parciais contínuas ⇒ sim)</td><td>6</td></tr>
+    <tr><td>plano tangente ao gráfico</td><td>z = f + fₓ(x − a) + f_y(y − b)</td><td>6</td></tr>
+    <tr><td>derivada de uma composta</td><td>árvore de dependências, um termo por caminho</td><td>7</td></tr>
+    <tr><td>maior crescimento / declínio</td><td>±∇f; taxa ±‖∇f‖</td><td>8</td></tr>
+    <tr><td>derivada direcional</td><td>∇f · u com u <b>unitário</b></td><td>8</td></tr>
+    <tr><td>plano tangente a F(x, y, z) = c</td><td>∇F(P) · (X − P) = 0</td><td>8</td></tr>
+    <tr><td>polinômio de Taylor</td><td>tabela de f, fₓ, f_y, fₓₓ, fₓᵧ, fᵧᵧ no centro</td><td>9</td></tr>
+    <tr><td>classificar pontos críticos</td><td>∇f = 0, depois D = fₓₓfᵧᵧ − fₓᵧ²</td><td>10</td></tr>
+    <tr><td>extremos numa região fechada</td><td>interior + fronteira + comparar valores</td><td>10</td></tr>
+    <tr><td>extremos com vínculo</td><td>∇f = λ∇g e g = c</td><td>10</td></tr>
+  </table>
+
+  <h2>11.2 Armadilhas que mais derrubam</h2>
+  <ol>
+    <li><b>Retas não provam limite.</b> Todas as retas dando 0 ainda deixa a parábola x = y² de fora.</li>
+    <li><b>Polares com θ fixo</b> é o mesmo que testar retas. A cota tem que valer para todo θ ao mesmo tempo.</li>
+    <li><b>Parciais existirem ≠ diferenciável</b> (nem contínua!).</li>
+    <li><b>Direcional sem normalizar</b> o vetor.</li>
+    <li><b>xʸ</b>: potência em x, exponencial em y.</li>
+    <li><b>Avaliar no ponto errado</b> na regra da cadeia: as derivadas de f vão no ponto (x(t), y(t)).</li>
+    <li><b>Esquecer o 2 do termo misto</b> em Taylor: ½(fₓₓh² + <b>2</b>fₓᵧhk + fᵧᵧk²).</li>
+    <li><b>D = 0</b> não é sela nem extremo: é “não sei”.</li>
+    <li><b>Extremo global só com ∇f = 0</b>: falta a fronteira.</li>
+    <li><b>Eliminar o parâmetro e esquecer restrições</b>: (t², t⁴) é só meia parábola.</li>
+    <li><b>Gradiente no lugar errado</b>: ∇f(x, y) é um vetor do plano xy, perpendicular às curvas de nível, não ao gráfico.</li>
+    <li><b>Sinal do sentido</b>: maior declínio é −∇f. Confira com a intuição (fugir do ponto mais quente).</li>
+  </ol>
+
+  <h2>11.3 Exercícios</h2>
+  <p>Tente cada um no papel antes de abrir a resolução na seção 11.4.</p>
+  <ol>
+    <li>Domínio de f = ln(x − y)/√(4 − x² − y²). É aberto? Limitado?</li>
+    <li>Existe lim<sub>(0,0)</sub> (x² − y²)/(x² + y²)? E lim<sub>(0,0)</sub> 3x²y/(x² + y²)?</li>
+    <li>Reta tangente a r(t) = (t², t³, t) no ponto (1, 1, 1).</li>
+    <li>Comprimento de r(t) = (2t, t², ln t), 1 ≤ t ≤ e.</li>
+    <li>Para f = x eˣʸ, calcule fₓ, f_y e confira que fₓᵧ = fᵧₓ.</li>
+    <li>f = xy²/(x² + y²) fora da origem e f(0, 0) = 0. É contínua? É diferenciável na origem?</li>
+    <li>Plano tangente ao gráfico de z = x² + xy no ponto (1, 2, 3).</li>
+    <li>z = x²y com x = cos t, y = sen t. Calcule dz/dt em t = π/4.</li>
+    <li>f = xy² em (2, 1): derivada na direção de (3, 4); direção e taxa de maior crescimento.</li>
+    <li>Plano tangente à superfície xyz = 6 em (1, 2, 3).</li>
+    <li>Polinômio de Taylor de 2ª ordem de eˣ cos y na origem.</li>
+    <li>Classifique os pontos críticos de f = x³ − 3x + y².</li>
+    <li>Extremos de f = x + 2y sobre x² + y² = 5.</li>
+    <li>Extremos globais de f = x² + y² − 2x no disco x² + y² ≤ 4.</li>
+    <li>Resolva cosh x = 5/4.</li>
+  </ol>
+
+  <h2>11.4 Resoluções</h2>
+  <div class="callout ex"><div class="ct">1</div><p>x − y &gt; 0 e 4 − x² − y² &gt; 0: a parte do disco aberto de raio 2 abaixo da reta y = x. Só desigualdades estritas: <b>aberto</b>; dentro do disco: <b>limitado</b>.</p></div>
+  <div class="callout ex"><div class="ct">2</div><p>Primeiro: em y = 0 vale 1, em x = 0 vale −1: <b>não existe</b>. Segundo: |3x²y/(x² + y²)| ≤ 3|y| → 0: <b>vale 0</b>.</p></div>
+  <div class="callout ex"><div class="ct">3</div><p>Pela 3ª coordenada, t = 1. r′(t) = (2t, 3t², 1) = (2, 3, 1). Reta: (1 + 2λ, 1 + 3λ, 1 + λ).</p></div>
+  <div class="callout ex"><div class="ct">4</div><p>r′ = (2, 2t, 1/t). ‖r′‖² = 4 + 4t² + 1/t² = (2t + 1/t)². L = ∫₁ᵉ (2t + 1/t) dt = [t² + ln t]₁ᵉ = <b>e²</b>.</p></div>
+  <div class="callout ex"><div class="ct">5</div><p>fₓ = eˣʸ(1 + xy), f_y = x²eˣʸ. fₓᵧ = x eˣʸ(1 + xy) + x eˣʸ = x eˣʸ(2 + xy); fᵧₓ = 2x eˣʸ + x²y eˣʸ = x eˣʸ(2 + xy). ✓</p></div>
+  <div class="callout ex"><div class="ct">6</div><p>Contínua: |f| ≤ |x| → 0. Parciais na origem: f é 0 nos eixos, então fₓ = f_y = 0 e E = f. E/√(h² + k²) = hk²/(h² + k²)^(3/2); em h = k = t &gt; 0 vale 1/(2√2), em k = 0 vale 0. <b>Não é diferenciável</b>.</p></div>
+  <div class="callout ex"><div class="ct">7</div><p>fₓ = 2x + y = 4, f_y = x = 1. z = 3 + 4(x − 1) + (y − 2) = <b>4x + y − 3</b>.</p></div>
+  <div class="callout ex"><div class="ct">8</div><p>dz/dt = 2xy·(−sen t) + x²·cos t = −2 cos t sen²t + cos³t. Em π/4: −2(√2/2)(½) + (√2/2)³ = −√2/2 + √2/4 = <b>−√2/4</b>. (Por substituição: z = cos²t sen t.)</p></div>
+  <div class="callout ex"><div class="ct">9</div><p>∇f = (y², 2xy) = (1, 4). u = (3, 4)/5: D<sub>u</sub>f = (3 + 16)/5 = <b>19/5</b>. Maior crescimento na direção (1, 4)/√17, com taxa <b>√17</b>.</p></div>
+  <div class="callout ex"><div class="ct">10</div><p>∇F = (yz, xz, xy) = (6, 3, 2). 6(x − 1) + 3(y − 2) + 2(z − 3) = 0, ou <b>6x + 3y + 2z = 18</b>.</p></div>
+  <div class="callout ex"><div class="ct">11</div><p>Na origem: f = 1, fₓ = 1, f_y = 0, fₓₓ = 1, fₓᵧ = 0, fᵧᵧ = −1. <b>P₂ = 1 + x + (x² − y²)/2</b>.</p></div>
+  <div class="callout ex"><div class="ct">12</div><p>fₓ = 3x² − 3 = 0 ⇒ x = ±1; f_y = 2y = 0. D = 6x·2 − 0 = 12x. Em (1, 0): D = 12 &gt; 0 e fₓₓ = 6 &gt; 0, <b>mínimo local</b>. Em (−1, 0): D = −12, <b>sela</b>.</p></div>
+  <div class="callout ex"><div class="ct">13</div><p>(1, 2) = λ(2x, 2y): x = 1/(2λ), y = 1/λ. No vínculo: 5/(4λ²) = 5, λ = ±½. Máximo 5 em (1, 2); mínimo −5 em (−1, −2). (Cauchy-Schwarz confirma: |x + 2y| ≤ √5·√5.)</p></div>
+  <div class="callout ex"><div class="ct">14</div><p>Interior: (1, 0), f = −1. Fronteira: x² + y² = 4 dá f = 4 − 2x, x ∈ [−2, 2], de 0 a 8. Mínimo <b>−1 em (1, 0)</b>; máximo <b>8 em (−2, 0)</b>.</p></div>
+  <div class="callout ex"><div class="ct">15</div><p>eˣ + e⁻ˣ = 5/2. Com u = eˣ: u² − (5/2)u + 1 = 0, u = 2 ou ½. Logo <b>x = ±ln 2</b>.</p></div>
+
+  <h2>11.5 Folha de consulta</h2>
+  <table class="wide">
+    <tr><th>tema</th><th>fórmula</th></tr>
+    <tr><td>norma, distância, ângulo</td><td>‖P‖ = √(Σxᵢ²); d = ‖Q − P‖; u · v = ‖u‖‖v‖cos θ</td></tr>
+    <tr><td>produto vetorial</td><td>(u₂v₃ − u₃v₂, u₃v₁ − u₁v₃, u₁v₂ − u₂v₁)</td></tr>
+    <tr><td>curva</td><td>tangente r(t₀) + λr′(t₀); L = ∫‖r′‖dt</td></tr>
+    <tr><td>projétil</td><td>H = v₀²sen²θ/(2g); T = 2v₀ sen θ/g; R = v₀² sen 2θ/g</td></tr>
+    <tr><td>hiperbólicas</td><td>cosh = (eᵗ + e⁻ᵗ)/2, sinh = (eᵗ − e⁻ᵗ)/2, cosh² − sinh² = 1</td></tr>
+    <tr><td>diferenciável</td><td>E/√(h² + k²) → 0, E = f(a + h, b + k) − f − fₓh − f_yk</td></tr>
+    <tr><td>plano tangente (gráfico)</td><td>z = f + fₓ(x − a) + f_y(y − b)</td></tr>
+    <tr><td>cadeia</td><td>dz/dt = fₓx′ + f_yy′;  W_r = fₓx_r + f_yy_r</td></tr>
+    <tr><td>implícita</td><td>y′ = −Fₓ/F_y;  zₓ = −Fₓ/F_z</td></tr>
+    <tr><td>direcional</td><td>D<sub>u</sub>f = ∇f · u, ‖u‖ = 1; máx ‖∇f‖ na direção de ∇f</td></tr>
+    <tr><td>superfície F = c</td><td>plano ∇F(P)·(X − P) = 0; reta normal P + λ∇F(P)</td></tr>
+    <tr><td>Taylor 2</td><td>f + fₓh + f_yk + ½(fₓₓh² + 2fₓᵧhk + fᵧᵧk²)</td></tr>
+    <tr><td>teste da Hessiana</td><td>D = fₓₓfᵧᵧ − fₓᵧ²: D &gt; 0 mín (fₓₓ &gt; 0) / máx (fₓₓ &lt; 0); D &lt; 0 sela; D = 0 ?</td></tr>
+    <tr><td>Lagrange</td><td>∇f = λ∇g, g = c</td></tr>
+    <tr><td>descida do gradiente</td><td>wₖ₊₁ = wₖ − η∇L(wₖ)</td></tr>
+  </table>
+  <div class="callout key"><div class="ct">Estratégia de prova</div><p>Na P2 de 2023 as questões eram de múltipla escolha e quase todas de conta direta: parciais em um ponto, gradiente, plano tangente, Taylor, críticos. Faça a conta com calma, confira um valor numérico simples e, nas alternativas, desconfie das que diferem só por um sinal ou por r₀ + αt no lugar de r₀ + α(t − t₀). Nas questões abertas (como na provinha), escreva o roteiro: definição, conta, conclusão.</p></div>
+</section>

@@ -1,0 +1,128 @@
+<!-- ===================================================== CAP 1 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 1</div><h1>O espaço Rⁿ: distâncias, bolas e conjuntos</h1>
+  <div class="goal">Objetivo: operar com vetores de Rⁿ (norma, distância, produto escalar e vetorial) e classificar conjuntos do plano: interior, fronteira, aberto, fechado, limitado e pontos de acumulação.</div><div class="src">Base: aula “Topologia de Rⁿ e curvas”, Lista 3 (ex. 1, 2 e 26)</div></div>
+
+  <h2>1.1 Pontos e vetores de Rⁿ</h2>
+  <p>Em Cálculo I a entrada de uma função era um número. Agora a entrada é uma <b>lista de n números</b>, um ponto P = (x₁, …, xₙ) de Rⁿ. Somamos e multiplicamos por número coordenada a coordenada: (1, 2) + (3, −1) = (4, 1) e 2·(1, 2) = (2, 4).</p>
+  <div class="formula">‖P‖ = √(x₁² + … + xₙ²)        d(P, Q) = ‖Q − P‖</div>
+  <p>A <b>norma</b> ‖P‖ é o comprimento do vetor (Pitágoras em n dimensões); a <b>distância</b> entre dois pontos é a norma da diferença.</p>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 1)</div><p>P = (1, −2, 2), Q = (3, 1, −2). Então Q − P = (2, 3, −4), ‖P‖ = √(1 + 4 + 4) = 3 e d(P, Q) = √(4 + 9 + 16) = √29. A esfera de centro P e raio 3 é (x − 1)² + (y + 2)² + (z − 2)² = 9; a bola aberta correspondente troca “=” por “&lt;”.</p></div>
+  <p>Propriedades da norma: ‖P‖ ≥ 0 e só vale 0 no vetor nulo; ‖αP‖ = |α|·‖P‖; e a <b>desigualdade triangular</b> ‖P + Q‖ ≤ ‖P‖ + ‖Q‖ (um lado do triângulo nunca é maior que a soma dos outros dois).</p>
+
+  <h2>1.2 Produto escalar e produto vetorial</h2>
+  <div class="formula">u · v = u₁v₁ + … + uₙvₙ = ‖u‖ ‖v‖ cos θ</div>
+  <ul>
+    <li>u · u = ‖u‖². Vetores <b>ortogonais</b>: u · v = 0.</li>
+    <li><b>Cauchy-Schwarz</b>: |u · v| ≤ ‖u‖ ‖v‖, com igualdade só quando u e v são paralelos. Isso será a chave para mostrar que o gradiente aponta para o maior crescimento (cap. 8).</li>
+  </ul>
+  <p>Em R³ existe também o <b>produto vetorial</b>, um vetor perpendicular aos dois fatores, com norma igual à área do paralelogramo que eles formam:</p>
+  <div class="formula">u × v = (u₂v₃ − u₃v₂,  u₃v₁ − u₁v₃,  u₁v₂ − u₂v₁)</div>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 4)</div><p>F(t) = (t, sen t, 2) e G(t) = (3, t, t²). F · G = 3t + t sen t + 2t². F × G = (t² sen t − 2t, 6 − t³, t² − 3 sen t).</p></div>
+  <div class="callout warn"><div class="ct">Cuidado</div><p>u × v = −(v × u): a ordem troca o sentido. E u × v = 0 quando u e v são paralelos.</p></div>
+
+  <h2>1.3 Bolas</h2>
+  <p>A <b>bola aberta</b> de centro P e raio r &gt; 0 é B(P, r) = {Q : ‖Q − P‖ &lt; r}. No plano é um disco sem a borda; na reta, o intervalo (P − r, P + r); em R³, uma esfera maciça sem a casca. Bolas são a forma precisa de dizer “perto de P”.</p>
+  {{fig:bolas|Um ponto é interior se alguma bola em volta dele cabe dentro de A; de fronteira se toda bola em volta dele pega pontos de dentro e de fora.|360px}}
+
+  <h2>1.4 Interior, fronteira, aberto e fechado</h2>
+  <p>Seja A ⊂ Rⁿ e P um ponto qualquer.</p>
+  <ul>
+    <li>P é <b>interior</b> a A se existe uma bola B(P, r) inteiramente contida em A.</li>
+    <li>P é <b>exterior</b> se existe uma bola em volta dele que não toca A.</li>
+    <li>P é de <b>fronteira</b> se <b>toda</b> bola em volta dele contém pontos de A e pontos fora de A. (P pode ou não pertencer a A.)</li>
+  </ul>
+  <p>A é <b>aberto</b> quando todos os seus pontos são interiores (não contém nenhum ponto da fronteira). A é <b>fechado</b> quando contém toda a sua fronteira. A é <b>limitado</b> quando cabe em alguma bola. Fechado e limitado ao mesmo tempo = <b>compacto</b>, a hipótese do Teorema de Weierstrass (cap. 4 e 10).</p>
+  <table class="wide">
+    <tr><th>conjunto (Lista 3, ex. 2)</th><th>interior</th><th>fronteira</th><th>classificação</th></tr>
+    <tr><td>x² + y² &lt; 1</td><td>ele mesmo</td><td>círculo x² + y² = 1</td><td>aberto, limitado</td></tr>
+    <tr><td>x &gt; 1, y ≤ 2</td><td>x &gt; 1, y &lt; 2</td><td>semirretas x = 1 (y ≤ 2) e y = 2 (x ≥ 1)</td><td>nem aberto nem fechado; ilimitado</td></tr>
+    <tr><td>x = 1, y &lt; 2</td><td>vazio</td><td>x = 1, y ≤ 2</td><td>nem aberto nem fechado (falta (1, 2)); ilimitado</td></tr>
+    <tr><td>x ≥ 0, y ≥ 0</td><td>x &gt; 0, y &gt; 0</td><td>os dois semieixos</td><td>fechado; ilimitado</td></tr>
+    <tr><td>1 &lt; x² + y² ≤ 4</td><td>1 &lt; x² + y² &lt; 4</td><td>círculos de raio 1 e 2</td><td>nem aberto nem fechado; limitado</td></tr>
+    <tr><td>y = x²</td><td>vazio</td><td>a própria parábola</td><td>fechado; ilimitado</td></tr>
+  </table>
+  <div class="callout warn"><div class="ct">“Não aberto” não quer dizer “fechado”</div><p>Um conjunto pode ser as duas coisas (R² inteiro e o vazio) ou nenhuma (1 &lt; x² + y² ≤ 4 tem um pedaço da fronteira e não o outro). Curvas no plano (retas, parábolas) nunca são abertas: o interior delas é vazio.</p></div>
+  <div class="callout key"><div class="ct">Atalho prático</div><p>Desigualdades <b>estritas</b> (&lt;, &gt;, ≠) com funções contínuas descrevem conjuntos <b>abertos</b>; desigualdades <b>não estritas</b> e igualdades (≤, ≥, =) descrevem conjuntos <b>fechados</b>. Misturou as duas? Provavelmente não é nenhum dos dois.</p></div>
+
+  <h2>1.5 Pontos de acumulação</h2>
+  <p>P é <b>ponto de acumulação</b> de D quando toda bola em volta de P contém algum ponto de D <b>diferente de P</b>. São exatamente os pontos dos quais dá para se aproximar andando dentro de D, e são os únicos pontos onde faz sentido calcular um limite (cap. 4).</p>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 26)</div><p>D = {0 &lt; x² + y² &lt; 1} (disco furado). (0, 0) e (1, 0) são pontos de acumulação, mesmo sem pertencer a D; (2, 0) não é. O conjunto de todos os pontos de acumulação é o disco fechado x² + y² ≤ 1. Já Z ⊂ R não tem nenhum ponto de acumulação (cada inteiro está isolado), e Q ∩ (0, 1) acumula em todo o [0, 1].</p></div>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) Calcule o ângulo entre (1, 1, 0) e (1, 0, 1). (b) Classifique {(x, y) : xy &gt; 0}. (c) Qual a fronteira de {(x, y) : x ∈ Q}?</p><p><i>Respostas:</i> (a) cos θ = 1/(√2·√2) = 1/2, θ = π/3. (b) Os 1º e 3º quadrantes abertos: aberto, ilimitado; fronteira = os dois eixos. (c) O plano inteiro: perto de qualquer ponto há abscissas racionais e irracionais.</p></div>
+</section>
+
+<!-- ===================================================== CAP 2 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 2</div><h1>Curvas parametrizadas e funções hiperbólicas</h1>
+  <div class="goal">Objetivo: esboçar uma curva r(t) com seu sentido, eliminar o parâmetro, construir parametrizações, derivar (velocidade, aceleração, reta tangente), integrar, calcular comprimento de arco e usar cosh e sinh.</div><div class="src">Base: aula “Topologia de Rⁿ e curvas”, notas de funções hiperbólicas, Lista 3 (ex. 3 a 25)</div></div>
+
+  <h2>2.1 Funções vetoriais</h2>
+  <p>Uma <b>função vetorial</b> r: I ⊂ R → Rⁿ associa a cada instante t um ponto r(t) = (x₁(t), …, xₙ(t)). Pense em t como tempo e r(t) como a posição de uma partícula. O domínio é a interseção dos domínios das componentes.</p>
+  <p>Limites, continuidade, derivadas e integrais de r são calculados <b>componente a componente</b>.</p>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 6b)</div><p>lim<sub>t→0</sub> (tan(3t)/t, (e²ᵗ − 1)/t, t³) = (3, 2, 0). Cada componente é um limite de Cálculo I (tan u ~ u e eᵘ − 1 ~ u quando u → 0).</p></div>
+
+  <h2>2.2 Traço, sentido e eliminação do parâmetro</h2>
+  <p>O <b>traço</b> é o conjunto de pontos por onde a partícula passa; o <b>sentido</b> é para onde ela anda quando t cresce. Duas parametrizações podem ter o mesmo traço e movimentos bem diferentes.</p>
+  <p>Para reconhecer o traço, <b>elimine o parâmetro</b>: ache uma equação entre x e y e anote as restrições que sobram.</p>
+  <table class="wide">
+    <tr><th>r(t) (Lista 3, ex. 7)</th><th>eliminando t</th><th>observação</th></tr>
+    <tr><td>(2t − 1, t + 2)</td><td>x = 2(y − 2) − 1, ou y = (x + 5)/2</td><td>reta inteira</td></tr>
+    <tr><td>(t², t)</td><td>x = y²</td><td>parábola deitada, de baixo para cima</td></tr>
+    <tr><td>(t², t⁴)</td><td>y = x², com x ≥ 0</td><td>só meia parábola, percorrida duas vezes (vai e volta)</td></tr>
+    <tr><td>(cos t, 2 sen t), 0 ≤ t ≤ 2π</td><td>x² + y²/4 = 1</td><td>elipse, uma volta anti-horária</td></tr>
+    <tr><td>(sen t, sen t)</td><td>y = x, −1 ≤ x ≤ 1</td><td>segmento percorrido indo e voltando</td></tr>
+    <tr><td>(sen t, sen² t)</td><td>y = x², −1 ≤ x ≤ 1</td><td>arco de parábola, vai e volta</td></tr>
+    <tr><td>(2 + cos t, −3 + sen t)</td><td>(x − 2)² + (y + 3)² = 1</td><td>círculo de centro (2, −3)</td></tr>
+  </table>
+  <div class="callout warn"><div class="ct">Cuidado com as restrições</div><p>Eliminar o parâmetro pode “inventar” pontos. Em (t², t⁴) a equação y = x² inclui x &lt; 0, mas x = t² nunca é negativo. Anote sempre o intervalo que cada coordenada realmente percorre.</p></div>
+
+  <h2>2.3 Construindo parametrizações</h2>
+  <ul>
+    <li><b>Gráfico</b> y = g(x): r(t) = (t, g(t)). Para inverter o sentido, troque t por −t: a parábola y = x² da direita para a esquerda é (−t, t²).</li>
+    <li><b>Círculo</b> de centro (a, b) e raio R: (a + R cos t, b + R sen t), anti-horário; (a + R cos t, b − R sen t), horário.</li>
+    <li><b>Elipse</b> x² + 4(y − 1)² = 1 no sentido horário: (cos t, 1 − ½ sen t), 0 ≤ t ≤ 2π.</li>
+    <li><b>Segmento</b> de A até B: (1 − t)A + tB, 0 ≤ t ≤ 1. Contornos de polígonos: um segmento por lado (curva por partes).</li>
+    <li><b>Círculo no plano x = y</b> de R³, centro na origem, raio 1: (cos t/√2, cos t/√2, sen t). Os vetores (1/√2, 1/√2, 0) e (0, 0, 1) são unitários, ortogonais e estão no plano.</li>
+  </ul>
+
+  <h2>2.4 Derivada, reta tangente e movimento</h2>
+  <div class="formula">r′(t) = lim<sub>h→0</sub> (r(t + h) − r(t))/h = (x₁′(t), …, xₙ′(t))</div>
+  <p>r′(t) é o vetor <b>velocidade</b>, tangente à curva e apontando no sentido do movimento; ‖r′(t)‖ é a <b>rapidez</b>; r″(t) é a <b>aceleração</b>. Se r′(t₀) ≠ 0 (curva <b>regular</b> em t₀), a <b>reta tangente</b> é</p>
+  <div class="formula">X(λ) = r(t₀) + λ r′(t₀),  λ ∈ R</div>
+  {{fig:curva_vel|Na elipse (2 cos t, sen t): a velocidade é tangente e a aceleração aponta para o centro.|420px}}
+  <div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 10a)</div><p>r(t) = (3t², e⁻ᵗ, ln(1 + t²)), t₀ = 0. r′(t) = (6t, −e⁻ᵗ, 2t/(1 + t²)), r″(t) = (6, e⁻ᵗ, (2 − 2t²)/(1 + t²)²). Em t₀ = 0: r(0) = (0, 1, 0), r′(0) = (0, −1, 0). Reta tangente: (0, 1 − λ, 0).</p></div>
+  <div class="callout ex"><div class="ct">Quando o ponto é dado (Lista 3, ex. 11a)</div><p>r(t) = (2t² − 1, −5t² + 3, 8t + 2), P = (1, −2, 10). A 3ª coordenada dá 8t + 2 = 10, t = 1; confira nas outras: 2 − 1 = 1 e −5 + 3 = −2. ✓ r′(1) = (4, −10, 8). Reta: (1, −2, 10) + λ(4, −10, 8).</p></div>
+  <p><b>Regras de derivação</b> (as mesmas de Cálculo I, com o produto certo): (f r)′ = f′r + f r′; (r · s)′ = r′ · s + r · s′; (r × s)′ = r′ × s + r × s′ (mantenha a ordem!).</p>
+  <div class="callout deep"><div class="ct">Norma constante (Lista 3, ex. 21)</div><p>Se r(t) · r′(t) = 0 para todo t, então ‖r(t)‖ é constante, porque (‖r‖²)′ = (r · r)′ = 2 r · r′ = 0. Geometricamente: a curva vive numa esfera centrada na origem, e a velocidade é sempre tangente a essa esfera.</p></div>
+
+  <h2>2.5 Integral e comprimento de arco</h2>
+  <p>A integral também é componente a componente: ∫₀¹ (t, eᵗ) dt = (½, e − 1). O <b>comprimento</b> da curva entre a e b é a integral da rapidez:</p>
+  <div class="formula">L = ∫ₐᵇ ‖r′(t)‖ dt</div>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 14)</div><p><b>Hélice</b> r(t) = (3 cos t, 3 sen t, 4t), 0 ≤ t ≤ 2π: r′ = (−3 sen t, 3 cos t, 4), ‖r′‖ = √(9 + 16) = 5, L = 10π. Com s = 5t, a parametrização pelo comprimento de arco é (3 cos(s/5), 3 sen(s/5), 4s/5), que tem rapidez 1.</p><p>r(t) = (t², ⅔t³), 0 ≤ t ≤ 1: ‖r′‖ = ‖(2t, 2t²)‖ = 2t√(1 + t²). L = ∫₀¹ 2t√(1 + t²) dt = ⅔(2√2 − 1) ≈ 1,219 (substitua u = 1 + t²).</p></div>
+  <div class="callout key"><div class="ct">Comprimento de arco</div><p>Uma parametrização tem <b>rapidez 1</b> (‖r′(s)‖ = 1 para todo s) exatamente quando o parâmetro s mede o comprimento percorrido. Exemplos: (cos s, sen s) e (R cos(s/R), R sen(s/R)).</p></div>
+
+  <h2>2.6 Aplicação: movimento de um projétil</h2>
+  <p>Com aceleração constante (0, −g), integrando duas vezes a partir da origem com velocidade v₀(cos θ, sen θ):</p>
+  <div class="formula">r(t) = (v₀ cos θ · t,  v₀ sen θ · t − g t²/2)</div>
+  <p>Altura máxima quando y′ = 0: H = v₀² sen²θ/(2g). Volta ao chão em T = 2v₀ sen θ/g. Alcance R = v₀² sen(2θ)/g, máximo em θ = π/4.</p>
+  {{fig:projetil|Com v₀ = 20 m/s, θ = π/6 e g = 10: H = 5 m, T = 2 s, R = 20√3 ≈ 34,6 m.|460px}}
+  <p>No retorno ao chão, a velocidade é (10√3, −10): mesma rapidez da saída, com a componente vertical invertida. A força resultante (2ª lei de Newton) é F = m r″(t).</p>
+
+  <h2>2.7 Funções hiperbólicas</h2>
+  <p>Assim como (cos t, sen t) percorre o círculo x² + y² = 1, o par (cosh t, sinh t) percorre o ramo direito da <b>hipérbole</b> x² − y² = 1:</p>
+  <div class="formula">cosh t = (eᵗ + e⁻ᵗ)/2      sinh t = (eᵗ − e⁻ᵗ)/2      tanh t = sinh t / cosh t</div>
+  {{fig:hiperbole|t é o dobro da área do setor hiperbólico, como no círculo t é o dobro da área do setor circular.|360px}}
+  <table class="wide">
+    <tr><th>identidade ou fórmula</th><th>comparação com o trigonométrico</th></tr>
+    <tr><td>cosh²t − sinh²t = 1</td><td>cos²t + sen²t = 1 (troca o sinal)</td></tr>
+    <tr><td>(sinh t)′ = cosh t,   (cosh t)′ = sinh t</td><td>(cos t)′ = −sen t (aqui não tem sinal de menos)</td></tr>
+    <tr><td>1 − tanh²t = sech²t,   (tanh t)′ = sech²t</td><td>1 + tan²t = sec²t</td></tr>
+    <tr><td>cosh é par (mínimo 1 em t = 0); sinh é ímpar e crescente</td><td></td></tr>
+    <tr><td>arcsinh x = ln(x + √(x² + 1)),  arccosh x = ln(x + √(x² − 1)), x ≥ 1</td><td>resolvendo uma equação do 2º grau em eᵗ</td></tr>
+  </table>
+  <div class="callout ex"><div class="ct">De onde vem a fórmula do arcsinh</div><p>sinh x = y ⇔ eˣ − e⁻ˣ = 2y ⇔ (eˣ)² − 2y eˣ − 1 = 0. A raiz positiva é eˣ = y + √(y² + 1), logo x = ln(y + √(y² + 1)).</p></div>
+  <div class="callout deep"><div class="ct">Onde aparecem</div><p>Em funções harmônicas como a cos x sinh y + b sen x cosh y (Lista 3, ex. 70c): derivando duas vezes em x aparece −f e em y aparece +f, e a soma dá zero. A hipérbole (tan t, sec t) da Lista 3 (ex. 8k) também tem a parametrização (sinh u, cosh u).</p></div>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) Parametrize o segmento de (1, 2) a (4, −1). (b) Comprimento de (eᵗ cos t, eᵗ sen t), 0 ≤ t ≤ 1. (c) Para r(t) = (2 cos 2t, 3 cos t), em que instantes a velocidade é nula?</p><p><i>Respostas:</i> (a) (1 + 3t, 2 − 3t), 0 ≤ t ≤ 1. (b) ‖r′‖ = √2 eᵗ, L = √2(e − 1). (c) r′ = (−4 sen 2t, −3 sen t) = 0 ⇔ sen t = 0, t = kπ (as pontas do arco de parábola, onde a partícula para e volta).</p></div>
+</section>

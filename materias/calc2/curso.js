@@ -1,0 +1,163 @@
+/* SMA0354 · Cálculo II: metadados, banco de questões e flashcards.
+   Questão: [capítulo, enunciado, [certa, erradas...], explicação]. A primeira opção é sempre a certa (o motor embaralha). */
+const CURSO = {
+  id: "calc2",
+  codigo: "SMA0354",
+  titulo: "Cálculo II",
+  cor: "#7cc6fe",
+  pdf: "apostila-calc2.pdf",
+  capitulos: [
+    { id: "rn", n: 1, titulo: "O espaço Rⁿ", aula: "norma, bolas, abertos" },
+    { id: "curvas", n: 2, titulo: "Curvas e funções hiperbólicas", aula: "r(t), r′(t), comprimento" },
+    { id: "funcoes", n: 3, titulo: "Funções de várias variáveis", aula: "domínio, níveis, gráficos" },
+    { id: "limites", n: 4, titulo: "Limites e continuidade", aula: "caminhos, estimativas" },
+    { id: "parciais", n: 5, titulo: "Derivadas parciais", aula: "fₓ, f_y, Schwarz" },
+    { id: "diferenciavel", n: 6, titulo: "Diferenciabilidade e plano tangente", aula: "resto, aproximação" },
+    { id: "cadeia", n: 7, titulo: "Regra da cadeia", aula: "compostas, implícitas" },
+    { id: "gradiente", n: 8, titulo: "Gradiente e derivada direcional", aula: "∇f, níveis" },
+    { id: "taylor", n: 9, titulo: "Taylor e Hessiana", aula: "P₁, P₂" },
+    { id: "extremos", n: 10, titulo: "Máximos, mínimos e Lagrange", aula: "otimização" },
+    { id: "revisao", n: 11, titulo: "Revisão e simulado", aula: "tudo", revisao: true }
+  ],
+  quiz: [
+    ["rn", "Para P = (1, −2, 2) e Q = (3, 1, −2), a distância d(P, Q) é:", ["√29", "3", "29", "√17"], "Q − P = (2, 3, −4) e √(4 + 9 + 16) = √29."],
+    ["rn", "O conjunto {(x, y) : x² + y² < 1} é:", ["aberto e limitado", "fechado e limitado", "aberto e ilimitado", "nem aberto nem fechado"], "Desigualdade estrita: todo ponto tem uma bola dentro do disco."],
+    ["rn", "O conjunto {(x, y) : 1 < x² + y² ≤ 4} é:", ["nem aberto nem fechado", "aberto", "fechado", "aberto e fechado"], "Contém o círculo de raio 2 (parte da fronteira) e não contém o de raio 1."],
+    ["rn", "O interior da parábola {(x, y) : y = x²} em R² é:", ["vazio", "a própria parábola", "a região acima dela", "o plano todo"], "Nenhuma bola cabe dentro de uma curva."],
+    ["rn", "Para D = {0 < x² + y² < 1}, a origem é:", ["ponto de acumulação de D que não pertence a D", "ponto interior de D", "ponto exterior a D", "ponto isolado de D"], "Toda bola em volta da origem tem pontos de D."],
+    ["rn", "u × v (produto vetorial) é sempre:", ["perpendicular a u e a v", "paralelo a u", "igual a v × u", "um número"], "E sua norma é a área do paralelogramo."],
+    ["rn", "Se u · v = 0 (u, v não nulos), então:", ["u e v são ortogonais", "u e v são paralelos", "u = −v", "‖u‖ = ‖v‖"], "u · v = ‖u‖‖v‖cos θ, e cos θ = 0."],
+    ["curvas", "O traço de r(t) = (t², t⁴), t ∈ R, é:", ["a metade x ≥ 0 da parábola y = x²", "a parábola y = x² inteira", "a reta y = x", "a parábola x = y²"], "x = t² ≥ 0, e y = x²."],
+    ["curvas", "A reta tangente a r(t) = (2t² − 1, −5t² + 3, 8t + 2) no ponto (1, −2, 10) tem direção:", ["(4, −10, 8)", "(1, −2, 10)", "(2, −5, 8)", "(4, −10, 10)"], "O ponto corresponde a t = 1 e r′(1) = (4t, −10t, 8)."],
+    ["curvas", "O comprimento da hélice (3 cos t, 3 sen t, 4t), 0 ≤ t ≤ 2π, é:", ["10π", "6π", "8π", "5"], "‖r′‖ = √(9 + 16) = 5, vezes 2π."],
+    ["curvas", "Se r(t) · r′(t) = 0 para todo t, então:", ["‖r(t)‖ é constante", "r′ é constante", "r é uma reta", "r(t) = 0"], "(‖r‖²)′ = 2 r · r′ = 0."],
+    ["curvas", "Projétil com v₀ = 20 m/s, θ = π/6, g = 10: a altura máxima é:", ["5 m", "10 m", "20 m", "2,5 m"], "H = v₀² sen²θ/(2g) = 400·¼/20."],
+    ["curvas", "cosh²t − sinh²t vale:", ["1", "−1", "cosh 2t", "0"], "Por isso (cosh t, sinh t) percorre a hipérbole x² − y² = 1."],
+    ["curvas", "A derivada de cosh t é:", ["sinh t", "−sinh t", "cosh t", "tanh t"], "(eᵗ − e⁻ᵗ)/2, sem sinal de menos (diferente do cosseno)."],
+    ["curvas", "Uma parametrização da elipse x² + 4(y − 1)² = 1 no sentido horário é:", ["(cos t, 1 − ½ sen t)", "(cos t, 1 + ½ sen t)", "(cos t, 1 − 2 sen t)", "(2 cos t, 1 − sen t)"], "Com y = 1 + ½ sen t o sentido seria anti-horário."],
+    ["funcoes", "O domínio natural de f = ln(2x² + y² − 1) é:", ["a região de fora da elipse 2x² + y² = 1", "a região de dentro da elipse", "a elipse", "R² inteiro"], "Log só de positivos: 2x² + y² > 1."],
+    ["funcoes", "As curvas de nível de f(x, y) = x² − y² são:", ["hipérboles (e o par de retas y = ±x no nível 0)", "círculos", "elipses", "retas paralelas"], "x² − y² = c."],
+    ["funcoes", "As curvas de nível de uma função afim f = ax + by + c (a, b não ambos nulos) são:", ["retas paralelas", "círculos concêntricos", "parábolas", "hipérboles"], "ax + by = constante."],
+    ["funcoes", "O gráfico de z = √(x² + y²) é:", ["um cone", "um paraboloide", "uma esfera", "um plano"], "Seções verticais são retas (|x|) e níveis são círculos igualmente espaçados."],
+    ["funcoes", "A imagem de f = √(25 − x² − y²) é:", ["[0, 5]", "[0, 25]", "(0, 5)", "R"], "O gráfico é o hemisfério superior de raio 5."],
+    ["funcoes", "A superfície de nível 1 de g(x, y, z) = x² + y² + z² é:", ["uma esfera em R³", "um círculo em R²", "um paraboloide", "um cone"], "Níveis de funções de 3 variáveis são superfícies em R³."],
+    ["limites", "lim (x, y) → (0, 0) de xy/(x² + y²):", ["não existe", "0", "½", "1"], "Na reta y = mx vale m/(1 + m²), que depende de m."],
+    ["limites", "lim (x, y) → (0, 0) de x²y/(x² + y²):", ["0", "não existe", "1", "∞"], "|f| ≤ |y| → 0."],
+    ["limites", "Para 2xy²/(x² + y⁴), todas as retas pela origem dão limite 0. Então:", ["nada se conclui: a parábola x = y² dá 1, e o limite não existe", "o limite é 0", "o limite é 1", "f é contínua na origem"], "Retas não bastam para provar existência."],
+    ["limites", "lim (x, y) → (0, 0) de sen(x² + y²)/(x² + y²):", ["1", "0", "não existe", "∞"], "Composição com u = x² + y² → 0 e sen u/u → 1."],
+    ["limites", "Com p = ln(1 + x² + y²)/(x² + y²) fora da origem, p é contínua na origem se p(0, 0) for:", ["1", "e", "0", "nenhum valor"], "ln(1 + u)/u → 1."],
+    ["limites", "Em polares, f(r cos θ, r sen θ) = cos θ sen θ. Então lim na origem:", ["não existe", "vale 0", "vale ½", "vale 1"], "O valor depende de θ."],
+    ["limites", "O Teorema de Weierstrass garante máximo e mínimo para f contínua em:", ["um conjunto fechado e limitado", "qualquer conjunto aberto", "qualquer conjunto limitado", "R² inteiro"], "Precisa de compacto (fechado e limitado) e não vazio."],
+    ["parciais", "Para f = x²y, fₓ(1, 2) vale:", ["4", "1", "2", "8"], "fₓ = 2xy."],
+    ["parciais", "Para f = xʸ − eˣʸ, C(x, y) = fₓ + f_y em (1, 1) vale:", ["1 − 2e", "2 − 2e", "1 − e", "−2e"], "fₓ = y xʸ⁻¹ − y eˣʸ = 1 − e; f_y = xʸ ln x − x eˣʸ = −e."],
+    ["parciais", "A derivada de xʸ em relação a y é:", ["xʸ ln x", "y xʸ⁻¹", "xʸ", "ln x"], "Base constante: exponencial."],
+    ["parciais", "Para z = e^(x² − y²), qual combinação tem a hipérbole x² − y² = 1 como curva de nível?", ["zₓₓ − zᵧᵧ", "zₓₓ + zᵧᵧ", "zₓᵧ", "zᵧᵧ"], "zₓₓ − zᵧᵧ = 4(1 + x² − y²)e^(x² − y²), constante (8e) na hipérbole."],
+    ["parciais", "O Teorema de Schwarz garante fₓᵧ = fᵧₓ quando:", ["as derivadas mistas são contínuas (f de classe C²)", "f é contínua", "f é polinômio de grau 2", "fₓ = f_y"], "Hipótese de continuidade das mistas."],
+    ["parciais", "Para f = xy/(x² + y²), f(0, 0) = 0:", ["as parciais existem na origem, mas f não é contínua lá", "f é diferenciável na origem", "as parciais não existem na origem", "f é contínua na origem"], "Nos eixos f = 0, então fₓ = f_y = 0; na reta y = x, f = ½."],
+    ["parciais", "Qual função é harmônica (fₓₓ + fᵧᵧ = 0)?", ["ln √(x² + y²)", "x² + y²", "xy²", "eˣ⁺ʸ"], "fₓₓ = (y² − x²)/(x² + y²)² e fᵧᵧ = (x² − y²)/(x² + y²)²."],
+    ["diferenciavel", "f é diferenciável em (a, b) quando:", ["E(h, k)/√(h² + k²) → 0, com E o resto da aproximação linear", "as parciais existem", "f é contínua", "E(h, k) → 0"], "O resto precisa ir a zero mais rápido que a distância."],
+    ["diferenciavel", "Qual implicação é verdadeira?", ["diferenciável ⇒ contínua", "contínua ⇒ diferenciável", "parciais existem ⇒ diferenciável", "parciais existem ⇒ contínua"], "As outras têm contraexemplos (cone, xy/(x² + y²))."],
+    ["diferenciavel", "O plano tangente a z = −2x² − y² em (1, 1, −3) é:", ["z = −4x − 2y + 3", "z = −4x − 2y − 3", "z = x² + y²", "x + y + z = −1"], "z = −3 − 4(x − 1) − 2(y − 1)."],
+    ["diferenciavel", "f = x³/(x² + (y − 1)²), f(0, 1) = 0, em (0, 1):", ["tem fₓ = 1 e f_y = 0, mas não é diferenciável", "é diferenciável", "não tem derivadas parciais", "não é contínua"], "E/√(h² + k²) = −hk²/(h² + k²)^(3/2) vale 0 em k = 0 e −1/(2√2) em h = k > 0."],
+    ["diferenciavel", "√(x² + y²) na origem:", ["é contínua e não é diferenciável", "é diferenciável", "não é contínua", "tem parciais nulas"], "fₓ(0, 0) = lim |h|/h não existe."],
+    ["diferenciavel", "Um vetor normal ao plano tangente ao gráfico z = f(x, y) é:", ["(fₓ, f_y, −1)", "(fₓ, f_y, 1)", "(fₓ, f_y, 0)", "(1, 1, f)"], "O plano é fₓ(x − a) + f_y(y − b) − (z − f(a, b)) = 0."],
+    ["diferenciavel", "Para V = πr²h, a diferencial é:", ["dV = 2πrh dr + πr² dh", "dV = πr² dr + 2πrh dh", "dV = 2πr dr + π dh", "dV = πr²h"], "V_r = 2πrh e V_h = πr²."],
+    ["cadeia", "Para z = f(x(t), y(t)), dz/dt é:", ["fₓ x′ + f_y y′", "fₓ f_y x′ y′", "fₓ + f_y", "x′ + y′"], "Um termo por caminho na árvore de dependências."],
+    ["cadeia", "Raio e altura de um cilindro crescem a taxas α e β. No instante inicial (r₀, h₀), dV/dt é:", ["2πr₀h₀α + πr₀²β", "πr₀²α + 2πr₀h₀β", "πα²β", "2πr₀α + πh₀β"], "V_r r′ + V_h h′ = 2πrh·α + πr²·β."],
+    ["cadeia", "Para f(u, v) = g(u − v, 2v) com g(x, y) = x cos y + eˣ, f_u é:", ["cos(2v) + e^(u − v)", "−cos(2v) − e^(u − v)", "cos(2v) − e^(u − v)", "2 cos(2v)"], "f_u = gₓ·1, com gₓ = cos y + eˣ avaliado em (u − v, 2v)."],
+    ["cadeia", "Se F(x, y) = 0 define y(x) e F_y ≠ 0, então dy/dx =", ["−Fₓ/F_y", "Fₓ/F_y", "−F_y/Fₓ", "Fₓ F_y"], "Derive F(x, y(x)) = 0: Fₓ + F_y y′ = 0."],
+    ["cadeia", "Para z = x² − y², x = t, y = t³, dz/dt =", ["2t − 6t⁵", "2t − 3t²", "2t − 2t³", "2t + 6t⁵"], "Confira por substituição: z = t² − t⁶."],
+    ["cadeia", "Se f(tx, ty) = t² f(x, y) para t > 0, então x fₓ + y f_y =", ["2f", "f", "0", "f²"], "Identidade de Euler para funções homogêneas."],
+    ["gradiente", "A derivada direcional D_u f(P) de uma f diferenciável é:", ["∇f(P) · u, com u unitário", "‖∇f(P)‖", "∇f(P) · v para qualquer v", "fₓ + f_y"], "Normalize o vetor de direção."],
+    ["gradiente", "A temperatura T = 50/(1 + x² + y²) em (√3, −√3), com (0, 1) = norte. A direção de maior declínio é:", ["sudeste", "noroeste", "sul", "leste"], "∇T ∝ −(x, y) ∝ (−1, 1) (noroeste); o declínio é −∇T ∝ (1, −1)."],
+    ["gradiente", "T = 1/(x² + y²) em (−1, 3): direção de maior crescimento:", ["(1, −3)", "(−1, 3)", "(3, 1)", "(−1, −3)"], "∇T = −2(x, y)/(x² + y²)² ∝ (1, −3)."],
+    ["gradiente", "A taxa máxima de crescimento de f em P é:", ["‖∇f(P)‖", "fₓ(P)", "f(P)", "1"], "D_u f = ‖∇f‖ cos θ é máximo em θ = 0."],
+    ["gradiente", "O gradiente ∇f(P) é:", ["perpendicular à curva de nível de f que passa por P", "tangente à curva de nível", "perpendicular ao gráfico de f", "sempre unitário"], "Derive f(r(t)) = c ao longo do nível."],
+    ["gradiente", "O plano tangente à esfera x² + y² + z² = 9 em (1, 2, 2) é:", ["x + 2y + 2z = 9", "x + y + z = 5", "2x + 4y + 4z = 9", "x + 2y + 2z = 0"], "∇F = (2, 4, 4) e ∇F · (X − P) = 0."],
+    ["gradiente", "O ponto do plano x + y + 2z = 5 mais próximo de (5, 0, 1) é:", ["(14/3, −1/3, 1/3)", "(1, −1/4, 5)", "(1, 2, 1)", "(14/3, 0, 1/3)"], "Ande pela normal (1, 1, 2): t = 1/3."],
+    ["gradiente", "f = x² + 4y² em (1, 1): a reta tangente à curva de nível é:", ["x + 4y = 5", "2x + 8y = 1", "4x + y = 5", "x − 4y = −3"], "∇f = (2, 8) é normal ao nível: 2(x − 1) + 8(y − 1) = 0."],
+    ["taylor", "O polinômio de Taylor de 1ª ordem de e^(y − x²) em (1, 0) é:", ["(1/e)(3 − 2x + y)", "(1/e)(y + x + 1)", "(1/e)(2 + x − 3y)", "(1/e)(y + x − 1)"], "f = 1/e, fₓ = −2/e, f_y = 1/e: (1/e)(1 − 2(x − 1) + y)."],
+    ["taylor", "O termo de 2ª ordem de Taylor em (a, b) é:", ["½(fₓₓh² + 2fₓᵧhk + fᵧᵧk²)", "fₓₓh² + fₓᵧhk + fᵧᵧk²", "½(fₓₓh² + fᵧᵧk²)", "fₓₓ fᵧᵧ − fₓᵧ²"], "Vem de φ″(0) com φ(t) = f(a + th, b + tk)."],
+    ["taylor", "P₂ de eˣ sen y na origem é:", ["y + xy", "x + y", "1 + x + y", "y + x²"], "f_y = 1, fₓᵧ = 1, as outras nulas."],
+    ["taylor", "P₂ de √(1 + x² + y²) na origem é:", ["1 + ½(x² + y²)", "1 + x + y", "1", "1 + x² + y²"], "fₓ = f_y = 0, fₓₓ = fᵧᵧ = 1."],
+    ["taylor", "Se f é C³, dividir a distância ao centro por 10 divide o erro de P₂ aproximadamente por:", ["1000", "100", "10", "2"], "O erro de P₂ é da ordem de ‖(h, k)‖³."],
+    ["extremos", "f = 3xy − x³ + y³ tem:", ["sela em (0, 0) e mínimo local em (−1, 1)", "máximo local em (0, 0)", "sela em (−1, 1) e mínimo em (0, 0)", "só uma sela em (0, 0)"], "D = −36xy − 9: −9 na origem; 27 em (−1, 1) com fₓₓ = 6 > 0."],
+    ["extremos", "Num ponto crítico com D = fₓₓfᵧᵧ − fₓᵧ² < 0, há:", ["um ponto de sela", "um mínimo local", "um máximo local", "nada se conclui"], "A forma quadrática muda de sinal."],
+    ["extremos", "Se D = 0 num ponto crítico:", ["o teste é inconclusivo", "é sela", "é mínimo", "é máximo"], "x⁴ + y⁴, −x⁴ − y⁴ e x⁴ − y⁴ têm todas D = 0 na origem."],
+    ["extremos", "Para achar extremos globais de f contínua num disco fechado, é preciso:", ["comparar os críticos do interior com os extremos na fronteira", "resolver só ∇f = 0", "usar só a fronteira", "usar só o teste da Hessiana"], "O extremo global pode estar na borda."],
+    ["extremos", "O método de Lagrange para f sujeita a g = c resolve:", ["∇f = λ∇g e g = c", "∇f = 0 e g = c", "∇g = 0", "f = λg"], "No extremo regular, o nível de f é tangente ao vínculo."],
+    ["extremos", "O máximo de xy sobre o círculo x² + y² = 1 é:", ["½", "1", "√2", "¼"], "Em ±(1/√2, 1/√2)."],
+    ["extremos", "Na descida do gradiente, cada passo é:", ["wₖ₊₁ = wₖ − η∇L(wₖ)", "wₖ₊₁ = wₖ + η∇L(wₖ)", "wₖ₊₁ = ∇L(wₖ)", "wₖ₊₁ = wₖ − ηL(wₖ)"], "−∇L é a direção de maior decrescimento."],
+    ["extremos", "f = x² + 2y² − 4x + 4y + 1 tem:", ["mínimo global −5 em (2, −1)", "máximo em (2, −1)", "sela em (2, −1)", "mínimo em (−2, 1)"], "f = (x − 2)² + 2(y + 1)² − 5."]
+  ],
+  flash: {
+    rn: [
+      ["Norma e distância", "‖P‖ = √(x₁² + … + xₙ²); d(P, Q) = ‖Q − P‖."],
+      ["Produto escalar", "u · v = Σuᵢvᵢ = ‖u‖‖v‖cos θ; ortogonais ⇔ u · v = 0."],
+      ["Ponto interior / de fronteira", "Interior: alguma bola em volta cabe em A. Fronteira: toda bola pega pontos de dentro e de fora."],
+      ["Aberto / fechado / compacto", "Aberto: todo ponto é interior. Fechado: contém a fronteira. Compacto: fechado e limitado."],
+      ["Ponto de acumulação", "Toda bola em volta de P tem pontos de D diferentes de P (P pode não estar em D)."]
+    ],
+    curvas: [
+      ["Reta tangente a r(t) em t₀", "r(t₀) + λ r′(t₀), se r′(t₀) ≠ 0."],
+      ["Velocidade, rapidez, aceleração", "r′(t), ‖r′(t)‖, r″(t)."],
+      ["Comprimento de arco", "L = ∫ₐᵇ ‖r′(t)‖ dt; rapidez 1 ⇔ parâmetro = comprimento."],
+      ["Projétil", "H = v₀²sen²θ/(2g), T = 2v₀ sen θ/g, R = v₀² sen 2θ/g."],
+      ["cosh e sinh", "(eᵗ ± e⁻ᵗ)/2; cosh² − sinh² = 1; (sinh)′ = cosh, (cosh)′ = sinh."],
+      ["arcsinh x", "ln(x + √(x² + 1))."]
+    ],
+    funcoes: [
+      ["Domínio natural", "Maior conjunto onde a fórmula faz sentido: sem /0, raiz par de negativo, log de não positivo."],
+      ["Curva de nível c", "{(x, y) : f(x, y) = c}: corte horizontal do gráfico projetado no plano."],
+      ["Gráfico × nível", "Gráfico de f(x, y) mora em R³; seus níveis moram em R²."],
+      ["x² − y²", "Sela: níveis hipérboles, nível 0 = retas y = ±x."]
+    ],
+    limites: [
+      ["Provar que o limite NÃO existe", "Dois caminhos com limites diferentes (retas, parábolas x = y²…)."],
+      ["Provar que o limite existe", "Estimativa |f − L| ≤ g → 0, ou polares com cota uniforme em θ."],
+      ["Cotas úteis", "|x| ≤ √(x² + y²); x²/(x² + y²) ≤ 1; 2|xy| ≤ x² + y²; |sen| ≤ 1."],
+      ["Continuidade", "lim f(P) = f(P₀). Fórmulas são contínuas no domínio; cuidado com funções por partes."],
+      ["Weierstrass", "f contínua num compacto não vazio atinge máximo e mínimo."]
+    ],
+    parciais: [
+      ["fₓ(a, b) pela definição", "lim (f(a + h, b) − f(a, b))/h."],
+      ["Interpretação de fₓ", "Inclinação do corte do gráfico pelo plano y = b; taxa de variação na direção x."],
+      ["Schwarz", "f de classe C² ⇒ fₓᵧ = fᵧₓ."],
+      ["Laplace / calor / onda", "fₓₓ + fᵧᵧ = 0; u_t = κuₓₓ; u_tt = c²uₓₓ."],
+      ["Parciais existem ⇒ ?", "Nem continuidade! Ex.: xy/(x² + y²)."]
+    ],
+    diferenciavel: [
+      ["Resto E(h, k)", "f(a + h, b + k) − f(a, b) − fₓh − f_yk."],
+      ["Diferenciável", "E/√(h² + k²) → 0."],
+      ["Implicações", "C¹ ⇒ diferenciável ⇒ contínua e parciais existem."],
+      ["Plano tangente ao gráfico", "z = f(a, b) + fₓ(x − a) + f_y(y − b)."],
+      ["Diferencial", "df = fₓ dx + f_y dy ≈ Δf (estimativa de erros)."]
+    ],
+    cadeia: [
+      ["Regra da cadeia (1 parâmetro)", "dz/dt = fₓ x′(t) + f_y y′(t) = ∇f · r′."],
+      ["Regra da cadeia (2 parâmetros)", "W_r = fₓx_r + f_yy_r; W_s = fₓx_s + f_yy_s."],
+      ["Derivação implícita", "y′ = −Fₓ/F_y; zₓ = −Fₓ/F_z, z_y = −F_y/F_z."],
+      ["Euler (homogênea de grau k)", "x fₓ + y f_y = k f."]
+    ],
+    gradiente: [
+      ["Derivada direcional", "D_u f = ∇f · u, u unitário (f diferenciável)."],
+      ["Maior crescimento", "Na direção de ∇f, com taxa ‖∇f‖. Maior decrescimento: −∇f."],
+      ["Variação nula", "Direções perpendiculares a ∇f (tangentes ao nível)."],
+      ["Plano tangente a F(x, y, z) = c", "∇F(P) · (X − P) = 0; reta normal P + λ∇F(P)."],
+      ["Distância a um plano", "Ande pela normal até o plano: Q = P − t n."]
+    ],
+    taylor: [
+      ["P₁ em (a, b)", "f + fₓh + f_yk (o plano tangente), h = x − a, k = y − b."],
+      ["P₂ em (a, b)", "P₁ + ½(fₓₓh² + 2fₓᵧhk + fᵧᵧk²)."],
+      ["Hessiana", "[fₓₓ fₓᵧ; fᵧₓ fᵧᵧ], simétrica se f ∈ C²."],
+      ["Ordem do erro", "P₁: ~‖(h, k)‖²; P₂: ~‖(h, k)‖³."]
+    ],
+    extremos: [
+      ["Ponto crítico", "Interior com ∇f = 0 ou sem diferenciabilidade."],
+      ["Teste da Hessiana", "D > 0: mín (fₓₓ > 0) ou máx (fₓₓ < 0); D < 0: sela; D = 0: inconclusivo."],
+      ["Extremos globais num compacto", "Críticos do interior + extremos da fronteira; compare os valores."],
+      ["Lagrange", "∇f = λ∇g e g = c (verifique também pontos com ∇g = 0)."],
+      ["Descida do gradiente", "wₖ₊₁ = wₖ − η∇L(wₖ); η grande diverge, pequeno é lento."]
+    ]
+  }
+};

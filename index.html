@@ -58,8 +58,9 @@
 Estudos.catalogo(CATALOGO);
 document.getElementById("n-mat").textContent = CATALOGO.length + (CATALOGO.length === 1 ? " matéria" : " matérias");
 const rot = [-6, 4, -2, 7];
+const nS = Math.min(4, CATALOGO.length), dTop = nS > 3 ? 72 : 92, dLeft = nS > 3 ? 12 : 22;
 document.getElementById("stack").innerHTML = CATALOGO.slice(0, 4).map((m, i) =>
-  `<div class="card-s" style="background:${m.cor};left:${4 + i * 22}%;top:${10 + i * 92}px;transform:rotate(${rot[i]}deg);z-index:${10 - i}"><span>${m.codigo}</span><b>${m.titulo}</b></div>`).join("");
+  `<div class="card-s" style="background:${m.cor};left:${4 + i * dLeft}%;top:${6 + i * dTop}px;transform:rotate(${rot[i]}deg);z-index:${10 - i}"><span>${m.codigo}</span><b>${m.titulo}</b></div>`).join("");
 const words = CATALOGO.flatMap(m => [m.titulo, "<i>✦</i>"]).concat(["Apostila", "<i>✦</i>", "Laboratórios", "<i>✦</i>", "Simulado", "<i>✦</i>", "Flashcards", "<i>✦</i>"]);
 document.getElementById("ticker").innerHTML = [...words, ...words].map(w => `<span>${w}</span>`).join("");
 </script>

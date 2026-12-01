@@ -281,3 +281,5 @@ svg text{font-family:var(--f-mono)}
 .frac{margin:0 .15em}
 .frac>span:first-child{border-bottom:1.6px solid currentColor;padding:0 .2em}
 .frac>span:last-child{padding:0 .2em}
+/* gráficos desenhados em canvas pelos labs (fundo claro fixo, para as cores do mapa valerem nos dois temas) */
+canvas.plot{display:block;width:100%;max-width:var(--pw,100%);height:auto;border:var(--bw) solid var(--line);border-radius:6px;background:#fffdf6;margin:6px 0;touch-action:none}

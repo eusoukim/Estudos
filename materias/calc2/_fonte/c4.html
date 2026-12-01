@@ -1,0 +1,127 @@
+<!-- ===================================================== CAP 8 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 8</div><h1>Gradiente e derivada direcional</h1>
+  <div class="goal">Objetivo: calcular derivadas direcionais com o gradiente, achar as direções de maior crescimento, maior decrescimento e variação nula, e usar o gradiente como vetor normal a curvas e superfícies de nível.</div><div class="src">Base: aula “Derivadas e otimização”, Lista 3 (ex. 59 a 63, 69), P2 2023 (questões 1, 3 e 6)</div></div>
+
+  <h2>8.1 O vetor gradiente</h2>
+  <div class="formula">∇f(P) = (fₓ(P), f_y(P))      ou, em R³,   (fₓ, f_y, f_z)</div>
+  <p>O gradiente junta todas as parciais num vetor. Ele vive no <b>domínio</b> (no plano xy, para f(x, y)), não no gráfico.</p>
+  <div class="callout ex"><div class="ct">Exemplos (Lista 3, ex. 59)</div><p>∇(x²y) = (2xy, x²). ∇e^(x² − y²) = e^(x² − y²)(2x, −2y). ∇(x/y) = (1/y, −x/y²), para y ≠ 0.</p></div>
+
+  <h2>8.2 Derivada direcional</h2>
+  <p>Para um vetor <b>unitário</b> u, a taxa de variação de f andando na direção u é</p>
+  <div class="formula">D<sub>u</sub>f(P) = lim<sub>t→0</sub> (f(P + tu) − f(P))/t</div>
+  <p>As parciais são os casos u = (1, 0) e u = (0, 1). Se f é <b>diferenciável</b> em P, pela regra da cadeia aplicada a t ↦ f(P + tu):</p>
+  <div class="formula">D<sub>u</sub>f(P) = ∇f(P) · u</div>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 61a)</div><p>f = x² − 5xy + 3y², P = (3, −1), u = (1/√2, 1/√2). ∇f = (2x − 5y, −5x + 6y) = (11, −21). D<sub>u</sub>f = (11 − 21)/√2 = −5√2.</p></div>
+  <div class="callout warn"><div class="ct">Normalize o vetor!</div><p>Se a direção vem dada por v = (2, −3), use u = v/‖v‖ = (2, −3)/√13. Esquecer de dividir pela norma é o erro número 1 desta matéria.</p></div>
+
+  <h2>8.3 Para onde f cresce mais depressa</h2>
+  <p>Por Cauchy-Schwarz, D<sub>u</sub>f = ∇f · u = ‖∇f‖ cos θ, onde θ é o ângulo entre u e ∇f:</p>
+  {{fig:direcional|A derivada direcional é a projeção do gradiente sobre a direção u.|420px}}
+  <table class="wide">
+    <tr><th>direção</th><th>u</th><th>taxa</th></tr>
+    <tr><td>maior crescimento</td><td>∇f/‖∇f‖</td><td>‖∇f‖</td></tr>
+    <tr><td>maior decrescimento</td><td>−∇f/‖∇f‖</td><td>−‖∇f‖</td></tr>
+    <tr><td>variação nula</td><td>perpendicular a ∇f</td><td>0</td></tr>
+  </table>
+  <div class="callout ex"><div class="ct">P2 2023, questão 3 (o pinguim)</div><p>T = 50/(1 + x² + y²) no ponto (√3, −√3), com (0, 1) = norte e (1, 0) = leste. ∇T = −100(x, y)/(1 + x² + y²)², que em (√3, −√3) é um múltiplo positivo de (−√3, √3), ou seja, de (−1, 1): noroeste. O <b>maior declínio</b> é −∇T, na direção (1, −1): <b>sudeste</b>. Faz sentido: a chapa é mais quente na origem, e ele foge dela.</p></div>
+  <div class="callout ex"><div class="ct">P2 2023, questão 6</div><p>T = 1/(x² + y²) em P = (−1, 3): ∇T = −2(x, y)/(x² + y²)² = −2(−1, 3)/100 = (1, −3)/50. Maior crescimento: direção e sentido de <b>(1, −3)</b>.</p></div>
+  <div class="callout ex"><div class="ct">Exemplo (Lista 3, ex. 63)</div><p>f = x² + 4y² em (1, 1): ∇f = (2, 8). Maior crescimento u = (1, 4)/√17 com taxa 2√17; maior decrescimento −u com taxa −2√17; variação nula ±(4, −1)/√17.</p></div>
+
+  <h2>8.4 O gradiente é perpendicular aos níveis</h2>
+  <p>Se r(t) anda sobre a curva de nível f = c, então f(r(t)) = c é constante; derivando, ∇f · r′(t) = 0. O gradiente é ortogonal à velocidade de qualquer curva dentro do nível: <b>∇f é normal à curva (ou superfície) de nível</b>.</p>
+  {{fig:grad_niveis|O gradiente atravessa os níveis em ângulo reto, apontando para os níveis mais altos.|420px}}
+  <div class="callout key"><div class="ct">Reta tangente ao nível e plano tangente a superfícies implícitas</div><p>Curva f(x, y) = c no ponto P: ∇f(P) · (X − P) = 0. No exemplo acima, 2(x − 1) + 8(y − 1) = 0, ou x + 4y = 5.</p><p>Superfície F(x, y, z) = c no ponto P: <b>plano tangente</b> ∇F(P) · (X − P) = 0 e <b>reta normal</b> P + λ∇F(P).</p></div>
+  <div class="callout ex"><div class="ct">Exemplo: esfera</div><p>x² + y² + z² = 9 em (1, 2, 2): ∇F = (2, 4, 4). Plano: 2(x − 1) + 4(y − 2) + 4(z − 2) = 0, ou x + 2y + 2z = 9. A reta normal passa pelo centro, como esperado.</p></div>
+  <div class="callout ex"><div class="ct">P2 2023, questão 1</div><p>Ponto do plano x + y + 2z = 5 mais próximo de P = (5, 0, 1). O caminho mais curto até um plano segue a normal n = (1, 1, 2). Ande Q = P − t n até cair no plano: (5 − t) + (−t) + 2(1 − 2t) = 5 ⇒ 7 − 6t = 5 ⇒ t = ⅓. <b>Q = (14/3, −1/3, 1/3)</b>.</p></div>
+
+  <h2>8.5 Direcionais sem diferenciabilidade</h2>
+  <div class="callout warn"><div class="ct">Exemplo (Lista 3, ex. 69)</div><p>g = x³/(x² + y²), g(0, 0) = 0. Para u = (a, b) unitário, g(ta, tb)/t = a³, então D<sub>u</sub>g(0, 0) = a³ existe em toda direção. Mas ∇g(0, 0) = (1, 0) daria ∇g · u = a. Como a³ ≠ a (por exemplo, a = b = 1/√2), a fórmula falha: g <b>não</b> é diferenciável. A fórmula D<sub>u</sub>f = ∇f · u exige diferenciabilidade.</p></div>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) f = x² + 3yz + 4xy, P = (1, 0, −5), v = (2, −3, 1): D<sub>u</sub>f(P). (b) f = ln(x² + y² + z²) em P = (1, 2, −1): derivada na direção de P para a origem. (c) Plano tangente a x² + 2y² + 3z² = 6 em (1, 1, 1).</p><p><i>Respostas:</i> (a) ∇f = (2x + 4y, 3z + 4x, 3y) = (2, −11, 0); u = v/√14; D = (4 + 33)/√14 = 37/√14. (b) ∇f = 2P/‖P‖² = (1, 2, −1)/3; u = −P/√6; D = −(1/3)·6/√6 = −2/√6 ≈ −0,82. (c) ∇F = (2, 4, 6): x + 2y + 3z = 6.</p></div>
+</section>
+
+<!-- ===================================================== CAP 9 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 9</div><h1>Polinômio de Taylor e Hessiana</h1>
+  <div class="goal">Objetivo: montar os polinômios de Taylor de 1ª e 2ª ordem de f(x, y) em torno de um ponto e usá-los para aproximar valores e entender o comportamento local.</div><div class="src">Base: aula “Derivadas e otimização”, P2 2023 (questão 5)</div></div>
+
+  <h2>9.1 Das aproximações de uma variável para duas</h2>
+  <p>Em uma variável, f(a + h) ≈ f(a) + f′(a)h + ½f″(a)h². Em duas variáveis, com h = x − a e k = y − b:</p>
+  <div class="formula">P₁ = f + fₓh + f_yk</div>
+  <div class="formula">P₂ = f + fₓh + f_yk + ½(fₓₓh² + 2fₓᵧhk + fᵧᵧk²)</div>
+  <p>com todas as derivadas avaliadas em (a, b). P₁ é o plano tangente. O termo quadrático é ½·(h, k) H<sub>f</sub> (h, k)ᵀ, a forma quadrática da Hessiana.</p>
+  {{fig:taylor|Ao longo de uma reta pelo centro, P₁ é a reta tangente e P₂ é a parábola que acompanha a curvatura.|420px}}
+  <div class="callout key"><div class="ct">De onde vem</div><p>Aplique Taylor de uma variável a φ(t) = f(a + th, b + tk) em t = 0. Pela regra da cadeia, φ′(0) = fₓh + f_yk e φ″(0) = fₓₓh² + 2fₓᵧhk + fᵧᵧk². Por isso o 2 no termo misto.</p></div>
+
+  <h2>9.2 Exemplos</h2>
+  <div class="callout ex"><div class="ct">P2 2023, questão 5</div><p>f = e^(y − x²) em (1, 0). f(1, 0) = e⁻¹; fₓ = −2x e^(y − x²) → −2/e; f_y = e^(y − x²) → 1/e. P₁ = (1/e)(1 − 2(x − 1) + y) = <b>(1/e)(3 − 2x + y)</b>.</p></div>
+  <div class="callout ex"><div class="ct">eˣ sen y na origem</div><p>f = 0, fₓ = 0, f_y = 1, fₓₓ = 0, fₓᵧ = 1, fᵧᵧ = 0. P₂ = y + xy. Em (0,1; 0,2): P₂ = 0,22, contra o exato 0,2196.</p></div>
+  <div class="callout ex"><div class="ct">x²y em torno de (1, 2)</div><p>Valores em (1, 2): f = 2, fₓ = 2xy = 4, f_y = x² = 1, fₓₓ = 2y = 4, fₓᵧ = 2x = 2, fᵧᵧ = 0. P₂ = 2 + 4h + k + 2h² + 2hk. A conta exata dá f = 2 + 4h + k + 2h² + 2hk + h²k: o que sobra é de 3ª ordem, como esperado.</p></div>
+  <div class="callout ex"><div class="ct">√(1 + x² + y²) na origem</div><p>fₓ = f_y = 0, fₓₓ = fᵧᵧ = 1, fₓᵧ = 0. P₁ ≡ 1 (o plano tangente é horizontal) e P₂ = 1 + ½(x² + y²). Em (0,3; 0,4): exato 1,1180, P₂ = 1,125. O erro cresce rápido longe do centro: Taylor é local.</p></div>
+
+  <h2>9.3 Qualidade da aproximação</h2>
+  <p>Se f é C², o erro de P₁ é da ordem de ‖(h, k)‖²; se f é C³, o erro de P₂ é da ordem de ‖(h, k)‖³. Dividir o passo por 10 divide o erro de P₁ por ~100 e o de P₂ por ~1000.</p>
+  <div class="callout ex"><div class="ct">Aplicação</div><p>f = √(4 + x − y) em (0,1; −0,1). Linear: 2 + (x − y)/4 = 2,05. Quadrática: 2 + (x − y)/4 − (x − y)²/64 = 2,049375. Exato √4,2 = 2,049390. O erro cai de 6,1·10⁻⁴ para 1,5·10⁻⁵.</p></div>
+  <div class="callout key"><div class="ct">Ponte para o próximo capítulo</div><p>Num ponto crítico (∇f = 0), P₁ é constante e quem decide o formato do gráfico é o termo quadrático ½(fₓₓh² + 2fₓᵧhk + fᵧᵧk²). Se ele é sempre positivo, é mínimo; sempre negativo, máximo; muda de sinal, sela. É o teste da Hessiana.</p></div>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) P₂ de cos(x + y) na origem. (b) P₁ de ln(x + 2y) em (1, 0) e estimativa de ln(1,1 + 0,1).</p><p><i>Respostas:</i> (a) 1 − (x + y)²/2. (b) f = 0, fₓ = 1, f_y = 2: P₁ = (x − 1) + 2y; em (1,1; 0,05): 0,1 + 0,1 = 0,2 (exato ln 1,2 ≈ 0,182).</p></div>
+</section>
+
+<!-- ===================================================== CAP 10 -->
+<section class="chapter">
+  <div class="chap-head"><div class="num">Capítulo 10</div><h1>Máximos, mínimos e multiplicadores de Lagrange</h1>
+  <div class="goal">Objetivo: achar e classificar pontos críticos com o teste da Hessiana, encontrar extremos globais em regiões fechadas e limitadas, otimizar com vínculo por Lagrange e entender a descida do gradiente usada em redes neurais.</div><div class="src">Base: aula “Derivadas e otimização”, aula “Redes neurais e funções de várias variáveis”, P2 2023 (questão 9)</div></div>
+
+  <h2>10.1 Extremos locais e pontos críticos</h2>
+  <p>P é <b>máximo local</b> se f(P) ≥ f(Q) para todo Q do domínio numa bola em volta de P (mínimo local: ≤). P interior é <b>ponto crítico</b> se ∇f(P) = 0 ou se f não é diferenciável em P.</p>
+  <div class="callout key"><div class="ct">Todo extremo local interior é ponto crítico</div><p>Se f é diferenciável em P e P é extremo local, cada corte t ↦ f(P + t eᵢ) tem extremo em t = 0, então cada parcial é zero. A recíproca é falsa: x² − y² tem ∇f(0, 0) = 0 e a origem é uma <b>sela</b>.</p></div>
+  {{fig:tres|Os três comportamentos possíveis num ponto crítico não degenerado.|540px}}
+
+  <h2>10.2 Teste da segunda derivada (Hessiana)</h2>
+  <p>Num ponto crítico P de uma f de classe C², calcule</p>
+  <div class="formula">D = fₓₓ fᵧᵧ − (fₓᵧ)² = det H<sub>f</sub>(P)</div>
+  <table class="wide">
+    <tr><th>D(P)</th><th>fₓₓ(P)</th><th>conclusão</th></tr>
+    <tr><td>&gt; 0</td><td>&gt; 0</td><td>mínimo local</td></tr>
+    <tr><td>&gt; 0</td><td>&lt; 0</td><td>máximo local</td></tr>
+    <tr><td>&lt; 0</td><td>qualquer</td><td>ponto de sela</td></tr>
+    <tr><td>= 0</td><td></td><td>inconclusivo: estude f − f(P) diretamente</td></tr>
+  </table>
+  <p>Roteiro: (1) resolva fₓ = 0 e f_y = 0 (fatore! produtos nulos geram casos); (2) calcule fₓₓ, fₓᵧ, fᵧᵧ e D em função de (x, y); (3) substitua cada ponto.</p>
+  <div class="callout ex"><div class="ct">P2 2023, questão 9</div><p>f = 3xy − x³ + y³. fₓ = 3y − 3x² = 0 dá y = x²; f_y = 3x + 3y² = 0 dá x = −y² = −x⁴, ou seja, x(1 + x³) = 0: x = 0 ou x = −1. Pontos críticos: (0, 0) e (−1, 1).</p><p>fₓₓ = −6x, fᵧᵧ = 6y, fₓᵧ = 3, D = −36xy − 9. Em (0, 0): D = −9 &lt; 0, <b>sela</b>. Em (−1, 1): D = 36 − 9 = 27 &gt; 0 e fₓₓ = 6 &gt; 0, <b>mínimo local</b>.</p></div>
+  <div class="callout ex"><div class="ct">x³ + y³ − 3xy</div><p>fₓ = 3x² − 3y, f_y = 3y² − 3x: y = x² e x⁴ = x, então (0, 0) e (1, 1). D = 36xy − 9: sela em (0, 0) e mínimo local em (1, 1), com f = −1. Não é mínimo global: f(x, 0) = x³ → −∞.</p></div>
+  <div class="callout ex"><div class="ct">Nove pontos críticos</div><p>f = x⁴ + y⁴ − 2x² − 2y². fₓ = 4x(x² − 1), f_y = 4y(y² − 1): x e y em {−1, 0, 1}. D = 16(3x² − 1)(3y² − 1). Origem: D = 16 &gt; 0, fₓₓ = −4: máximo local. (0, ±1) e (±1, 0): D = −32, selas. (±1, ±1): D = 64, fₓₓ = 8: mínimos (globais, f = −2).</p></div>
+  <div class="callout warn"><div class="ct">D = 0 não diz nada</div><p>Na origem, x⁴ + y⁴ (mínimo), −x⁴ − y⁴ (máximo) e x⁴ − y⁴ (sela) têm todas D = 0. Nesse caso, analise o sinal de f(Q) − f(P) diretamente.</p></div>
+
+  <h2>10.3 Extremos globais em regiões fechadas e limitadas</h2>
+  <p>Pelo Teorema de Weierstrass, f contínua num compacto atinge máximo e mínimo. Para achá-los:</p>
+  <ol>
+    <li>Pontos críticos no <b>interior</b> (só os valores, não precisa classificar).</li>
+    <li>Extremos na <b>fronteira</b>: parametrize cada pedaço e caia num problema de uma variável (ou use Lagrange).</li>
+    <li><b>Compare</b> todos os valores candidatos: o maior é o máximo global, o menor é o mínimo.</li>
+  </ol>
+  <div class="callout ex"><div class="ct">Retângulo</div><p>f = x² + 2y² − 2x em [0, 2] × [−1, 1]. Interior: ∇f = (2x − 2, 4y) = 0 em (1, 0), f = −1. Arestas: x = 0 dá 2y² ∈ [0, 2]; x = 2 dá 2y² ∈ [0, 2]; y = ±1 dá (x − 1)² + 1 ∈ [1, 2]. Mínimo global −1 em (1, 0); máximo global 2 nos quatro vértices.</p></div>
+  <div class="callout ex"><div class="ct">Disco</div><p>f = x² + y² − x em x² + y² ≤ 1. Interior: (½, 0), f = −¼. Fronteira: x² + y² = 1 dá f = 1 − x, com x ∈ [−1, 1]: de 0 a 2. Mínimo −¼ em (½, 0); máximo 2 em (−1, 0).</p></div>
+
+  <h2>10.4 Multiplicadores de Lagrange</h2>
+  <p>Para extremar f(x, y) sujeito a um <b>vínculo</b> g(x, y) = c: num extremo regular (∇g ≠ 0), o nível de f é tangente à curva g = c, então os gradientes são paralelos:</p>
+  <div class="formula">∇f = λ ∇g,    g = c</div>
+  {{fig:lagrange|f = xy no círculo x² + y² = 1: no máximo, a hipérbole xy = ½ só encosta no círculo.|360px}}
+  <div class="callout ex"><div class="ct">xy no círculo</div><p>(y, x) = λ(2x, 2y) e x² + y² = 1. Então y = 2λx e x = 2λy, logo y = 4λ²y; como y = 0 forçaria x = 0 (fora do círculo), λ = ±½. λ = ½: y = x, f = ½ (máximo, em ±(1/√2, 1/√2)). λ = −½: y = −x, f = −½ (mínimo).</p></div>
+  <div class="callout ex"><div class="ct">Produto máximo na reta x + 2y = 1</div><p>(y, x) = λ(1, 2): y = λ, x = 2λ, e 4λ = 1. P = (½, ¼), f = ⅛. É máximo global: com x = 1 − 2y, f − ⅛ = −2(y − ¼)² ≤ 0.</p></div>
+  <div class="callout ex"><div class="ct">Ponto da hipérbole xy = 1 (x &gt; 0) mais perto da origem</div><p>Minimize x² + y²: (2x, 2y) = λ(y, x). Multiplicando, 4xy = λ²xy, λ = ±2; λ = 2 dá x = y = 1. Distância √2.</p></div>
+  <div class="callout warn"><div class="ct">Lagrange dá candidatos, não respostas</div><p>Verifique também os pontos do vínculo onde ∇g = 0 ou f não é diferenciável, e garanta que o extremo existe (vínculo compacto, ou argumento direto). Em problemas com região, Lagrange cuida só da fronteira; o interior se trata com ∇f = 0.</p></div>
+
+  <h2>10.5 Aplicação: descida do gradiente e redes neurais</h2>
+  <p>Um <b>neurônio</b> calcula ŷ = σ(w₁x₁ + w₂x₂ + b): uma função de várias variáveis das entradas e dos parâmetros. Uma <b>rede</b> é a composição de muitas camadas assim. Treinar é escolher os parâmetros que minimizam uma <b>perda</b>, por exemplo L(w, b) = Σ (ŷᵢ − tᵢ)² sobre os dados.</p>
+  {{fig:neuronio|Um neurônio: combinação afim das entradas seguida de uma ativação σ.|460px}}
+  <p>Com milhões de parâmetros, resolver ∇L = 0 é impossível. Em vez disso, damos passos na direção de <b>maior decrescimento</b>, que é −∇L (cap. 8):</p>
+  <div class="formula">wₖ₊₁ = wₖ − η ∇L(wₖ)      (η = taxa de aprendizado)</div>
+  {{fig:descida|Descida do gradiente num vale alongado: passos perpendiculares aos níveis, em zigue-zague.|440px}}
+  <div class="callout key"><div class="ct">O que o Cálculo II garante</div><p>Para η pequeno, L(w − η∇L) ≈ L(w) − η‖∇L‖² &lt; L(w) (aproximação linear): cada passo reduz a perda, enquanto ∇L ≠ 0. O cálculo de ∇L numa rede é a regra da cadeia aplicada camada por camada (é o que se chama retropropagação). Um η grande demais faz o zigue-zague divergir.</p></div>
+  <div class="callout deep"><div class="ct">Por que camadas ocultas (XOR)</div><p>Um único neurônio com limiar separa o plano por uma reta. O XOR (1 em (0,1) e (1,0), 0 em (0,0) e (1,1)) não é separável por uma reta: duas desigualdades somadas contradizem as outras duas. Com uma camada oculta de dois neurônios, a composição consegue.</p></div>
+
+  <div class="callout try"><div class="ct">Tente</div><p>(a) Classifique os críticos de f = x² + 2y² − 4x + 4y + 1. (b) Extremos de x + y no disco x² + y² ≤ 1. (c) Caixa sem tampa de volume 32 com área mínima: dimensões?</p><p><i>Respostas:</i> (a) (2, −1), D = 8 &gt; 0, fₓₓ = 2: mínimo (global, f = −5, pois f = (x − 2)² + 2(y + 1)² − 5). (b) Sem crítico interior; na fronteira (Lagrange ou Cauchy-Schwarz): máximo √2 em (1/√2, 1/√2), mínimo −√2 no oposto. (c) Área = xy + 2xz + 2yz com xyz = 32: x = y = 4, z = 2.</p></div>
+</section>
